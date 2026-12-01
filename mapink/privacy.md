@@ -5,13 +5,13 @@ title: Privacy Policy
 project: MapInk
 project_url: /mapink/
 kind: Privacy
-effective_date: 18 June 2026
-description: MapInk privacy policy. Local map projects, optional location access, and Apple MapKit services.
+effective_date: 1 December 2026
+description: MapInk privacy policy. Local map projects, optional location access, Apple MapKit services, and usage analytics.
 ---
 
 ## Summary
 
-MapInk is a local iPad app for annotating maps. It has no MC Software account system, no MC Software backend, no advertising SDK, and no tracking SDK. Your saved map projects are stored on your device.
+MapInk is a local iPad app for annotating maps. It has no MC Software account system, no MC Software backend, no advertising SDK, and no tracking SDK. Your saved map projects are stored on your device. Starting with version 1.1.2, MapInk uses TelemetryDeck to understand how people use its features.
 
 The app uses Apple's MapKit services to display maps, search for places and addresses, and calculate driving or walking directions. Location access is optional and only used to center the map near you.
 
@@ -52,22 +52,29 @@ These services are operated by Apple. MC Software does not receive your map sear
 
 If you choose to share an annotated map snapshot, MapInk creates an image from your current map project and opens the standard iPadOS share sheet. You control where that image goes next.
 
-## 6. What we do not do
+## 6. Usage analytics
+
+We use TelemetryDeck GmbH, based in Germany, to understand which MapInk features people use and where they stop in common workflows. This helps us improve features such as search, trip planning, and map sharing.
+
+TelemetryDeck receives fixed event labels for actions in the app, a hashed device identifier, and app and device information such as app version, operating system version, device model, and language. The identifier lets us count usage across sessions. The analytics contain no map content, precise location, search terms, project names, or purchase account identifiers. TelemetryDeck's mobile analytics do not store IP addresses.
+
+We use these signals for product analytics. They are not used for advertising or tracking across other companies' apps and websites. See [TelemetryDeck's privacy information](https://telemetrydeck.com/faq/) for how its service handles the data.
+
+### What we do not do
 
 - We do not operate a server for MapInk.
 - We do not create user accounts.
-- We do not collect analytics or telemetry.
 - We do not include advertising or tracking SDKs.
 - We do not sell, rent, or share your data with advertisers.
 - We do not receive your saved projects, pins, notes, or sketches.
 
 ## 7. Children's privacy
 
-MapInk is not directed at children under the age of 13. We do not knowingly collect personal data from children, or from anyone else, through MapInk.
+MapInk is not directed at children under the age of 13. We do not knowingly collect personal data from children.
 
 ## 8. Your rights
 
-Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete, and port personal data. Because MC Software does not receive or store MapInk app data, there is typically no MapInk personal data held by MC Software for us to provide, correct, or delete. Data stored locally by the app is under your control on your device.
+Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete, and port personal data. Contact us using the address below about these rights. Analytics are associated with a hashed identifier instead of a name or account, so we may be unable to identify which events are yours. Data stored locally by the app is under your control on your device.
 
 ## 9. Changes to this policy
 
@@ -79,4 +86,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 18 June 2026.*
+*This policy was last updated on 1 December 2026.*
