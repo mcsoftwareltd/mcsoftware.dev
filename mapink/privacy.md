@@ -60,6 +60,10 @@ TelemetryDeck receives fixed event labels for actions in the app, a hashed devic
 
 We use these signals for product analytics. They are not used for advertising or tracking across other companies' apps and websites. See [TelemetryDeck's privacy information](https://telemetrydeck.com/faq/) for how its service handles the data.
 
+### Lifetime unlock
+
+When you buy or restore the lifetime unlock, Apple processes the purchase. We use RevenueCat to verify your receipt, restore access, and understand purchase activity. RevenueCat processes purchase information using an app-generated identifier. See [RevenueCat privacy information](https://www.revenuecat.com/privacy) for its data handling.
+
 ### What we do not do
 
 - We do not operate a server for MapInk.
