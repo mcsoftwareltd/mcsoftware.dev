@@ -40,10 +40,9 @@
   name: MapInk
   tagline: Draw and plan on real maps.
   description: >-
-    Mark up Apple Maps with Pencil notes, pins, freehand distance
-    sketches, and drive or walk routes through the places you save.
-    Built for iPad map planning.
-  platforms: iPadOS
+    Plan trips with pins, sketched routes, and handwritten notes
+    on iPhone and iPad. Share the finished map as an image.
+  platforms: iPhone, iPad
   icon: /assets/images/mapink/icon.png
   show_icon: true
   icon_placeholder: "M"
