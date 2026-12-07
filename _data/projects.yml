@@ -79,3 +79,19 @@
   url: /weekwise/
   app_store: https://apps.apple.com/app/id6759658981
   external_url: ""
+
+- slug: lovelynotes
+  name: Lovely Notes
+  tagline: A shared canvas widget for two.
+  description: >-
+    A little canvas you share with one person, right on your Home Screen.
+    Draw, write, drop stickers and photo cut-outs, and see what they
+    leave on your widget moments later. Kept in your own iCloud.
+  platforms: iPhone, iPad
+  icon: /assets/images/lovelynotes/icon.png
+  show_icon: true
+  icon_placeholder: "L"
+  url: /lovelynotes/
+  app_store: ""
+  testflight: https://testflight.apple.com/join/uw5k1CSw
+  external_url: ""
