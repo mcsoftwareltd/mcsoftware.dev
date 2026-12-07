@@ -3,20 +3,21 @@ layout: legal
 permalink: /lovelynotes/privacy/
 title: Privacy Policy
 project: Lovely Notes
+project_url: /lovelynotes/
 kind: Privacy
-effective_date: 6 December 2026
+effective_date: 7 December 2026
 description: Lovely Notes privacy policy. A shared canvas kept in your own iCloud, shared with one person through Apple's CloudKit, with purchases handled by Apple and RevenueCat.
 ---
 
 ## Summary
 
-Lovely Notes is a small canvas you share with one other person, shown on your Home Screen as a widget. It has no MC Software account system, no MC Software server, no advertising SDK, no analytics SDK and no tracking SDK.
+Lovely Notes is a small canvas you share with one other person, shown on your Home Screen as a widget. There are no accounts and no MC Software servers. The app has no ads, no analytics and no tracking.
 
 Your canvas is stored in your own iCloud account through Apple's CloudKit. When you invite someone, Apple's iCloud sharing gives that one person access to the canvas. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 
 ## 1. Who we are
 
-"We," "us," and "MC Software" refer to **MC Software ltd**, a company registered in England and Wales under company number **16230837**. Contact: [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).
+"We," "us," and "MC Software" refer to **MC Software ltd** ([mcsoftware.dev](https://mcsoftware.dev)), a company registered in England and Wales under company number **16230837**. Contact: [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).
 
 ## 2. What Lovely Notes stores
 
@@ -32,7 +33,7 @@ The canvas is saved in your private iCloud database. A copy is kept in the app's
 
 ## 3. Sharing with one person
 
-When you invite someone, Lovely Notes uses Apple's iCloud sharing. You choose who to invite and how to send the invitation. The person who accepts can see and change the shared canvas, and you can see what they add.
+When you invite someone, Lovely Notes uses Apple's iCloud sharing. You choose who to invite and how to send the invitation. The canvas is then shared with that one person and no one else. The person who accepts can see and change the shared canvas, and you can see what they add.
 
 To show that the other person is around and to keep both widgets in step, the app saves small records in the shared canvas: when each person was last active and which widget sizes they use. These records are visible only to the two of you.
 
@@ -42,13 +43,15 @@ Either of you can end the sharing at any time from the app: the owner stops shar
 
 ## 4. Photos
 
-Lovely Notes uses the system photo picker. The app receives only the photos you pick, not your photo library. When you turn a photo into a sticker, the subject is cut out on your device. Photos you add to the canvas are saved with the canvas in iCloud and are visible to the person you share it with.
+Lovely Notes uses the system photo picker. The app receives only the photos you pick. It never reads the rest of your photo library. When you turn a photo into a sticker, the subject is cut out on your device. Photos you add to the canvas are saved with the canvas in iCloud and are visible to the person you share it with.
 
-When you save a picture of your canvas, the app asks for permission to add it to your photo library. That permission lets Lovely Notes add pictures only: it cannot see or read the photos already there. You can also share the picture straight to another app instead.
+When you ask to save a picture of your canvas, the app asks for permission to add it to your photo library. That permission lets Lovely Notes add pictures only: it cannot see or read the photos already there. You can also share the picture straight to another app instead.
 
 ## 5. Notifications
 
-If you allow notifications, iCloud tells your phone when the other person adds something to your canvas. The notification is sent by Apple's iCloud service, not by an MC Software server. You can turn notifications off in Settings.
+Lovely Notes can let you know when the other person leaves you something. The app asks for notification permission only after you tap "Turn on notifications"; it never asks on its own.
+
+If you allow them, the notifications are sent by Apple's iCloud service when the other person changes the shared canvas, not by an MC Software server. You can turn notifications off at any time in Settings.
 
 ## 6. Apple iCloud
 
@@ -56,19 +59,28 @@ Lovely Notes needs you to be signed in to iCloud. Storage and sharing are provid
 
 ## 7. Purchases
 
-When you buy or restore Canvas Plus or a sticker pack, Apple processes the purchase. We use RevenueCat to verify your receipt, restore access, and understand purchase activity. RevenueCat processes purchase information using an identifier the app generates; it is not linked to your name or to your canvas. See [RevenueCat privacy information](https://www.revenuecat.com/privacy) for its data handling.
+Canvas Plus (a monthly or yearly subscription) and sticker packs are sold through the App Store. Apple processes the payment, and we never see your payment details.
+
+The app uses RevenueCat to check what you have bought and unlock it. RevenueCat receives your purchase history, linked to an anonymous ID that the app generates. It is used only to unlock and restore your purchases. It is not linked to your identity or to your canvas, and it is not used for tracking or advertising. See [RevenueCat's privacy policy](https://www.revenuecat.com/privacy) for how it handles that data.
+
+So that one purchase covers you both, the shared canvas records whether Canvas Plus is active and which sticker packs are unlocked. That travels with the canvas in iCloud, like the rest of it.
 
 ### What we do not do
 
 - We do not operate a server for Lovely Notes.
 - We do not create user accounts.
-- We do not include advertising, analytics or tracking SDKs.
-- We do not sell, rent, or share your data with advertisers.
+- We do not show ads, and we do not include advertising, analytics or tracking SDKs.
+- We do not track you across apps or websites.
+- We do not sell your data, and we do not share it with anyone beyond Apple and RevenueCat as described above.
 - We do not receive your canvas, drawings, photos, stickers or messages.
 
 ## 8. Deleting your data
 
-Delete a sticker, drawing or photo from the canvas and it is removed from iCloud for both of you. Stop sharing to end the other person's access to your canvas; they keep the copy they had when sharing ended. To remove all Lovely Notes data from iCloud, open your iCloud storage in Settings, choose Lovely Notes and delete its data. Deleting the app removes the data stored on your device.
+Delete a sticker, drawing or photo from the canvas and it is removed from iCloud for both of you.
+
+Leaving a shared canvas, or stopping sharing as the owner, ends the sharing: from then on neither of you sees the other's changes. The person who leaves keeps the copy they had when sharing ended.
+
+To remove everything, delete the canvas from your iCloud and then delete the app. To delete the canvas, open Settings, tap your name, then iCloud and your iCloud storage, choose Lovely Notes and delete its data. Deleting the app removes what is stored on your device; on its own it does not remove the canvas from iCloud.
 
 ## 9. Children's privacy
 
@@ -80,7 +92,7 @@ Under data protection laws including the UK GDPR and EU GDPR, you may have right
 
 ## 11. Changes to this policy
 
-If this policy changes, we will update the effective date at the top of this page and publish the new version at [https://mcsoftware.dev/lovelynotes/privacy](https://mcsoftware.dev/lovelynotes/privacy). Material changes will be communicated through an in-app notice when appropriate.
+If this policy changes, we will publish the new version on this page, at [https://mcsoftware.dev/lovelynotes/privacy/](https://mcsoftware.dev/lovelynotes/privacy/), and update the effective date at the top and the "last updated" date below.
 
 ## 12. Contact
 
@@ -88,4 +100,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 6 December 2026.*
+*This policy was last updated on 7 December 2026.*
