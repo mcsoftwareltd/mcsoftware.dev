@@ -45,7 +45,7 @@ Alarms and timers use Apple's AlarmKit, which asks for your permission. They are
 
 ## 6. ClockFaces Pro
 
-When you buy or restore ClockFaces Pro, Apple processes the purchase. We use RevenueCat to verify your receipt and restore access. RevenueCat processes purchase information using an app-generated identifier, not your name or Apple Account. See [RevenueCat's privacy information](https://www.revenuecat.com/privacy) for its data handling.
+When you buy or restore ClockFaces Pro, Apple processes the purchase. We use RevenueCat to verify your receipt, restore access and count purchases, such as how many people have bought Pro. RevenueCat processes purchase information using an anonymous, app-generated identifier, not your name or Apple Account, and the purchase isn't linked to your identity or used to track you. See [RevenueCat's privacy information](https://www.revenuecat.com/privacy) for its data handling.
 
 We do not receive your payment details, which stay with Apple.
 
