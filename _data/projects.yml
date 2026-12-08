@@ -95,3 +95,19 @@
   app_store: ""
   testflight: https://testflight.apple.com/join/uw5k1CSw
   external_url: ""
+
+- slug: clockfaces
+  name: ClockFaces
+  tagline: 37 clocks. One iPhone.
+  description: >-
+    A desk clock, a nightstand clock and a StandBy display. Flip clocks,
+    Nixie tubes, a brass pocket watch and 3D models you can tilt, with
+    widgets, a red Night mode and alarms that ring.
+  platforms: iPhone
+  icon: /assets/images/clockfaces/icon.png
+  show_icon: true
+  icon_placeholder: "C"
+  url: /clockfaces/
+  app_store: ""
+  testflight: ""
+  external_url: ""
