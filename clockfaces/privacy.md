@@ -5,15 +5,15 @@ title: Privacy Policy
 project: ClockFaces
 project_url: /clockfaces/
 kind: Privacy
-effective_date: 8 December 2026
-description: ClockFaces privacy policy. Settings and alarms on your iPhone, optional location for sunrise and sunset, motion for 3D clocks, and RevenueCat for the Pro purchase.
+effective_date: 9 December 2026
+description: ClockFaces privacy policy. Settings and alarms on your iPhone, optional location for sunrise and sunset, motion for 3D clocks, and anonymous usage analytics through TelemetryDeck.
 ---
 
 ## Summary
 
-ClockFaces is an iPhone clock app. It has no MC Software account system, no MC Software server, no analytics, no advertising and no tracking. Your clocks, settings and alarms are stored on your iPhone.
+ClockFaces is a free iPhone clock app with no purchases. It has no MC Software account system, no MC Software server, no advertising and no tracking. Your clocks, settings and alarms are stored on your iPhone.
 
-Location and motion are optional, used only on your iPhone, and never sent to us. When you buy or restore ClockFaces Pro, Apple processes the purchase and RevenueCat verifies it.
+Location and motion are optional, used only on your iPhone, and never sent to us. ClockFaces sends anonymous usage statistics, such as which clocks are used and for how long, to TelemetryDeck.
 
 ## 1. Who we are
 
@@ -25,7 +25,6 @@ ClockFaces stores the following in the app's storage on your iPhone, shared with
 
 - **Clock settings**: which clocks you show, their options, 12 or 24-hour time, seconds, the date, time zone, Night mode and the app icon you chose.
 - **Alarms and timers** you set, with their times, labels and sounds. Apple's AlarmKit schedules them on your iPhone.
-- **Whether you have ClockFaces Pro**, so the app and its widgets can unlock your clocks before RevenueCat answers.
 
 Delete ClockFaces and this data is removed from your iPhone. If you use iCloud device backups, app data may be included in backups according to your Apple device settings; those backups are managed by Apple, not MC Software.
 
@@ -43,28 +42,32 @@ With 3D depth on, the Classic, Nixie and Cat clocks are solid models you can loo
 
 Alarms and timers use Apple's AlarmKit, which asks for your permission. They are scheduled on your iPhone and are not sent to MC Software.
 
-## 6. ClockFaces Pro
+## 6. Anonymous usage analytics
 
-When you buy or restore ClockFaces Pro, Apple processes the purchase. We use RevenueCat to verify your receipt, restore access and count purchases, such as how many people have bought Pro. RevenueCat processes purchase information using an anonymous, app-generated identifier, not your name or Apple Account, and the purchase isn't linked to your identity or used to track you. See [RevenueCat's privacy information](https://www.revenuecat.com/privacy) for its data handling.
+ClockFaces uses [TelemetryDeck](https://telemetrydeck.com) to learn how the app is used, so we can tell which clocks and features people like and improve them. ClockFaces sends:
 
-We do not receive your payment details, which stay with Apple.
+- which clock is on screen, and how long it stayed there;
+- whether 3D depth is on, your Night mode setting, and how many alarms and widgets you have;
+- the app version, iOS version, device model, and your language and region settings.
+
+None of this includes your name, Apple Account, location, motion, alarm times or labels. To count people without knowing who they are, ClockFaces uses an identifier iOS creates for MC Software's apps on your iPhone, salts and hashes it on your iPhone before sending, and TelemetryDeck salts and hashes it again when it arrives, so neither TelemetryDeck nor we can work back to your device. The data isn't linked to your identity or used to track you. See [TelemetryDeck's privacy information](https://telemetrydeck.com/privacy/) for its data handling.
 
 ### What we do not do
 
 - We do not operate a server for ClockFaces.
 - We do not create user accounts.
-- We do not include analytics, advertising or tracking SDKs.
+- We do not include advertising or tracking SDKs.
 - We do not track you across other companies' apps and websites.
 - We do not sell, rent or share your data with advertisers.
 - We do not receive your location, motion, settings or alarms.
 
 ## 7. Children's privacy
 
-ClockFaces collects no personal data from anyone, children included. The Pro purchase is handled by Apple, including Ask to Buy where a family has it on.
+ClockFaces collects no personal data from anyone, children included, and has no purchases.
 
 ## 8. Your rights
 
-Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete and port personal data. Contact us using the address below about these rights. Because ClockFaces keeps your data on your iPhone, and RevenueCat knows only an app-generated identifier, we may be unable to identify which purchase records are yours without your help.
+Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete and port personal data. Contact us using the address below about these rights. Because ClockFaces keeps your data on your iPhone, and the usage statistics can't be traced back to a device, we may be unable to identify which records, if any, relate to you.
 
 ## 9. Changes to this policy
 
@@ -76,4 +79,4 @@ Questions, concerns or complaints about this policy: [matteo@mcsoftware.dev](mai
 
 ---
 
-*This policy was last updated on 8 December 2026.*
+*This policy was last updated on 9 December 2026.*

@@ -46,11 +46,10 @@ description: 37 clocks for your iPhone, from a brass pocket watch to glowing Nix
 
 <section class="product-section">
   <div class="container container--narrow">
-    <p class="product-section__label">ClockFaces Pro</p>
-    <h2 class="product-section__title">Free to start. Pay once for the rest.</h2>
+    <p class="product-section__label">Free</p>
+    <h2 class="product-section__title">Every clock, free.</h2>
     <div class="product-section__body">
-      <p>ClockFaces is free with 8 clocks, alarms and timers. ClockFaces Pro is a single purchase that unlocks all 37 clocks, 3D depth, Night mode and the alternate app icons. There's no subscription and there are no ads.</p>
-      <p>Bought Pro before? Open Customise, scroll to ClockFaces Pro and tap Restore Purchases.</p>
+      <p>ClockFaces is free: all 37 clocks, 3D depth, Night mode, the alternate app icons, alarms and timers. There are no purchases, no subscription and no ads.</p>
     </div>
   </div>
 </section>
@@ -77,7 +76,7 @@ description: 37 clocks for your iPhone, from a brass pocket watch to glowing Nix
       <p><strong>The screen turns off.</strong> Open Customise (the sliders button at the bottom of the clock) and turn on Keep screen awake under All clocks.</p>
       <p><strong>How do I put a clock on my Home Screen or in StandBy?</strong> Touch and hold the Home Screen, tap Edit, then Add Widget, and choose ClockFaces. Touch and hold the widget to choose which clock it shows. StandBy shows the same widgets while your iPhone charges on its side.</p>
       <p><strong>Night mode doesn't start at sunset.</strong> Night mode uses where you are to work out sunset. If ClockFaces can't use your location, it falls back to your time zone, which can be off by a while. Allow location in Settings, then Apps, then ClockFaces, for the exact time.</p>
-      <p><strong>The 3D clocks look flat.</strong> 3D depth comes with ClockFaces Pro and is turned on in Customise. When your iPhone is hot, ClockFaces shows flat clocks until it cools down, and in Low Power Mode clocks tick instead of sweeping.</p>
+      <p><strong>The 3D clocks look flat.</strong> 3D depth is turned on in Customise. When your iPhone is hot, ClockFaces shows flat clocks until it cools down, and in Low Power Mode clocks tick instead of sweeping.</p>
       <p><strong>Anything else?</strong> Write to <a href="mailto:matteo@mcsoftware.dev">matteo@mcsoftware.dev</a>.</p>
     </div>
   </div>
@@ -88,7 +87,7 @@ description: 37 clocks for your iPhone, from a brass pocket watch to glowing Nix
     <p class="product-section__label">Privacy</p>
     <h2 class="product-section__title">Your clocks stay on your iPhone.</h2>
     <div class="product-section__body">
-      <p>ClockFaces has no account, no ads and no analytics. Your location and motion stay on your iPhone. RevenueCat verifies and restores the Pro purchase.</p>
+      <p>ClockFaces has no account and no ads. Your location and motion stay on your iPhone. Anonymous usage statistics, such as which clocks are used and for how long, go to TelemetryDeck.</p>
       <p>Read the <a href="{{ '/clockfaces/privacy/' | relative_url }}">full privacy policy</a>.</p>
     </div>
   </div>
