@@ -38,6 +38,8 @@
     {%- endfor -%}
   </div>
   {%- endif -%}
+  {%- if media.source_url and media.source_url != "" -%}
   <p class="store-gallery__source"><a href="{{ media.source_url | escape }}" rel="noopener">View on the App Store <span aria-hidden="true">↗</span></a></p>
+  {%- endif -%}
 </section>
 {%- endif -%}

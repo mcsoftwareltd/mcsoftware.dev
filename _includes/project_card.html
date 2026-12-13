@@ -1,5 +1,6 @@
 {%- comment -%}App details with official download badges and verified store screenshots.{%- endcomment -%}
 {%- assign p = include.project -%}
+{%- assign project_media = site.data.store_media[p.slug] -%}
 <article class="project-card" id="{{ p.slug }}">
   <div class="project-card__intro">
     <div class="project-card__identity">
@@ -21,13 +22,15 @@
     <div class="project-card__meta">
       {%- if p.url and p.url != "" -%}
       <a href="{{ p.url | relative_url }}" class="project-card__link">Explore {{ p.name }} <span aria-hidden="true">↗</span></a>
+      {%- if project_media.demo -%}
+      <a href="{{ p.url | relative_url }}#demo" class="project-card__link" aria-label="Watch the {{ p.name | escape }} demo">Watch demo</a>
+      {%- endif -%}
       {%- endif -%}
       {%- if p.external_url and p.external_url != "" -%}
       <a href="{{ p.external_url }}" class="project-card__link" rel="noopener">{{ p.external_url | remove: 'https://' }} <span aria-hidden="true">↗</span></a>
       {%- endif -%}
     </div>
   </div>
-  {%- assign project_media = site.data.store_media[p.slug] -%}
   {%- if project_media.screenshots.size > 0 -%}
   <div class="project-card__previews">{% include app_screenshots.html slug=p.slug context="home" %}</div>
   {%- endif -%}

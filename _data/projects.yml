@@ -81,16 +81,16 @@
   external_url: ""
 
 - slug: lovelynotes
-  name: Lovely Notes
-  tagline: A shared canvas widget for two.
+  name: Stickers Together
+  tagline: A sticky note for two Home Screens.
   description: >-
-    A little canvas you share with one person, right on your Home Screen.
-    Draw, write, drop stickers and photo cut-outs, and see what they
-    leave on your widget moments later. Kept in your own iCloud.
+    Draw a heart, leave a love note or turn a favourite photo into a
+    sticker. Share the page with one person through iCloud and see
+    their reply on your widget.
   platforms: iPhone, iPad
   icon: /assets/images/lovelynotes/icon.png
   show_icon: true
-  icon_placeholder: "L"
+  icon_placeholder: "S"
   url: /lovelynotes/
   app_store: ""
   testflight: https://testflight.apple.com/join/uw5k1CSw

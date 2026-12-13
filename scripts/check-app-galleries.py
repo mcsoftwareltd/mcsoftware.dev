@@ -19,6 +19,10 @@ def main():
     args = parser.parse_args()
     base = args.base_url.rstrip('/')
     assert args.axe.is_file(), 'Supply an existing axe.min.js bundle'
+    media = json.loads((pathlib.Path(__file__).resolve().parents[1] / '_data/store_media.json').read_text())
+    galleries = {slug: app for slug, app in media.items() if app.get('screenshots')}
+    expected_images = [shot['src'] for app in galleries.values()
+                       for shot in app['screenshots'] + app.get('android_screenshots', [])]
     errors = []
     report = {'viewports': [], 'accessibility': [], 'interactions': [], 'page_errors': errors}
     if args.report_dir:
@@ -35,8 +39,9 @@ def main():
                 page.set_viewport_size({'width': width, 'height': 1100})
                 page.goto(base + '/', wait_until='networkidle')
                 page.evaluate('document.fonts.ready')
-                assert page.locator('.project-card').count() == 5
-                assert page.locator('[data-gallery]').count() == 4
+                project_count = int(page.locator('.projects-section__count').inner_text().split()[0])
+                assert page.locator('.project-card').count() == project_count
+                assert page.locator('[data-gallery]').count() == len(galleries)
                 assert not page.locator('.prototype-switcher, .app-stage-tabs, [data-variant-step]').count()
                 assert page.evaluate('!document.documentElement.hasAttribute("data-variant")')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (theme, width)
@@ -85,20 +90,31 @@ def main():
         for slug, appid in expected.items():
             assert appid in page.locator(f'#{slug} .store-badge--apple').get_attribute('href')
         assert 'com.mcsoftware.myvinyl' in page.locator('#myvinyl .store-badge--google').get_attribute('href')
-        assert not page.locator('#ridenav .store-badge').count()
-        assert 'testflight.apple.com' in page.locator('#ridenav .beta-download').get_attribute('href')
+        for slug in ['ridenav', 'lovelynotes']:
+            assert not page.locator(f'#{slug} .store-badge').count()
+            assert 'testflight.apple.com' in page.locator(f'#{slug} .beta-download').get_attribute('href')
+        assert not page.locator('#lovelynotes .store-gallery__source').count()
+        assert page.locator('#lovelynotes a[href="/lovelynotes/#demo"]').count() == 1
         images = page.locator('.store-shot img').evaluate_all('(els)=>els.map(el=>el.getAttribute("src"))')
-        assert len(set(images)) == 17
+        assert sorted(images) == sorted(expected_images)
         for path in set(images + ['/assets/store/badges/app-store.svg', '/assets/store/badges/google-play.png']):
             assert context.request.get(base + path).status == 200, path
-        for slug in ['echoai', 'mapink', 'weekwise', 'ridenav']:
+        for slug in ['echoai', 'mapink', 'weekwise', 'ridenav', 'lovelynotes']:
             page.goto(base + '/' + slug + '/', wait_until='networkidle')
             assert page.locator('.store-downloads a').count() >= 1
-            assert page.locator('[data-gallery]').count() == (0 if slug == 'ridenav' else 1)
+            assert page.locator('[data-gallery]').count() == int(slug in galleries)
+            if slug == 'lovelynotes':
+                assert page.locator('[data-rail="apple"] img').count() == len(galleries[slug]['screenshots'])
+                assert not page.locator('.store-gallery__source').count()
+                demo = page.locator('video#demo[controls][playsinline]')
+                assert demo.get_attribute('src') == galleries[slug]['demo']['src']
+                assert not demo.evaluate('video => video.autoplay')
+                for attr in ['poster', 'src']:
+                    assert context.request.head(base + demo.get_attribute(attr)).ok
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(base + '/echoai/privacy/', wait_until='networkidle')
         assert not page.locator('script[src*="app-galleries"], link[href*="app-galleries"]').count()
-        report['interactions'].extend(['all download destinations', '17 distinct image HTTP checks', 'four product pages', 'legal pages unchanged'])
+        report['interactions'].extend(['all download destinations', f'{len(set(images))} distinct image HTTP checks', 'product galleries and beta links', 'legal pages unchanged'])
 
         nojs = browser.new_context(java_script_enabled=False)
         fallback = nojs.new_page()
