@@ -8,13 +8,14 @@ from playwright.sync_api import expect, sync_playwright
 def check_layout(page):
     for width in (320, 390, 440, 441, 640, 641, 820, 834, 1440):
         page.set_viewport_size({"width": width, "height": 844})
+        # WebKit can report the new viewport before it applies the media queries.
+        links = ["Support"]
+        if width > 640:
+            links = ["How it works", "Support", "Artist Studio"]
+        if width > 820:
+            links.insert(1, "App icons")
+        expect(page.locator("header nav a:visible")).to_have_text(links)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px"
-        links = page.locator("header nav a:visible").all_text_contents()
-        assert "Support" in links, (width, links)
-        if width <= 640:
-            assert links == ["Support"], (width, links)
-        else:
-            assert "Artist Studio" in links, (width, links)
         sizes = page.locator(".preview button").evaluate_all(
             "buttons => buttons.map(b => [b.getAttribute('aria-label'), b.offsetWidth, b.offsetHeight])"
         )
