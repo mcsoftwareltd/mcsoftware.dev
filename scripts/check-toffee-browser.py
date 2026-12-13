@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Check the standalone Toffee site served from _site-toffee with Playwright."""
+import argparse
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check_layout(page):
+    for width in (320, 390, 440, 441, 640, 641, 820, 834, 1440):
+        page.set_viewport_size({"width": width, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px"
+        links = page.locator("header nav a:visible").all_text_contents()
+        assert "Support" in links, (width, links)
+        if width <= 640:
+            assert links == ["Support"], (width, links)
+        else:
+            assert "Artist Studio" in links, (width, links)
+        sizes = page.locator(".preview button").evaluate_all(
+            "buttons => buttons.map(b => [b.getAttribute('aria-label'), b.offsetWidth, b.offsetHeight])"
+        )
+        assert len(sizes) == 7 and all(min(w, h) >= 44 for _, w, h in sizes), (width, sizes)
+
+
+def check_access(page):
+    first, last = page.locator(".access a.button").all()
+    expect(first).to_be_visible()
+    expect(last).to_have_attribute("href", first.get_attribute("href"))
+    link = page.locator('a[href="#free"]')
+    link.press("Enter")
+    answer = page.locator("#free p")
+    expect(answer).to_be_in_viewport()
+    expect(last).to_be_in_viewport()
+    page.locator("#free summary").press("Space")
+    expect(answer).to_be_hidden()
+    link.press("Enter")
+    expect(answer).to_be_visible()
+
+
+def check_preview(page):
+    note = page.get_by_role("textbox", name="Edit the sample note")
+    mirror = page.locator("[data-mirror]")
+    original = note.input_value()
+    page.get_by_role("button", name="Edit note").press("Enter")
+    expect(note).to_be_focused()
+    message = "See you at the park at five!"
+    note.fill(message)
+    expect(mirror).to_have_text(message)
+    expect(page.locator("#note-status")).to_contain_text("limit")
+    assert mirror.evaluate("""el => {
+        // A trailing space can create a separate client rect on the same line.
+        const sample = el.cloneNode(true)
+        sample.style.height = 'auto'
+        el.after(sample)
+        const lines = sample.offsetHeight / parseFloat(getComputedStyle(sample).lineHeight)
+        sample.remove()
+        return Math.round(lines) === 2
+    }"""), "Expected two lines in the widget"
+    assert page.locator("#message, [data-mirror]").evaluate_all("""nodes => nodes.every(
+        n => n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1
+    )"""), "The sample is clipped"
+    note.press("x")
+    expect(note).to_have_value(message)
+    expect(page.locator("#note-status")).to_be_visible()
+    stickers = page.locator(".note .sticker")
+    expect(stickers).to_have_count(2)
+    default_sticker = stickers.first.evaluate("img => img.src")
+    for choice in page.locator(".tray [aria-pressed]").all():
+        choice.click()
+        expect(choice).to_have_attribute("aria-pressed", "true")
+        source = choice.locator("img").evaluate("img => img.src")
+        for sticker in stickers.all():
+            expect(sticker).to_have_js_property("src", source)
+            assert not sticker.evaluate("el => el.getAnimations().length"), "Reduced motion ignored"
+    page.locator(".reset").press("Enter")
+    expect(note).to_have_value(original)
+    expect(mirror).to_have_text(original)
+    for sticker in stickers.all():
+        expect(sticker).to_have_js_property("src", default_sticker)
+    for icon in page.locator(".icon-options button").all():
+        icon.click()
+        src = icon.locator("img").get_attribute("src")
+        expect(page.locator(".icon-sample .app-icon")).to_have_attribute("src", src)
+        expect(page.locator("[data-home-icon]")).to_have_attribute("href", src)
+
+
+def check_demo(page, simulate_failure=False):
+    watch = page.locator(".watch")
+    video = page.locator("dialog video")
+    url = watch.evaluate("link => link.href")
+    if simulate_failure:
+        page.route(url, lambda route: route.fulfill(status=404))
+    watch.press("Enter")
+    if simulate_failure:
+        retry = page.get_by_role("button", name="Retry")
+        expect(retry).to_be_focused()
+        expect(page.locator(".playback-error a")).to_have_attribute("href", watch.get_attribute("href"))
+        page.unroute(url)
+        retry.press("Enter")
+    expect(video).to_be_visible()
+    page.wait_for_function("document.querySelector('video').currentTime > 0", timeout=10000)
+    page.keyboard.press("Escape")
+    expect(page.locator("dialog")).to_be_hidden()
+    expect(watch).to_be_focused()
+    expect(video).to_have_js_property("paused", True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-url", default="http://127.0.0.1:4001")
+    engine = parser.add_mutually_exclusive_group()
+    engine.add_argument("--browser", help="Installed Chromium or Chrome executable")
+    engine.add_argument("--webkit", action="store_true", help="Run in Playwright WebKit")
+    args = parser.parse_args()
+    base = args.base_url.rstrip("/") + "/"
+    with sync_playwright() as playwright:
+        browser_type = playwright.webkit if args.webkit else playwright.chromium
+        browser = browser_type.launch(executable_path=args.browser)
+        page = browser.new_page(reduced_motion="reduce")
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base)
+        check_layout(page)
+        page.set_viewport_size({"width": 390, "height": 844})
+        check_access(page)
+        check_preview(page)
+        check_demo(page, simulate_failure=True)
+        page.reload()
+        check_demo(page)
+        page.goto(base + "privacy/")
+        page.locator("header .help").click()
+        expect(page.locator("#support")).to_be_in_viewport()
+        assert not errors, errors
+
+        fallback = browser.new_page(java_script_enabled=False)
+        fallback.goto(base)
+        expect(fallback.locator("#message")).not_to_be_editable()
+        expect(fallback.locator(".tray")).to_be_hidden()
+        expect(fallback.locator(".try-icon")).to_be_hidden()
+        expect(fallback.locator(".watch")).to_have_attribute("href", fallback.locator("video").get_attribute("src"))
+        fallback.locator("#free summary").click()
+        expect(fallback.locator("#free p")).to_be_visible()
+        browser.close()
+    print(f"{browser_type.name} passed layout, invites, preview, demo recovery, support and no-JS checks.")
+
+
+if __name__ == "__main__":
+    main()

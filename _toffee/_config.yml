@@ -1,0 +1,5 @@
+url: https://gettoffee.app
+title: Toffee
+permalink: pretty
+theme: null
+exclude: [Gemfile, Gemfile.lock, art/pip.png]

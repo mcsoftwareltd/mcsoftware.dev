@@ -1,0 +1,133 @@
+// The sample note lives only on this page. Both views use the same text and sticker.
+const preview = document.querySelector('.preview')
+const input = preview.querySelector('#message')
+const mirror = preview.querySelector('[data-mirror]')
+const edit = preview.querySelector('.edit')
+const tray = preview.querySelector('.tray')
+const choices = tray.querySelectorAll('[aria-pressed]')
+const noteStatus = preview.querySelector('#note-status')
+
+function updateText() {
+  mirror.textContent = input.value || input.placeholder
+  // Let the browser wrap both lines without moving the caret or inserting breaks.
+  const fits = node => node.scrollHeight <= node.clientHeight + 1 && node.scrollWidth <= node.clientWidth + 1
+  for (const scale of [1, .92, .84, .76, .68]) {
+    preview.style.setProperty('--scale', scale)
+    if (fits(input) && fits(mirror)) break
+  }
+  const left = input.maxLength - input.value.length
+  if (!fits(input) || !fits(mirror)) noteStatus.textContent = 'Shorten your note to fit two lines.'
+  else if (!left) noteStatus.textContent = `Two lines max. ${input.maxLength}-character limit reached.`
+  else noteStatus.textContent = document.activeElement === input
+    ? `Two lines max. ${left} character${left === 1 ? '' : 's'} left.`
+    : ''
+}
+
+function chooseSticker(button) {
+  for (const option of choices) option.setAttribute('aria-pressed', String(button === option))
+  for (const sticker of preview.querySelectorAll('.sticker')) {
+    sticker.src = button.querySelector('img').src
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sticker.animate([{ scale: 0.8 }, { scale: 1.12 }, { scale: 1 }], { duration: 240 })
+    }
+  }
+}
+
+function checkInsertion(event, text) {
+  const next = input.value.slice(0, input.selectionStart) + text + input.value.slice(input.selectionEnd)
+  if (next.length > input.maxLength || next.split('\n').length > 2) {
+    event.preventDefault()
+    const action = event.type === 'paste' ? 'Paste skipped.' : 'Limit reached.'
+    noteStatus.textContent = `${action} Max ${input.maxLength} characters, 2 lines.`
+  }
+}
+
+// WebKit can truncate clipboard text to maxlength before firing beforeinput.
+input.addEventListener('paste', event => {
+  checkInsertion(event, event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n'))
+})
+input.addEventListener('beforeinput', event => {
+  if (event.isComposing || !event.inputType.startsWith('insert')) return
+  checkInsertion(event, event.inputType === 'insertLineBreak' ? '\n' : event.data || '')
+})
+input.addEventListener('scroll', () => {
+  mirror.scrollTop = input.scrollTop * mirror.clientHeight / input.clientHeight
+})
+input.addEventListener('input', updateText)
+input.addEventListener('focus', updateText)
+input.addEventListener('blur', updateText)
+input.readOnly = false
+edit.hidden = tray.hidden = false
+updateText()
+window.addEventListener('resize', updateText)
+edit.addEventListener('click', () => {
+  input.focus()
+  input.select()
+})
+for (const choice of choices) choice.addEventListener('click', () => chooseSticker(choice))
+tray.querySelector('.reset').addEventListener('click', () => {
+  input.value = input.defaultValue
+  updateText()
+  chooseSticker(choices[0])
+})
+
+// Only the two example Home Screens change. The brand and site icon stay on Sticky Curl.
+const iconChoices = document.querySelectorAll('.icon-options button')
+const iconSample = document.querySelector('.icon-sample .app-icon')
+const iconCaption = document.querySelector('.icon-caption')
+document.querySelector('.try-icon').hidden = false
+for (const button of iconChoices) {
+  button.disabled = false
+  button.addEventListener('click', () => {
+    for (const option of iconChoices) option.setAttribute('aria-pressed', String(option === button))
+    const source = button.querySelector('img').getAttribute('src')
+    iconSample.src = source
+    preview.querySelector('[data-home-icon]').setAttribute('href', source)
+    iconCaption.querySelector('strong').textContent = button.getAttribute('aria-label')
+    iconCaption.querySelector('span').textContent = button.dataset.detail
+  })
+}
+
+// Open the answer before the browser scrolls, even on a second visit to the same hash.
+const free = document.querySelector('#free')
+document.querySelector('a[href="#free"]').addEventListener('click', () => { free.open = true })
+function revealFreePlan() {
+  if (location.hash === '#free') free.open = true
+}
+window.addEventListener('hashchange', revealFreePlan)
+revealFreePlan()
+
+const demo = document.querySelector('dialog')
+const video = demo.querySelector('video')
+if (demo.showModal) {
+  const fallback = demo.querySelector('.playback-error')
+  function showPlaybackError() {
+    video.hidden = true
+    fallback.hidden = false
+    if (demo.open) fallback.querySelector('button').focus()
+  }
+  function playDemo() {
+    // When autoplay is blocked, the native play button still works.
+    video.play().catch(error => {
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') showPlaybackError()
+    })
+  }
+  video.addEventListener('error', showPlaybackError)
+  fallback.querySelector('button').addEventListener('click', () => {
+    fallback.hidden = true
+    video.hidden = false
+    video.focus()
+    video.load()
+    playDemo()
+  })
+  document.querySelector('.watch').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    demo.showModal()
+    if (!video.hidden) playDemo()
+  })
+  demo.addEventListener('close', () => video.pause())
+  demo.addEventListener('click', event => {
+    if (event.target === demo) demo.close()
+  })
+}

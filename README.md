@@ -25,3 +25,17 @@ EchoAI privacy/terms live at `echoai/privacy.md` and `echoai/terms.md`. Edit the
 ## Deploying
 
 Push to `main`. GitHub Pages builds automatically.
+
+## Toffee
+
+`scripts/build-toffee` builds the standalone [Toffee](https://gettoffee.app/) site in `_site-toffee/`. It stages the files in `_toffee/` alongside the existing app icon, video, privacy policy and project data. Run `bundle exec ruby scripts/check-toffee.rb` to verify the result. To preview locally, run `python3 -m http.server 4001 --bind 127.0.0.1 --directory _site-toffee`.
+
+Use an independent static deployment for `gettoffee.app`. Copy the contents of `_site-toffee/` to the root of `mcsoftwareltd/gettoffee.app` on `main`. Preserve the live `storefront.json` artist schedule, `README.md` and `CNAME` in that repository. Keep the portfolio's root CNAME set to `mcsoftware.dev` and its `/lovelynotes/` and `/lovelynotes/privacy/` routes intact. Before shipping app builds, verify HTTPS at the root, `/#support` and `/privacy/`.
+
+In `_data/projects.yml`, the dashboard URL points to the authenticated Artist Studio root. Signed-out visitors are asked to sign in there. The landing page never receives account credentials or artist uploads. The interactive note stays in the page and resets on reload. Use `beta_request` until a public TestFlight link is confirmed, then replace that key with `testflight`. Use `app_store` for release and remove the beta key.
+
+The widget preview follows the [Locket welcome screen on Mobbin](https://mobbin.com/explore/screens/4780f66d-0f0d-4f78-bd00-8b16382aa380). The illustrated artist section draws on [Mobbin's landing-page examples](https://mobbin.com/explore/sites/sections/landing-page). Artwork comes from Toffee, Artist Studio's sticker sheet and the Basics pack, with the Fluent Emoji licence in `_toffee/art/`.
+
+The shared `assets/images/lovelynotes/icon.png` is the default iOS rendition of `ToffeeStickyCurl.icon`. The site previews four icons from the app. The picker only changes the two Home Screen illustrations on the page.
+
+The standalone demo and poster are `_toffee/art/exchange.mp4` and `_toffee/art/exchange.webp`. The original `art/demo.mp4` remains available to the portfolio. To check the local preview with Playwright, run `python3 scripts/check-toffee-browser.py --webkit` and repeat with `--browser` followed by the path to Chrome for H.264 playback.

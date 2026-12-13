@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#fff9ef">
+    <meta name="description" content="{{ page.description | escape }}">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ site.url }}/art/icon.png">
+    <meta property="og:image:alt" content="Toffee’s Sticky Curl icon, a handwritten yellow note with a drop of caramel on plum">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    {% assign product = site.data.projects | where: "slug", "lovelynotes" | first %}
+    {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = '../' %}{% endif %}
+    {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
+    <link rel="icon" type="image/png" href="{{ root }}art/icon.png">
+    <link rel="apple-touch-icon" href="{{ root }}art/icon.png">
+    <link rel="stylesheet" href="{{ root }}toffee.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="logo" href="{{ home }}#main" aria-label="Toffee home"><img src="{{ root }}art/icon.png" alt="" width="44" height="44">Toffee</a>
+      <nav aria-label="Main">
+        <a class="how" href="{{ home }}#how">How it works</a>
+        <a class="icons-link" href="{{ home }}#icons">App icons</a>
+        <a class="help" href="{{ home }}#support">Support</a>
+        <a class="outline" href="{{ product.artist_dashboard }}" rel="noreferrer">Artist Studio</a>
+      </nav>
+    </header>
+    <main id="main">{{ content }}</main>
+    <footer class="wrap">
+      <span>Made by <a href="https://mcsoftware.dev/">MC Software</a></span>
+      <nav aria-label="Footer">
+        <a href="{{ home }}#support">Support</a>
+        <a href="{{ root }}privacy/index.html">Privacy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+        <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
+      </nav>
+    </footer>
+  </body>
+</html>

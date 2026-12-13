@@ -7,3 +7,7 @@ vendor/
 Gemfile.lock
 .DS_Store
 .gstack/
+
+_site-toffee/
+_site-toffee.zip
+_toffee-build.*/

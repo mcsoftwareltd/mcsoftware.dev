@@ -1,0 +1,18 @@
+#!/bin/sh
+# Build just the public product site. Never replace the portfolio's CNAME.
+set -eu
+cd "$(dirname "$0")/.."
+stage=$(mktemp -d "$(pwd -P)/_toffee-build.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+cp -R _toffee/. "$stage/"
+mkdir "$stage/_data"
+cp _data/projects.yml "$stage/_data/"
+cp assets/images/lovelynotes/icon.png \
+   assets/store/lovelynotes/demo.mp4 assets/store/lovelynotes/demo.webp "$stage/art/"
+# Reuse the policy markdown, giving it its own root on the product domain.
+sed 's|^permalink: /lovelynotes/privacy/$|permalink: /privacy/|' lovelynotes/privacy.md > "$stage/privacy.md"
+bundle exec jekyll build --source "$stage" --config "$stage/_config.yml" --destination "$PWD/_site-toffee"
+# GitHub Pages should serve the generated HTML without another Jekyll pass.
+touch _site-toffee/.nojekyll
+test -f _site-toffee/privacy/index.html
+cmp _toffee/CNAME _site-toffee/CNAME

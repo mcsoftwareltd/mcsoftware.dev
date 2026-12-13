@@ -1,0 +1,85 @@
+---
+layout: default
+title: "Toffee: sticky note widget for iPhone and iPad"
+description: Toffee is a sticky note widget for iPhone and iPad. Share handwritten notes, doodles and photo stickers with up to five friends right on your Home Screens.
+icons:
+  - { name: Sticky Curl, file: icon, detail: "A handwritten note with a drop of caramel." }
+  - { name: Snip, file: snip, detail: "A cat cutout with a hand-drawn crown." }
+  - { name: Sticky Pudding, file: sticky-pudding, detail: "A sponge cake dripping with toffee sauce." }
+  - { name: Foil Star, file: foil-star, detail: "A winking star with a holographic shine." }
+---
+{% assign app = site.data.projects | where: "slug", "lovelynotes" | first %}
+{% assign demo = "art/exchange.mp4" %}
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="pitch">
+    <h1 id="headline">Notes that<br><span>stick.<svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span></h1>
+    <p class="lead">Toffee is a sticky note widget for up to six people. Leave a little “good luck” on a friend’s Home Screen and get a doodle back.</p>
+    {%- include access.html demo=demo %}
+    <p class="platforms"><span>For iPhone and iPad, iOS 27.2 or later</span> <a href="#free">The medium widget is free</a></p>
+  </div>
+  {% include preview.html %}
+</section>
+<section class="steps wrap" id="how" aria-labelledby="how-heading">
+  <h2 id="how-heading">How it works</h2>
+  <ol>
+    <li><img src="art/flowers.png" width="82" height="82" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
+    <li><img src="art/hug.png" width="82" height="82" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. Everyone can draw on the same canvas, or you can keep one just for you.</p></li>
+    <li><img src="art/icon.png" class="app-icon" width="74" height="74" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear there as the widget refreshes.</p></li>
+  </ol>
+</section>
+<section class="icons wrap" id="icons" aria-labelledby="icons-title">
+  <div class="icon-sample" aria-hidden="true">
+    <img class="wallpaper" src="art/sunset.svg" width="320" height="664" alt="" loading="lazy">
+    <img class="app-icon" src="art/{{ page.icons.first.file }}.png" width="160" height="160" alt="" loading="lazy">
+    <span>Toffee</span>
+  </div>
+  <div>
+    <h2 id="icons-title">Pick your icon.</h2>
+    <p><span class="try-icon" hidden>Try one here. </span>To change it on your device, tap the canvas name in Toffee, then choose <strong>App icon</strong>.</p>
+    <div class="icon-options" role="group" aria-label="Preview a Toffee app icon">
+      {% for icon in page.icons %}
+        <button type="button" aria-label="{{ icon.name }}" aria-pressed="{{ forloop.first }}" data-detail="{{ icon.detail | escape }}" disabled>
+          <img src="art/{{ icon.file }}.png" width="76" height="76" alt="" loading="lazy">
+        </button>
+      {% endfor %}
+    </div>
+    <p class="icon-caption" aria-live="polite" aria-atomic="true"><strong>{{ page.icons.first.name }}</strong> <span>{{ page.icons.first.detail }}</span></p>
+  </div>
+</section>
+<section id="artists" class="artists wrap" aria-labelledby="artist-title">
+  <img src="art/artists.svg" width="560" height="510" alt="A sticker sheet with a smiling cat, star, heart and flower" loading="lazy">
+  <div>
+    <h2 id="artist-title">Draw stickers<br> for Toffee.</h2>
+    <p>Already invited? Open Artist Studio to upload your pack, read feedback and see how your stickers are selling.</p>
+    <div class="actions">
+      <a class="button" href="{{ app.artist_dashboard }}" rel="noreferrer">Artist Studio</a>
+      <a class="interest" href="mailto:matteo@mcsoftware.dev?subject=Toffee%20artist%20portfolio">Send a portfolio</a>
+    </div>
+  </div>
+</section>
+<section class="support wrap" id="support" aria-labelledby="questions">
+  <div><h2 id="questions">Need a hand?</h2><p><a href="mailto:matteo@mcsoftware.dev?subject=Toffee%20support">Email support</a></p></div>
+  <div>
+    <details><summary>How do I add the widget?</summary><p>Touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee, choose a size and tap Add Widget. The medium widget is free.</p></details>
+    <details><summary>How do I share my canvas?</summary><p>Sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>. Send a direct invitation to one person or choose <strong>Share a family link</strong> for a group. Approve each request in <strong>Sharing</strong>. Up to six people can join in, including you.</p></details>
+    <details><summary>Why hasn’t the widget updated?</summary><p>iOS decides when widgets refresh. Open Toffee to check for new notes and refresh the picture on your Home Screen.</p></details>
+    <details><summary>Can I keep my notes private?</summary><p>Yes. Your canvas stays in your iCloud account unless you share it. To stop sharing or leave, tap the canvas name and choose Sharing. Read the <a href="privacy/index.html">app privacy policy</a>.</p></details>
+    <details id="free"><summary>What’s included for free?</summary><p>Start with the medium widget, basic drawing tools and Basics stickers. One Canvas Plus subscription covers everyone on the canvas and adds more widget sizes, brushes and daily Memories. Some sticker packs are sold separately.</p></details>
+    {%- include access.html %}
+  </div>
+</section>
+<dialog aria-label="Toffee app demo">
+  <form method="dialog"><button aria-label="Close demo">×</button></form>
+  {%- assign description = "A friend sees your note when their widget refreshes. They draw a heart on the shared canvas. You see it the next time your widget refreshes." %}
+  <video controls playsinline preload="none" poster="art/exchange.webp" src="{{ demo }}" aria-label="{{ description }}"></video>
+  <div class="playback-error" hidden>
+    <h2>Demo unavailable</h2>
+    <p role="alert">This video could not play. Try again or open the video directly.</p>
+    <p>{{ description }}</p>
+    <div class="actions">
+      <button class="button" type="button">Retry</button>
+      <a href="{{ demo }}">Open video</a>
+    </div>
+  </div>
+</dialog>
+<script defer src="toffee.js"></script>
