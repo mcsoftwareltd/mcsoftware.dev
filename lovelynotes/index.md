@@ -5,8 +5,13 @@ permalink: /lovelynotes/
 canonical_url: https://gettoffee.app/
 title: "Toffee: sticky note widget for iPhone and iPad"
 description: Toffee is a sticky note widget for up to six people. Leave each other handwritten notes, doodles and photo stickers, or keep a scrapbook of your own.
-image: /assets/images/lovelynotes/icon.png
+image: https://gettoffee.app/art/icon.png
 ---
+
+<script>
+  // Keep existing deep links like #demo and the no-script product page available.
+  if (!window.location.hash) window.location.replace({{ page.canonical_url | jsonify }});
+</script>
 
 {% assign project = site.data.projects | where: "slug", "lovelynotes" | first %}
 {% assign demo = site.data.store_media[project.slug].demo %}

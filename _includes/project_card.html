@@ -3,7 +3,11 @@
 {%- assign project_media = site.data.store_media[p.slug] -%}
 <article class="project-card" id="{{ p.slug }}">
   <div class="project-card__intro">
+    {% if p.feature_website %}
+    <a class="project-card__identity" href="{{ p.external_url }}" aria-label="Visit {{ p.name | escape }}">
+    {% else %}
     <div class="project-card__identity">
+    {% endif %}
       <div class="project-card__icon">
         {%- if p.show_icon and p.icon -%}
         <img src="{{ p.icon | relative_url }}" alt="{{ p.name }} app icon" width="96" height="96">
@@ -15,18 +19,25 @@
         <p class="project-card__platforms">{{ p.platforms }}</p>
         <h2 class="project-card__name">{{ p.name }}</h2>
       </div>
-    </div>
+    {% if p.feature_website %}</a>{% else %}</div>{% endif %}
     <p class="project-card__tagline">{{ p.tagline }}</p>
     <p class="project-card__desc">{{ p.description }}</p>
+    {% if p.feature_website %}
+    <a class="beta-download" href="{{ p.external_url }}">Visit {{ p.external_url | remove: 'https://' }} <span aria-hidden="true">↗</span></a>
+    {% else %}
     {% include store_badges.html project=p %}
+    {% endif %}
     <div class="project-card__meta">
-      {%- if p.external_url.size > 0 -%}
+      {%- if p.feature_website -%}
+      <a class="project-card__link" href="{{ p.beta_request }}">Request a beta invite</a>
+      {%- elsif p.external_url.size > 0 -%}
       <a href="{{ p.external_url }}" class="project-card__link" rel="noopener">{{ p.external_url | remove: 'https://' }} <span aria-hidden="true">↗</span></a>
       {%- elsif p.url.size > 0 -%}
       <a href="{{ p.url | relative_url }}" class="project-card__link">Explore {{ p.name }} <span aria-hidden="true">↗</span></a>
       {%- endif -%}
-      {%- if project_media.demo and p.url.size > 0 -%}
-      <a href="{{ p.url | relative_url }}#demo" class="project-card__link" aria-label="Watch the {{ p.name | escape }} demo">Watch demo</a>
+      {%- if p.demo_url or project_media.demo and p.url.size > 0 -%}
+      {%- assign local_demo = p.url | relative_url | append: '#demo' -%}
+      <a href="{{ p.demo_url | default: local_demo }}" class="project-card__link" aria-label="Watch the {{ p.name | escape }} demo">Watch demo</a>
       {%- endif -%}
     </div>
   </div>

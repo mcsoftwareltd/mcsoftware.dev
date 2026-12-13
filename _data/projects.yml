@@ -88,7 +88,7 @@
     message, a doodle or a photo sticker on a friend’s Home Screen
     and see their reply on yours.
   platforms: iPhone, iPad
-  icon: /assets/images/lovelynotes/icon.png
+  icon: https://gettoffee.app/art/icon.png
   show_icon: true
   icon_placeholder: "T"
   url: /lovelynotes/
@@ -96,6 +96,8 @@
   beta_request: "mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite"
   artist_dashboard: https://stickers-together-pilot.fly.dev/
   external_url: https://gettoffee.app
+  feature_website: true
+  demo_url: https://gettoffee.app/art/demo.mp4
 
 - slug: clockfaces
   name: ClockFaces
