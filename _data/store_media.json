@@ -193,7 +193,7 @@
       "src": "/assets/store/lovelynotes/demo.mp4",
       "poster": "/assets/store/lovelynotes/demo.webp"
     },
-    "screenshots_method": "Stickers Together, English iPhone captures from LovelyNotesTests/AppStoreShots.swift. Original compositions scaled to 1100px tall at WebP quality 90.",
+    "screenshots_method": "Toffee, English iPhone captures from LovelyNotesTests/AppStoreShots.swift. Original compositions scaled to 1100px tall at WebP quality 90.",
     "screenshots": [
       {
         "src": "/assets/store/lovelynotes/01.webp",
@@ -224,14 +224,6 @@
         "width": 506,
         "height": 1100,
         "alt": "Keep it, let it fade, or start fresh. Notes are set to fade away after 24 hours.",
-        "source_width": 1320,
-        "source_height": 2868
-      },
-      {
-        "src": "/assets/store/lovelynotes/05.webp",
-        "width": 506,
-        "height": 1100,
-        "alt": "Share it as a picture. The medium widget is ready to save to Photos or share with another app.",
         "source_width": 1320,
         "source_height": 2868
       }

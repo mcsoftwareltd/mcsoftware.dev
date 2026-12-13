@@ -81,7 +81,7 @@
   external_url: ""
 
 - slug: lovelynotes
-  name: Stickers Together
+  name: Toffee
   tagline: A sticky note for two Home Screens.
   description: >-
     Draw a heart, leave a love note or turn a favourite photo into a
@@ -90,7 +90,7 @@
   platforms: iPhone, iPad
   icon: /assets/images/lovelynotes/icon.png
   show_icon: true
-  icon_placeholder: "S"
+  icon_placeholder: "T"
   url: /lovelynotes/
   app_store: ""
   testflight: https://testflight.apple.com/join/uw5k1CSw

@@ -7,12 +7,12 @@ The portfolio uses the approved **Store shelves (A)** layout: app identity, desc
 - `_data/projects.yml` owns app names, copy, icons and exact store URLs.
 - `_data/store_media.json` owns platform labels, screenshot source URLs, local image paths, dimensions and alt text. Its `_sources` entry records first-party badge provenance.
 - `assets/store/<slug>/` contains proportionally optimized store screenshots or first-party app captures. Only use genuine screenshots of the app.
-- For a beta with first-party captures, omit the gallery `source_url` to hide the App Store link. Keep the TestFlight invitation in `_data/projects.yml`. See Stickers Together (`lovelynotes`) for an example.
+- For a beta with first-party captures, omit the gallery `source_url` to hide the App Store link. Keep the TestFlight invitation in `_data/projects.yml`. See Toffee (`lovelynotes`) for an example.
 - `{% raw %}{% include store_badges.html project=project %}{% endraw %}` renders official App Store/Google Play artwork only for actual published links. A TestFlight URL renders a separate beta action.
 - `{% raw %}{% include app_screenshots.html slug="mapink" context="product" %}{% endraw %}` renders a gallery if real images exist. `context` plus `slug` makes rail IDs unique when rendering more than one instance on the same page.
 - Set `store_gallery: true` in page frontmatter to load gallery styling, behavior and the shared image viewer. Legal and unrelated pages do not load them.
 
-The home page has galleries for My Vinyl, MapInk, EchoAI, Weekwise and Stickers Together. My Vinyl also has a separate Android rail. RideNav has a TestFlight invitation only. FarmacoCalendar remains an unlisted coming-soon page.
+The home page has galleries for My Vinyl, MapInk, EchoAI, Weekwise and Toffee. My Vinyl also has a separate Android rail. RideNav has a TestFlight invitation only. FarmacoCalendar remains an unlisted coming-soon page.
 
 ## Interaction and accessibility
 
