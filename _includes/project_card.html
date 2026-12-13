@@ -20,14 +20,13 @@
     <p class="project-card__desc">{{ p.description }}</p>
     {% include store_badges.html project=p %}
     <div class="project-card__meta">
-      {%- if p.url and p.url != "" -%}
-      <a href="{{ p.url | relative_url }}" class="project-card__link">Explore {{ p.name }} <span aria-hidden="true">↗</span></a>
-      {%- if project_media.demo -%}
-      <a href="{{ p.url | relative_url }}#demo" class="project-card__link" aria-label="Watch the {{ p.name | escape }} demo">Watch demo</a>
-      {%- endif -%}
-      {%- endif -%}
-      {%- if p.external_url and p.external_url != "" -%}
+      {%- if p.external_url.size > 0 -%}
       <a href="{{ p.external_url }}" class="project-card__link" rel="noopener">{{ p.external_url | remove: 'https://' }} <span aria-hidden="true">↗</span></a>
+      {%- elsif p.url.size > 0 -%}
+      <a href="{{ p.url | relative_url }}" class="project-card__link">Explore {{ p.name }} <span aria-hidden="true">↗</span></a>
+      {%- endif -%}
+      {%- if project_media.demo and p.url.size > 0 -%}
+      <a href="{{ p.url | relative_url }}#demo" class="project-card__link" aria-label="Watch the {{ p.name | escape }} demo">Watch demo</a>
       {%- endif -%}
     </div>
   </div>

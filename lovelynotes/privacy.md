@@ -1,25 +1,26 @@
 ---
 layout: legal
 permalink: /lovelynotes/privacy/
+canonical_url: https://gettoffee.app/privacy/
 title: Privacy Policy
-project: Stickers Together
-project_url: /lovelynotes/
+project: Toffee
+project_url: https://gettoffee.app/
 kind: Privacy
 effective_date: 13 December 2026
-description: Stickers Together privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, and TelemetryDeck for usage statistics.
+description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, and TelemetryDeck for usage statistics.
 ---
 
 ## Summary
 
-Stickers Together is a Home Screen widget you can share with one other person. It has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features.
+This policy covers the Toffee app and its Home Screen widget. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features. Artist Studio is a separate, invitation-only website for sticker creators.
 
-Your canvas is stored in your own iCloud account through Apple's CloudKit. When you invite someone, Apple's iCloud sharing gives that one person access to the canvas. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
+Your canvas is stored in your own iCloud account through Apple's CloudKit. When you share a canvas, Apple's iCloud sharing gives the people you invite access to it. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 
 ## 1. Who we are
 
 "We," "us," and "MC Software" refer to **MC Software ltd** ([mcsoftware.dev](https://mcsoftware.dev)), a company registered in England and Wales under company number **16230837**. Contact: [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).
 
-## 2. What Stickers Together stores
+## 2. What Toffee stores
 
 The canvas you make can include:
 
@@ -33,31 +34,31 @@ The canvas is saved in your private iCloud database. A copy is kept in the app's
 
 With Canvas Plus, Memories keeps snapshots of your canvas on your device. You can turn off daily snapshots or delete individual memories in the app.
 
-## 3. Sharing with one person
+## 3. Sharing a canvas
 
-When you invite someone, Stickers Together uses iCloud sharing. You choose who to invite and how to send the invitation. The canvas is then shared with that one person and no one else. The person who accepts can see and change the shared canvas, and you can see what they add.
+When you invite someone, Toffee uses iCloud sharing. You choose who to invite and how to send the invitation. People who join the canvas can see and change it, and you can see what they add.
 
-To show that the other person is around and to keep both widgets in step, the app saves small records in the shared canvas: when each person was last active and which widget sizes they use. These records are visible only to the two of you.
+To show who is around and keep widgets in step, the app saves small records in the shared canvas: when each person was last active and which widget sizes they use. These records are visible only to the people on the canvas.
 
 Your name, as shown in iCloud sharing, comes from your Apple Account. Apple manages it, not MC Software.
 
-Either of you can end the sharing at any time from the app: the owner stops sharing, the other person leaves. Each of you then keeps your own copy of the canvas.
+The owner can stop sharing and other participants can leave from the app. Each person who leaves keeps a copy of the canvas.
 
 ## 4. Photos
 
-Stickers Together uses the system photo picker. The app receives only the photos you pick. It never reads the rest of your photo library. When you turn a photo into a sticker, the subject is cut out on your device. Photos you add to the canvas are saved with the canvas in iCloud and are visible to the person you share it with.
+Toffee uses the system photo picker. The app receives only the photos you pick. It never reads the rest of your photo library. When you turn a photo into a sticker, the subject is cut out on your device. Photos you add to the canvas are saved with the canvas in iCloud and are visible to the people you share it with.
 
-When you save a picture of your canvas, Stickers Together asks for permission to add it to your photo library. This permission only lets the app add pictures. It cannot read the photos already there. You can also share the picture directly with another app.
+When you save a picture of your canvas, Toffee asks for permission to add it to your photo library. This permission only lets the app add pictures. It cannot read the photos already there. You can also share the picture directly with another app.
 
 ## 5. Notifications
 
-Stickers Together asks for notification permission only when you choose to turn on notifications.
+Toffee asks for notification permission only when you choose to turn on notifications.
 
-If you allow notifications, iCloud can let you know when the other person changes the shared canvas. Your device can also remind you when the canvas has been empty for a while. You can turn notifications off at any time in Settings.
+If you allow notifications, iCloud can let you know when someone else changes the shared canvas. Your device can also remind you when the canvas has been empty for a while. You can turn notifications off at any time in Settings.
 
 ## 6. Apple iCloud
 
-Stickers Together needs you to be signed in to iCloud. Storage and sharing are provided by Apple's CloudKit service, and Apple's privacy practices apply to it. Canvas data counts toward your iCloud storage. MC Software does not receive your canvas data from Apple.
+Toffee needs you to be signed in to iCloud. Storage and sharing are provided by Apple's CloudKit service, and Apple's privacy practices apply to it. Canvas data counts toward your iCloud storage. MC Software does not receive your canvas data from Apple.
 
 ## 7. Purchases and usage statistics
 
@@ -65,16 +66,16 @@ Canvas Plus (a monthly or yearly subscription) and sticker packs are sold throug
 
 The app uses RevenueCat to check what you have bought and unlock it. RevenueCat receives your purchase history, linked to an anonymous ID that the app generates. It is used only to unlock and restore your purchases. It is not linked to your identity or to your canvas, and it is not used for tracking or advertising. See [RevenueCat's privacy policy](https://www.revenuecat.com/privacy) for how it handles that data.
 
-So that one purchase covers you both, the shared canvas records whether Canvas Plus is active and which sticker packs are unlocked. That travels with the canvas in iCloud, like the rest of it.
+To share purchases with the people on your canvas, the shared canvas records whether Canvas Plus is active and which sticker packs are unlocked. That travels with the canvas in iCloud, like the rest of it.
 
 ### Usage statistics
 
-Stickers Together sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-privacy/) a hashed device identifier and information about how the app is used. Examples include which tools you use, which widget sizes you have, whether you share a canvas and whether Plus is active. We use these statistics to understand which features people use. They do not include your name, your Apple Account, the contents of your canvas or the identity of anyone you share it with.
+Toffee sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-privacy/) a hashed device identifier and information about how the app is used. Examples include which tools you use, which widget sizes you have, whether you share a canvas and whether Plus is active. We use these statistics to understand which features people use. They do not include your name, your Apple Account, the contents of your canvas or the identity of anyone you share it with.
 
 ### What we do not do
 
-- We do not operate a server for Stickers Together.
-- We do not create user accounts.
+- We do not operate a server that stores your canvas.
+- The app does not require a separate Toffee account.
 - We do not show ads or use advertising SDKs.
 - We do not track you across apps or websites.
 - We do not sell your data, and we do not share it with anyone beyond Apple, RevenueCat and TelemetryDeck as described above.
@@ -82,15 +83,15 @@ Stickers Together sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/
 
 ## 8. Deleting your data
 
-Delete a sticker, drawing or photo from the canvas and it is removed from iCloud for both of you.
+Delete a sticker, drawing or photo from the canvas and it is removed from iCloud for everyone on the canvas.
 
-Leaving a shared canvas, or stopping sharing as the owner, ends the sharing: from then on neither of you sees the other's changes. The person who leaves keeps the copy they had when sharing ended.
+When you leave a shared canvas, you keep the copy you had when sharing ended and stop receiving changes. If you own the canvas, you can stop sharing it with everyone.
 
-To remove the canvas from iCloud, open Settings, tap your name, then iCloud and your iCloud storage, choose Stickers Together and delete its data. Deleting the app removes local data from that device. The canvas remains in iCloud until you delete it there.
+To remove the canvas from iCloud, open Settings, tap your name, then iCloud and your iCloud storage, choose Toffee and delete its data. Deleting the app removes local data from that device. The canvas remains in iCloud until you delete it there.
 
 ## 9. Children's privacy
 
-Stickers Together is not directed at children under the age of 13. We do not knowingly collect personal data from children.
+Toffee is not directed at children under the age of 13. We do not knowingly collect personal data from children.
 
 ## 10. Your rights
 
@@ -98,7 +99,7 @@ Under data protection laws including the UK GDPR and EU GDPR, you may have right
 
 ## 11. Changes to this policy
 
-If this policy changes, we will publish the new version on this page, at [https://mcsoftware.dev/lovelynotes/privacy/](https://mcsoftware.dev/lovelynotes/privacy/), and update the effective date at the top and the "last updated" date below.
+If this policy changes, we will publish the new version on this page, at [https://gettoffee.app/privacy/](https://gettoffee.app/privacy/), and update the effective date at the top and the "last updated" date below.
 
 ## 12. Contact
 

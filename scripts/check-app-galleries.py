@@ -92,8 +92,12 @@ def main():
         assert 'com.mcsoftware.myvinyl' in page.locator('#myvinyl .store-badge--google').get_attribute('href')
         for slug in ['ridenav', 'lovelynotes']:
             assert not page.locator(f'#{slug} .store-badge').count()
-            assert 'testflight.apple.com' in page.locator(f'#{slug} .beta-download').get_attribute('href')
+            link = page.locator(f'#{slug} .beta-download').get_attribute('href')
+            assert link.startswith('https://testflight.apple.com/join/') or (
+                slug == 'lovelynotes' and link.startswith('mailto:matteo@mcsoftware.dev?subject=Toffee'))
         assert not page.locator('#lovelynotes .store-gallery__source').count()
+        assert page.locator('#lovelynotes a[href="https://gettoffee.app"]').count() == 1
+        assert not page.locator('#lovelynotes a[href="/lovelynotes/"]').count()
         assert page.locator('#lovelynotes a[href="/lovelynotes/#demo"]').count() == 1
         images = page.locator('.store-shot img').evaluate_all('(els)=>els.map(el=>el.getAttribute("src"))')
         assert sorted(images) == sorted(expected_images)
@@ -104,6 +108,7 @@ def main():
             assert page.locator('.store-downloads a').count() >= 1
             assert page.locator('[data-gallery]').count() == int(slug in galleries)
             if slug == 'lovelynotes':
+                assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://gettoffee.app/'
                 assert page.locator('[data-rail="apple"] img').count() == len(galleries[slug]['screenshots'])
                 assert not page.locator('.store-gallery__source').count()
                 demo = page.locator('video#demo[controls][playsinline]')
