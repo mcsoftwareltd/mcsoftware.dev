@@ -131,6 +131,22 @@ def check_analytics(page, tag_id):
             .map(c => [c[1], c[2].page_location])""")
         assert configs == [[tag_id, origin]], configs
 
+    def check_invites(allowed):
+        expected = []
+        links = page.locator(".access a.button")
+        expect(links).to_have_count(2)
+        for link in [*links.all(), page.get_by_role("link", name="Email support")]:
+            link.click()
+            if allowed and link.evaluate("a => a.matches('.access a.button') && a.protocol === 'mailto:'"):
+                expected.append(["event", "beta_invite_click"])
+            events = page.evaluate("""(window.dataLayer || []).filter(c => c[0] === 'event')
+                .map(c => Array.from(c))""")
+            assert events == expected, events
+
+    # Let the normal click handlers run without opening Mail or a store page.
+    page.add_init_script("""window.addEventListener('click', e => {
+        if (e.target.closest('a')) e.preventDefault()
+    })""")
     page.route("**/*", serve)
     page.goto(origin + "?example=private#main")
     prompt = page.locator("#analytics")
@@ -140,12 +156,14 @@ def check_analytics(page, tag_id):
     decline.click()
     page.reload()
     expect(prompt).to_be_hidden()
+    check_invites(False)
     assert not requests, requests
 
     settings.click()
     with page.expect_response(tag):
         prompt.locator('button[value="allow"]').click()
     check_view(1)
+    check_invites(True)
     page.goto(origin + "privacy/")
     assert requests == [tag], requests
     page.goto(origin)
@@ -154,6 +172,7 @@ def check_analytics(page, tag_id):
     settings.click()
     decline.click()
     assert page.evaluate("id => window['ga-disable-' + id] === true", tag_id)
+    check_invites(False)
     page.reload()
     expect(prompt).to_be_hidden()
     assert requests == [tag, tag], requests
