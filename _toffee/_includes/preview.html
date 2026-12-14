@@ -1,0 +1,34 @@
+<div class="preview" role="group" aria-label="Try a shared widget">
+  <div class="phone" aria-hidden="true">
+    {% include home-screen.svg %}
+    <div class="widget note">
+      <span data-mirror>Good luck
+today!</span>
+      <img src="art/sun.png" class="sticker" alt="">
+      {% include doodle.svg %}
+    </div>
+  </div>
+  <div class="widget-label" aria-hidden="true">
+    Their widget
+    <svg viewBox="0 0 154 63"><path d="M4 13C40 55 98 55 84 25S44 60 106 49Q129 44 148 17M124 23L149 15L146 39"/></svg>
+  </div>
+  <svg aria-hidden="true" class="rays" viewBox="0 0 64 66"><path d="M9 27 15 6m8 33 28-23M37 54l19-4"/></svg>
+  <div class="paper note">
+    <textarea id="message" aria-label="Edit the sample note" aria-describedby="note-status" rows="2" maxlength="28" readonly spellcheck="false" placeholder="Your note">Good luck
+today!</textarea>
+    <img class="sticker" src="art/sun.png" alt="">
+    {% include doodle.svg %}
+    <button type="button" class="edit" aria-label="Edit note" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7q1-1-1-3t-3-1L5 15Z"/></svg>
+    </button>
+  </div>
+  <div class="tray" role="group" aria-label="Choose a sticker for both notes" hidden>
+    {% assign stickers = 'sun,heart,pizza,flowers,hug' | split: ',' %}
+    {% for name in stickers %}
+      <button type="button" aria-label="{{ name | capitalize }} sticker" aria-pressed="{{ forloop.first }}"><img src="art/{{ name }}.png" width="46" height="46" alt=""></button>
+    {% endfor %}
+    <button class="reset" type="button" aria-label="Reset sample note and sticker">Reset</button>
+    <span id="note-status" role="status"></span>
+    <span class="hint">Try a sticker!</span>
+  </div>
+</div>

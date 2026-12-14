@@ -1,0 +1,6 @@
+url: https://gettoffee.app
+google_analytics: G-7VNG6S37MS
+title: Toffee
+permalink: pretty
+theme: null
+exclude: [Gemfile, Gemfile.lock, art/pip.png]

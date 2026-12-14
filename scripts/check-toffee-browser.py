@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Check the standalone Toffee site served from _site-toffee with Playwright."""
+import argparse
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+def check_layout(page):
+    for width in (320, 390, 440, 441, 640, 641, 820, 834, 1440):
+        page.set_viewport_size({"width": width, "height": 844})
+        # WebKit can report the new viewport before it applies the media queries.
+        links = ["Support"]
+        if width > 640:
+            links = ["How it works", "Support", "Artist Studio"]
+        if width > 820:
+            links.insert(1, "App icons")
+        expect(page.locator("header nav a:visible")).to_have_text(links)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px"
+        sizes = page.locator(".preview button").evaluate_all(
+            "buttons => buttons.map(b => [b.getAttribute('aria-label'), b.offsetWidth, b.offsetHeight])"
+        )
+        assert len(sizes) == 7 and all(min(w, h) >= 44 for _, w, h in sizes), (width, sizes)
+
+
+def check_access(page):
+    first, last = page.locator(".access a.button").all()
+    expect(first).to_be_visible()
+    expect(last).to_have_attribute("href", first.get_attribute("href"))
+    link = page.locator('a[href="#free"]')
+    link.press("Enter")
+    answer = page.locator("#free p")
+    expect(answer).to_be_in_viewport()
+    expect(last).to_be_in_viewport()
+    page.locator("#free summary").press("Space")
+    expect(answer).to_be_hidden()
+    link.press("Enter")
+    expect(answer).to_be_visible()
+
+
+def check_preview(page):
+    note = page.get_by_role("textbox", name="Edit the sample note")
+    mirror = page.locator("[data-mirror]")
+    original = note.input_value()
+    page.get_by_role("button", name="Edit note").press("Enter")
+    expect(note).to_be_focused()
+    message = "See you at the park at five!"
+    note.fill(message)
+    expect(mirror).to_have_text(message)
+    expect(page.locator("#note-status")).to_contain_text("limit")
+    assert mirror.evaluate("""el => {
+        // A trailing space can create a separate client rect on the same line.
+        const sample = el.cloneNode(true)
+        sample.style.height = 'auto'
+        el.after(sample)
+        const lines = sample.offsetHeight / parseFloat(getComputedStyle(sample).lineHeight)
+        sample.remove()
+        return Math.round(lines) === 2
+    }"""), "Expected two lines in the widget"
+    assert page.locator("#message, [data-mirror]").evaluate_all("""nodes => nodes.every(
+        n => n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1
+    )"""), "The sample is clipped"
+    note.press("x")
+    expect(note).to_have_value(message)
+    expect(page.locator("#note-status")).to_be_visible()
+    stickers = page.locator(".note .sticker")
+    expect(stickers).to_have_count(2)
+    default_sticker = stickers.first.evaluate("img => img.src")
+    for choice in page.locator(".tray [aria-pressed]").all():
+        choice.click()
+        expect(choice).to_have_attribute("aria-pressed", "true")
+        source = choice.locator("img").evaluate("img => img.src")
+        for sticker in stickers.all():
+            expect(sticker).to_have_js_property("src", source)
+            assert not sticker.evaluate("el => el.getAnimations().length"), "Reduced motion ignored"
+    page.locator(".reset").press("Enter")
+    expect(note).to_have_value(original)
+    expect(mirror).to_have_text(original)
+    for sticker in stickers.all():
+        expect(sticker).to_have_js_property("src", default_sticker)
+    for icon in page.locator(".icon-options button").all():
+        icon.click()
+        src = icon.locator("img").get_attribute("src")
+        expect(page.locator(".icon-sample .app-icon")).to_have_attribute("src", src)
+        expect(page.locator("[data-home-icon]")).to_have_attribute("href", src)
+
+
+def check_demo(page, simulate_failure=False):
+    watch = page.locator(".watch")
+    video = page.locator("dialog video")
+    url = watch.evaluate("link => link.href")
+    if simulate_failure:
+        page.route(url, lambda route: route.fulfill(status=404))
+    watch.press("Enter")
+    if simulate_failure:
+        retry = page.get_by_role("button", name="Retry")
+        expect(retry).to_be_focused()
+        expect(page.locator(".playback-error a")).to_have_attribute("href", watch.get_attribute("href"))
+        page.unroute(url)
+        retry.press("Enter")
+    expect(video).to_be_visible()
+    page.wait_for_function("document.querySelector('video').currentTime > 0", timeout=10000)
+    page.keyboard.press("Escape")
+    expect(page.locator("dialog")).to_be_hidden()
+    expect(watch).to_be_focused()
+    expect(video).to_have_js_property("paused", True)
+
+
+def check_analytics(page, tag_id):
+    # Exercise the real hostname guard without sending visits to Google or the live site.
+    site = Path(__file__).resolve().parents[1] / "_site-toffee"
+    origin = "https://gettoffee.app/"
+    tag = f"https://www.googletagmanager.com/gtag/js?id={tag_id}"
+    requests = []
+
+    def serve(route):
+        url = route.request.url
+        if url.startswith(origin):
+            path = urlsplit(url).path
+            if path.endswith("/"):
+                path += "index.html"
+            route.fulfill(path=site / path.lstrip("/"))
+        else:
+            requests.append(url)
+            route.fulfill(content_type="application/javascript", body="")
+
+    def check_view(count):
+        assert requests == [tag] * count, requests
+        configs = page.evaluate("""window.dataLayer.filter(c => c[0] === 'config')
+            .map(c => [c[1], c[2].page_location])""")
+        assert configs == [[tag_id, origin]], configs
+
+    def check_invites(allowed):
+        expected = []
+        links = page.locator(".access a.button")
+        expect(links).to_have_count(2)
+        for link in [*links.all(), page.get_by_role("link", name="Email support")]:
+            link.click()
+            if allowed and link.evaluate("a => a.matches('.access a.button') && a.protocol === 'mailto:'"):
+                expected.append(["event", "beta_invite_click"])
+            events = page.evaluate("""(window.dataLayer || []).filter(c => c[0] === 'event')
+                .map(c => Array.from(c))""")
+            assert events == expected, events
+
+    # Let the normal click handlers run without opening Mail or a store page.
+    page.add_init_script("""window.addEventListener('click', e => {
+        if (e.target.closest('a')) e.preventDefault()
+    })""")
+    page.route("**/*", serve)
+    page.goto(origin + "?example=private#main")
+    prompt = page.locator("#analytics")
+    settings = page.locator("#cookie-settings")
+    decline = prompt.locator('button[value="decline"]')
+    expect(prompt).to_be_visible()
+    decline.click()
+    page.reload()
+    expect(prompt).to_be_hidden()
+    check_invites(False)
+    assert not requests, requests
+
+    settings.click()
+    with page.expect_response(tag):
+        prompt.locator('button[value="allow"]').click()
+    check_view(1)
+    check_invites(True)
+    page.goto(origin + "privacy/")
+    assert requests == [tag], requests
+    page.goto(origin)
+    expect(prompt).to_be_hidden()
+    check_view(2)
+    settings.click()
+    decline.click()
+    assert page.evaluate("id => window['ga-disable-' + id] === true", tag_id)
+    check_invites(False)
+    page.reload()
+    expect(prompt).to_be_hidden()
+    assert requests == [tag, tag], requests
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-url", default="http://127.0.0.1:4001")
+    engine = parser.add_mutually_exclusive_group()
+    engine.add_argument("--browser", help="Installed Chromium or Chrome executable")
+    engine.add_argument("--webkit", action="store_true", help="Run in Playwright WebKit")
+    args = parser.parse_args()
+    base = args.base_url.rstrip("/") + "/"
+    with sync_playwright() as playwright:
+        browser_type = playwright.webkit if args.webkit else playwright.chromium
+        browser = browser_type.launch(executable_path=args.browser)
+        page = browser.new_page(reduced_motion="reduce")
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base)
+        if urlsplit(base).hostname == "127.0.0.1":
+            expect(page.locator("#analytics")).to_be_hidden()
+        check_layout(page)
+        page.set_viewport_size({"width": 390, "height": 844})
+        check_access(page)
+        check_preview(page)
+        check_demo(page, simulate_failure=True)
+        page.reload()
+        check_demo(page)
+        page.goto(base + "privacy/")
+        page.locator("header .help").click()
+        expect(page.locator("#support")).to_be_in_viewport()
+        tag_id = page.locator("#analytics").get_attribute("data-id")
+        assert tag_id and tag_id.startswith("G-"), tag_id
+        check_analytics(page, tag_id)
+        assert not errors, errors
+
+        fallback = browser.new_page(java_script_enabled=False)
+        fallback.goto(base)
+        expect(fallback.locator("#message")).not_to_be_editable()
+        expect(fallback.locator(".tray")).to_be_hidden()
+        expect(fallback.locator(".try-icon")).to_be_hidden()
+        expect(fallback.locator(".watch")).to_have_attribute("href", fallback.locator("video").get_attribute("src"))
+        fallback.locator("#free summary").click()
+        expect(fallback.locator("#free p")).to_be_visible()
+        browser.close()
+    print(f"{browser_type.name} passed layout, invites, preview, demo recovery, support, analytics and no-JS checks.")
+
+
+if __name__ == "__main__":
+    main()

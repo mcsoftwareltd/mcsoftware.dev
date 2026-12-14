@@ -8,6 +8,9 @@
   <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
 
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+  {% if page.apple_touch_icon %}
+  <link rel="apple-touch-icon" href="{{ page.apple_touch_icon | absolute_url }}">
+  {% endif %}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,4 +23,12 @@
   {% endif %}
 
   {% seo %}
+  {% if page.image.path and page.image.encodingFormat %}
+  {% assign share_image = page.image.path | absolute_url | escape %}
+  <link rel="image_src" href="{{ share_image }}">
+  <meta property="og:image:secure_url" content="{{ share_image }}">
+  <meta property="og:image:type" content="{{ page.image.encodingFormat }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="robots" content="max-image-preview:large">
+  {% endif %}
 </head>

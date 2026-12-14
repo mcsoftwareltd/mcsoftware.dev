@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#fff9ef">
+    {% assign title = page.title | escape %}
+    {% assign description = page.description | escape %}
+    {% assign canonical = page.url | absolute_url %}
+    {% assign image = '/art/share.png' | absolute_url %}
+    {% assign image_alt = 'The Toffee sticky note icon surrounded by cat, heart, star and flower stickers.' %}
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="image_src" href="{{ image }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="{{ image }}">
+    <meta property="og:image:secure_url" content="{{ image }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ image_alt }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ image }}">
+    <meta name="twitter:image:alt" content="{{ image_alt }}">
+    {% assign product = site.data.projects | where: "slug", "lovelynotes" | first %}
+    {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = '../' %}{% endif %}
+    {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
+    <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
+    <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
+    <link rel="stylesheet" href="{{ root }}toffee.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="logo" href="{{ home }}#main" aria-label="Toffee home"><img src="{{ root }}art/icon.png" alt="" width="44" height="44">Toffee</a>
+      <nav aria-label="Main">
+        <a class="how" href="{{ home }}#how">How it works</a>
+        <a class="icons-link" href="{{ home }}#icons">App icons</a>
+        <a class="help" href="{{ home }}#support">Support</a>
+        <a class="outline" href="{{ product.artist_dashboard }}" rel="noreferrer">Artist Studio</a>
+      </nav>
+    </header>
+    <main id="main">{{ content }}</main>
+    <footer class="wrap">
+      <span>Made by <a href="https://mcsoftware.dev/">MC Software</a></span>
+      <nav aria-label="Footer">
+        <a href="{{ home }}#support">Support</a>
+        <a href="{{ root }}privacy/index.html">Privacy</a>
+        {% if page.url == '/' and site.google_analytics %}
+        <button type="button" id="cookie-settings" aria-controls="analytics" hidden>Cookie settings</button>
+        {% endif %}
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+        <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
+      </nav>
+    </footer>
+    {% if page.url == '/' and site.google_analytics %}
+    <aside id="analytics" aria-label="Analytics cookies" data-id="{{ site.google_analytics | escape }}" hidden>
+      <p>We use optional Google Analytics cookies to count visits and beta invite clicks. <a href="privacy/index.html#website">Privacy</a></p>
+      <div class="actions">
+        <button type="button" class="outline" value="allow">Allow</button>
+        <button type="button" class="outline" value="decline">Decline</button>
+      </div>
+    </aside>
+    {% endif %}
+  </body>
+</html>

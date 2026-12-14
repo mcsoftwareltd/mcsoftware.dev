@@ -5,7 +5,6 @@ permalink: /lovelynotes/
 canonical_url: https://gettoffee.app/
 title: "Toffee: sticky note widget for iPhone and iPad"
 description: Toffee is a sticky note widget for up to six people. Leave each other handwritten notes, doodles and photo stickers, or keep a scrapbook of your own.
-image: https://gettoffee.app/art/icon.png
 ---
 
 <script>
