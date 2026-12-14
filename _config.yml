@@ -41,5 +41,16 @@ defaults:
       path: "echoai"
     values:
       project: "EchoAI"
+  - scope:
+      path: "lovelynotes"
+    values:
+      locale: en_GB
+      apple_touch_icon: https://gettoffee.app/art/icon.png
+      image:
+        path: https://gettoffee.app/art/share.png
+        encodingFormat: image/png
+        width: 1200
+        height: 630
+        alt: The Toffee sticky note icon surrounded by cat, heart, star and flower stickers.
 
 permalink: pretty

@@ -4,19 +4,40 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#fff9ef">
-    <meta name="description" content="{{ page.description | escape }}">
-    <title>{{ page.title | escape }}</title>
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-    <meta property="og:title" content="{{ page.title | escape }}">
-    <meta property="og:description" content="{{ page.description | escape }}">
-    <meta property="og:image" content="{{ site.url }}/art/icon.png">
-    <meta property="og:image:alt" content="Toffee’s Sticky Curl icon, a handwritten yellow note with a drop of caramel on plum">
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    {% assign title = page.title | escape %}
+    {% assign description = page.description | escape %}
+    {% assign canonical = page.url | absolute_url %}
+    {% assign image = '/art/share.png' | absolute_url %}
+    {% assign image_alt = 'The Toffee sticky note icon surrounded by cat, heart, star and flower stickers.' %}
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="robots" content="max-image-preview:large">
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="image_src" href="{{ image }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="{{ image }}">
+    <meta property="og:image:secure_url" content="{{ image }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ image_alt }}">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ image }}">
+    <meta name="twitter:image:alt" content="{{ image_alt }}">
     {% assign product = site.data.projects | where: "slug", "lovelynotes" | first %}
     {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = '../' %}{% endif %}
     {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
-    <link rel="icon" type="image/png" href="{{ root }}art/icon.png">
-    <link rel="apple-touch-icon" href="{{ root }}art/icon.png">
+    <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
+    <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
     <link rel="stylesheet" href="{{ root }}toffee.css">
   </head>
   <body>

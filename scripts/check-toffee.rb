@@ -5,6 +5,10 @@ require "uri"
 Dir.chdir(File.expand_path("../_site-toffee", __dir__))
 origin = "https://gettoffee.app"
 abort "Wrong deployment domain" unless File.read("CNAME").strip == URI(origin).host
+header = File.binread("art/share.png", 24) if File.file?("art/share.png")
+abort "Expected a 1200x630 PNG at art/share.png" unless
+  header&.unpack("a8Na4NN") == ["\x89PNG\r\n\x1a\n".b, 13, "IHDR", 1200, 630]
+
 pages = ["/", "/privacy/"].to_h do |path|
   html = File.read(".#{path}index.html", encoding: "UTF-8")
   page = Nokogiri::HTML5.parse(html, max_errors: 12)
@@ -35,9 +39,28 @@ pages.each do |path, page|
   support = page.at_css('header a[href$="#support"]')
   abort "Incorrect Support link: #{path}" unless support&.text == "Support" &&
     URI.join(origin + path, support["href"]).to_s.sub("/index.html#", "/#") == origin + "/#support"
-  %w[link[rel=icon] link[rel=apple-touch-icon] .logo>img meta[property='og:image']].each do |selector|
+  %w[link[rel=icon] link[rel=apple-touch-icon] .logo>img].each do |selector|
     node = page.at_css(selector)
-    abort "Wrong Toffee icon: #{path} #{selector}" unless node && URI.join(origin + path, node["href"] || node["src"] || node["content"]).to_s == origin + "/art/icon.png"
+    abort "Wrong Toffee icon: #{path} #{selector}" unless node && URI.join(origin + path, node["href"] || node["src"]).to_s == origin + "/art/icon.png"
+  end
+
+  meta = lambda do |key|
+    attribute = key.start_with?("og:") ? "property" : "name"
+    tags = page.css("head meta[#{attribute}='#{key}']")
+    abort "Missing, empty or duplicate #{key}: #{path}" unless tags.size == 1 && !tags.first["content"].to_s.strip.empty?
+    tags.first["content"]
+  end
+  {
+    "og:url" => origin + path, "og:site_name" => "Toffee", "og:type" => "website",
+    "og:title" => page.at_css("head title").text, "og:description" => meta.call("description"),
+    "og:image:secure_url" => meta.call("og:image"),
+    "og:image" => origin + "/art/share.png", "og:image:type" => "image/png",
+    "og:image:width" => "1200", "og:image:height" => "630", "twitter:card" => "summary_large_image"
+  }.each do |key, expected|
+    abort "Wrong #{key}: #{path}" unless meta.call(key) == expected
+  end
+  %w[title description image image:alt].each do |key|
+    abort "Mismatched twitter:#{key}: #{path}" unless meta.call("twitter:#{key}") == meta.call("og:#{key}")
   end
 end
 home = pages.fetch("/")
@@ -68,4 +91,4 @@ abort "Missing sample stickers" unless home.css(".tray [aria-pressed]").length =
 video = home.at_css("dialog video[controls][playsinline]")
 abort "Demo links do not match" unless video && video["poster"] && video["src"] == home.at_css(".watch")["href"] &&
   video["src"] == home.at_css(".playback-error a")&.[]("href")
-puts "Toffee branding, icons, privacy policy, support, Artist Studio, sample note, demo and all local URLs pass."
+puts "Toffee branding, icons, link previews, privacy policy, support, Artist Studio, sample note, demo and all local URLs pass."

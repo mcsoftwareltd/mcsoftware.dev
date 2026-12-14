@@ -2,9 +2,9 @@
 layout: default
 store_gallery: true
 permalink: /lovelynotes/
+canonical_url: https://gettoffee.app/
 title: "Toffee: sticky note widget for iPhone and iPad"
-description: Share a sticky note on your Home Screens. Leave each other handwritten notes, doodles and stickers made from photos, or keep a scrapbook of your own.
-image: /assets/images/lovelynotes/icon.png
+description: Toffee is a sticky note widget for up to six people. Leave each other handwritten notes, doodles and photo stickers, or keep a scrapbook of your own.
 ---
 
 {% assign project = site.data.projects | where: "slug", "lovelynotes" | first %}
