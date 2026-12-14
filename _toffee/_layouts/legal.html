@@ -5,5 +5,10 @@ layout: default
   <h1>Toffee privacy policy</h1>
   <p>Effective {{ page.effective_date }}</p>
   {{ content }}
+  {% if site.google_analytics %}
+  <h2 id="website">Website analytics</h2>
+  <p>If you allow analytics cookies, we use <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to count visitors and page views on the Toffee home page. We do not use this data for advertising or send Google the text of your sample note.</p>
+  <p>We remember your choice for six months. Analytics cookies last up to six months. You can change your choice at any time using Cookie settings in the home page footer.</p>
+  {% endif %}
   <a href="../index.html">Back to Toffee</a>
 </article>

@@ -36,9 +36,21 @@
       <nav aria-label="Footer">
         <a href="{{ home }}#support">Support</a>
         <a href="{{ root }}privacy/index.html">Privacy</a>
+        {% if page.url == '/' and site.google_analytics %}
+        <button type="button" id="cookie-settings" aria-controls="analytics" hidden>Cookie settings</button>
+        {% endif %}
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
         <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
       </nav>
     </footer>
+    {% if page.url == '/' and site.google_analytics %}
+    <aside id="analytics" aria-label="Analytics cookies" data-id="{{ site.google_analytics | escape }}" hidden>
+      <p>With your permission, we use Google Analytics cookies to count visits. <a href="privacy/index.html#website">Privacy</a></p>
+      <div class="actions">
+        <button type="button" class="outline" value="allow">Allow</button>
+        <button type="button" class="outline" value="decline">Decline</button>
+      </div>
+    </aside>
+    {% endif %}
   </body>
 </html>

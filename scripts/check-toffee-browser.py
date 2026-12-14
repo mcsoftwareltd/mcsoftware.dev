@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check the standalone Toffee site served from _site-toffee with Playwright."""
 import argparse
+from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -105,6 +107,58 @@ def check_demo(page, simulate_failure=False):
     expect(video).to_have_js_property("paused", True)
 
 
+def check_analytics(page, tag_id):
+    # Exercise the real hostname guard without sending visits to Google or the live site.
+    site = Path(__file__).resolve().parents[1] / "_site-toffee"
+    origin = "https://gettoffee.app/"
+    tag = f"https://www.googletagmanager.com/gtag/js?id={tag_id}"
+    requests = []
+
+    def serve(route):
+        url = route.request.url
+        if url.startswith(origin):
+            path = urlsplit(url).path
+            if path.endswith("/"):
+                path += "index.html"
+            route.fulfill(path=site / path.lstrip("/"))
+        else:
+            requests.append(url)
+            route.fulfill(content_type="application/javascript", body="")
+
+    def check_view(count):
+        assert requests == [tag] * count, requests
+        configs = page.evaluate("""window.dataLayer.filter(c => c[0] === 'config')
+            .map(c => [c[1], c[2].page_location])""")
+        assert configs == [[tag_id, origin]], configs
+
+    page.route("**/*", serve)
+    page.goto(origin + "?example=private#main")
+    prompt = page.locator("#analytics")
+    settings = page.locator("#cookie-settings")
+    decline = prompt.locator('button[value="decline"]')
+    expect(prompt).to_be_visible()
+    decline.click()
+    page.reload()
+    expect(prompt).to_be_hidden()
+    assert not requests, requests
+
+    settings.click()
+    with page.expect_response(tag):
+        prompt.locator('button[value="allow"]').click()
+    check_view(1)
+    page.goto(origin + "privacy/")
+    assert requests == [tag], requests
+    page.goto(origin)
+    expect(prompt).to_be_hidden()
+    check_view(2)
+    settings.click()
+    decline.click()
+    assert page.evaluate("id => window['ga-disable-' + id] === true", tag_id)
+    page.reload()
+    expect(prompt).to_be_hidden()
+    assert requests == [tag, tag], requests
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:4001")
@@ -120,6 +174,8 @@ def main():
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base)
+        if urlsplit(base).hostname == "127.0.0.1":
+            expect(page.locator("#analytics")).to_be_hidden()
         check_layout(page)
         page.set_viewport_size({"width": 390, "height": 844})
         check_access(page)
@@ -130,6 +186,9 @@ def main():
         page.goto(base + "privacy/")
         page.locator("header .help").click()
         expect(page.locator("#support")).to_be_in_viewport()
+        tag_id = page.locator("#analytics").get_attribute("data-id")
+        assert tag_id and tag_id.startswith("G-"), tag_id
+        check_analytics(page, tag_id)
         assert not errors, errors
 
         fallback = browser.new_page(java_script_enabled=False)
@@ -141,7 +200,7 @@ def main():
         fallback.locator("#free summary").click()
         expect(fallback.locator("#free p")).to_be_visible()
         browser.close()
-    print(f"{browser_type.name} passed layout, invites, preview, demo recovery, support and no-JS checks.")
+    print(f"{browser_type.name} passed layout, invites, preview, demo recovery, support, analytics and no-JS checks.")
 
 
 if __name__ == "__main__":

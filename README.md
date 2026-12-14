@@ -39,3 +39,5 @@ The widget preview follows the [Locket welcome screen on Mobbin](https://mobbin.
 The shared `assets/images/lovelynotes/icon.png` is the default iOS rendition of `ToffeeStickyCurl.icon`. The site previews four icons from the app. The picker only changes the two Home Screen illustrations on the page.
 
 The standalone demo and poster are `_toffee/art/exchange.mp4` and `_toffee/art/exchange.webp`. The original `art/demo.mp4` remains available to the portfolio. To check the local preview with Playwright, run `python3 scripts/check-toffee-browser.py --webkit` and repeat with `--browser` followed by the path to Chrome for H.264 playback.
+
+Open [Toffee in Google Analytics](https://analytics.google.com/analytics/web/#/a385986377p569650347/reports/intelligenthome) for visitor and view counts. Only the public home page loads the tag, after the visitor allows analytics cookies. The measurement ID lives in `_toffee/_config.yml`. Keep enhanced measurement off on the web stream. The browser checks intercept the tag request so test visits stay out of the reports.
