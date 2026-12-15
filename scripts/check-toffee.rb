@@ -9,7 +9,7 @@ header = File.binread("art/share.png", 24) if File.file?("art/share.png")
 abort "Expected a 1200x630 PNG at art/share.png" unless
   header&.unpack("a8Na4NN") == ["\x89PNG\r\n\x1a\n".b, 13, "IHDR", 1200, 630]
 
-pages = ["/", "/privacy/"].to_h do |path|
+pages = ["/", "/privacy/", "/terms/"].to_h do |path|
   html = File.read(".#{path}index.html", encoding: "UTF-8")
   page = Nokogiri::HTML5.parse(html, max_errors: 12)
   abort page.errors.join("\n") unless page.errors.empty?
@@ -64,6 +64,10 @@ pages.each do |path, page|
   end
 end
 home = pages.fetch("/")
+rules = pages.fetch("/terms/")
+abort "Missing sharing rules" unless home.at_css('footer a[href="terms/index.html"]') && rules.text.include?("daily status")
+abort "Missing reporting route" unless rules.at_css('#report') && rules.at_css('a[href^="mailto:matteo@mcsoftware.dev"]')
+abort "Missing app licence" unless rules.at_css('a[href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"]')
 icons = home.css(".icon-options button")
 abort "Unexpected icon choices" unless icons.map { |button| button["aria-label"] } == ["Sticky Curl", "Snip", "Sticky Pudding", "Foil Star"]
 abort "Icon previews missing" unless icons.map { |button| button.at_css("img")["src"] } == %w[icon snip sticky-pudding foil-star].map { |name| "art/#{name}.png" }

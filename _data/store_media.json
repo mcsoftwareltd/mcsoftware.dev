@@ -196,14 +196,6 @@
     "screenshots_method": "Toffee, English iPhone captures from LovelyNotesTests/AppStoreShots.swift. Original compositions scaled to 1100px tall at WebP quality 90.",
     "screenshots": [
       {
-        "src": "/assets/store/lovelynotes/01.webp",
-        "width": 506,
-        "height": 1100,
-        "alt": "One canvas, shared by two. Handwritten notes, a heart and a cat sticker on yellow dotted paper.",
-        "source_width": 1320,
-        "source_height": 2868
-      },
-      {
         "src": "/assets/store/lovelynotes/02.webp",
         "width": 506,
         "height": 1100,

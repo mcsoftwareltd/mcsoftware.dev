@@ -90,20 +90,28 @@ def main():
         for slug, appid in expected.items():
             assert appid in page.locator(f'#{slug} .store-badge--apple').get_attribute('href')
         assert 'com.mcsoftware.myvinyl' in page.locator('#myvinyl .store-badge--google').get_attribute('href')
-        for slug in ['ridenav', 'lovelynotes']:
-            assert not page.locator(f'#{slug} .store-badge').count()
-            assert 'testflight.apple.com' in page.locator(f'#{slug} .beta-download').get_attribute('href')
-        assert not page.locator('#lovelynotes .store-gallery__source').count()
-        assert page.locator('#lovelynotes a[href="/lovelynotes/#demo"]').count() == 1
+        assert not page.locator('#ridenav .store-badge, #lovelynotes .store-badge').count()
+        assert page.locator('#ridenav .beta-download').get_attribute('href').startswith('https://testflight.apple.com/join/')
+        toffee = page.locator('#lovelynotes')
+        assert not toffee.locator('.store-gallery__source, a[href^="/lovelynotes/"]').count()
+        assert toffee.locator('a.project-card__identity').get_attribute('href') == 'https://gettoffee.app'
+        assert toffee.locator('.project-card__icon img').get_attribute('src') == 'https://gettoffee.app/art/icon.png'
+        assert toffee.get_by_role('link', name='Visit gettoffee.app').get_attribute('href') == 'https://gettoffee.app'
+        assert toffee.get_by_role('link', name='Request a beta invite').get_attribute('href').startswith('mailto:matteo@mcsoftware.dev?subject=Toffee')
+        assert toffee.get_by_role('link', name='Watch the Toffee demo').get_attribute('href') == 'https://gettoffee.app/art/demo.mp4'
         images = page.locator('.store-shot img').evaluate_all('(els)=>els.map(el=>el.getAttribute("src"))')
         assert sorted(images) == sorted(expected_images)
         for path in set(images + ['/assets/store/badges/app-store.svg', '/assets/store/badges/google-play.png']):
             assert context.request.get(base + path).status == 200, path
+        page.goto(base + '/lovelynotes/')
+        page.wait_for_url('https://gettoffee.app/')
         for slug in ['echoai', 'mapink', 'weekwise', 'ridenav', 'lovelynotes']:
-            page.goto(base + '/' + slug + '/', wait_until='networkidle')
+            fragment = '#demo' if slug == 'lovelynotes' else ''
+            page.goto(base + '/' + slug + '/' + fragment, wait_until='networkidle')
             assert page.locator('.store-downloads a').count() >= 1
             assert page.locator('[data-gallery]').count() == int(slug in galleries)
             if slug == 'lovelynotes':
+                assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://gettoffee.app/'
                 assert page.locator('[data-rail="apple"] img').count() == len(galleries[slug]['screenshots'])
                 assert not page.locator('.store-gallery__source').count()
                 demo = page.locator('video#demo[controls][playsinline]')

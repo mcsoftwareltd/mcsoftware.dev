@@ -1,5 +1,5 @@
 {%- assign download = include.project -%}
-{%- if download.app_store.size > 0 or download.google_play.size > 0 or download.testflight.size > 0 -%}
+{%- if download.app_store.size > 0 or download.google_play.size > 0 or download.testflight.size > 0 or download.beta_request.size > 0 -%}
 <div class="store-downloads" role="group" aria-label="Download {{ download.name | escape }}">
   {%- if download.app_store and download.app_store != "" -%}
   <a class="store-badge store-badge--apple" href="{{ download.app_store }}" rel="noopener" aria-label="Download {{ download.name | escape }} on the App Store">
@@ -13,6 +13,8 @@
   {%- endif -%}
   {%- if download.testflight and download.testflight != "" -%}
   <a class="beta-download" href="{{ download.testflight }}" rel="noopener">Join the iOS beta <span aria-hidden="true">↗</span></a>
+  {%- elsif download.beta_request -%}
+  <a class="beta-download" href="{{ download.beta_request }}">Request a beta invite <span aria-hidden="true">↗</span></a>
   {%- endif -%}
 </div>
 {%- endif -%}
