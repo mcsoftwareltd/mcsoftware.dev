@@ -6,7 +6,7 @@ title: Privacy Policy
 project: Toffee
 project_url: https://gettoffee.app/
 kind: Privacy
-effective_date: 13 December 2026
+effective_date: 15 December 2026
 description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, and TelemetryDeck for usage statistics.
 ---
 
@@ -14,7 +14,7 @@ description: Toffee privacy policy. How the app uses iCloud for sharing, Apple a
 
 This policy covers the Toffee app and its Home Screen widget. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features. Artist Studio is a separate, invitation-only website for sticker creators.
 
-Your canvas is stored in your own iCloud account through Apple's CloudKit. When you share a canvas, Apple's iCloud sharing gives the people you invite access to it. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
+Apple's CloudKit stores each canvas in its owner's iCloud account. In the updated app, the owner approves each new guest before they can join. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 
 ## 1. Who we are
 
@@ -30,23 +30,27 @@ The canvas you make can include:
 - **Photos** you choose to add.
 - **Canvas settings**, such as the part of the canvas the widget shows and whether things stay, fade, or the page starts fresh every day.
 
-The canvas is saved in your private iCloud database. A copy is kept in the app's storage on your device, so the app and its widget can show it without waiting for the network. Stickers you save to "Mine" are kept on your device. App preferences, such as whether you finished the introduction, are kept on your device.
+Toffee keeps a local copy of the canvas and pictures for the widget on your device. The app checks your iCloud account and, for a guest, access to the shared canvas. If Toffee cannot confirm access, the canvas may be unavailable until it can check again. Stickers you save to "Mine" and preferences such as whether you finished the introduction are kept on your device.
 
 With Canvas Plus, Memories keeps snapshots of your canvas on your device. You can turn off daily snapshots or delete individual memories in the app.
 
+When Toffee detects that you have signed out of iCloud or switched Apple Accounts, it clears the widget pictures and closes the previous workspace. Local drawings, Mine and Memories stay in separate storage on the device. Toffee checks the original iCloud account before it can reopen that workspace. For a shared canvas, it also checks that you still have access.
+
 ## 3. Sharing a canvas
 
-When you invite someone, Toffee uses iCloud sharing. You choose who to invite and how to send the invitation. People who join the canvas can see and change it, and you can see what they add.
+Keep your iCloud invite link private. In the updated app, anyone with the link can request access. The owner checks each request in Sharing and decides who can join. Approved guests open the same link again to join. Everyone who joins can see and edit the whole shared canvas, including photos and items outside the widget frame. Joining does not add a guest's previous canvas or photos to the group.
 
-To show who is around and keep widgets in step, the app saves small records in the shared canvas: when each person was last active and which widget sizes they use. These records are visible only to the people on the canvas.
+Older versions issued direct invitations that the first person to accept could use. Unclaimed direct invitations can still work until the owner updates Toffee and the app successfully cancels them in iCloud. Check Sharing to review who already has access.
 
-Your name, as shown in iCloud sharing, comes from your Apple Account. Apple manages it, not MC Software.
+To show who is around and keep widgets in step, the app saves participant identifiers, recent activity and widget sizes in the shared canvas. The canvas also stores the sticker packs available to the group and when its Plus access ends. Members can see these shared details.
 
-The owner can stop sharing and other participants can leave from the app. Each person who leaves keeps a copy of the canvas.
+Your name, as shown in iCloud sharing, comes from your Apple Account. When you request access, the owner can also see the email address or phone number that iCloud provides to help identify you.
+
+The owner can remove a guest or stop sharing. Guests can leave. Participants can also save or share pictures outside Toffee. A daily reset, leaving a canvas or deleting an item cannot recall screenshots, exports or copies another person has saved or posted.
 
 ## 4. Photos
 
-Toffee uses the system photo picker. The app receives only the photos you pick. It never reads the rest of your photo library. When you turn a photo into a sticker, the subject is cut out on your device. Photos you add to the canvas are saved with the canvas in iCloud and are visible to the people you share it with.
+Toffee uses the system photo picker. The app receives only the photos you pick. It never reads the rest of your photo library. When you turn a photo into a sticker, the subject is cut out on your device. In the updated app, a failed or cancelled cutout adds nothing. Choose Full photo or Keep whole photo to add the entire image. Photos you add to the canvas are saved with the canvas in iCloud and are visible to the people you share it with.
 
 When you save a picture of your canvas, Toffee asks for permission to add it to your photo library. This permission only lets the app add pictures. It cannot read the photos already there. You can also share the picture directly with another app.
 
@@ -78,14 +82,14 @@ Toffee sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-p
 - The app does not require a separate Toffee account.
 - We do not show ads or use advertising SDKs.
 - We do not track you across apps or websites.
-- We do not sell your data, and we do not share it with anyone beyond Apple, RevenueCat and TelemetryDeck as described above.
-- We do not receive your canvas, drawings, photos, stickers or messages.
+- We do not sell your data. The app uses Apple, RevenueCat and TelemetryDeck as described above.
+- The app does not send your canvas, drawings, photos, stickers or messages to MC Software. We receive information you choose to send us in a support or safety report, as described in section 10.
 
 ## 8. Deleting your data
 
-Delete a sticker, drawing or photo from the canvas and it is removed from iCloud for everyone on the canvas.
+Deleting an item removes it from the active shared canvas as devices sync. Earlier widget images can remain visible until the widget refreshes. Delete saved Memories and photos separately.
 
-When you leave a shared canvas, you keep the copy you had when sharing ended and stop receiving changes. If you own the canvas, you can stop sharing it with everyone.
+When the updated app detects that a guest has left or lost access, it clears that canvas, its widget pictures and its Memories from the guest's device. A device that is offline may only learn of a change when it reconnects. Earlier versions may have kept a separate copy of the canvas. Ending sharing cannot remove those copies or pictures saved outside Toffee.
 
 To remove the canvas from iCloud, open Settings, tap your name, then iCloud and your iCloud storage, choose Toffee and delete its data. Deleting the app removes local data from that device. The canvas remains in iCloud until you delete it there.
 
@@ -97,6 +101,10 @@ Toffee is not directed at children under the age of 13. We do not knowingly coll
 
 Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete, and port personal data. Your canvas lives in your iCloud account, under your control, and MC Software has no access to it. For purchase data held by RevenueCat, or any other question about these rights, contact us at the address below.
 
+### Safety and support reports
+
+If you email us, we receive your email address, message and anything you choose to send. Describe a concern without attaching private pictures or sending an invitation. We use reports to investigate, respond, protect people and meet legal duties. Our legitimate interests include keeping Toffee safe and resolving complaints. We may share necessary details with service providers, advisers, stores or authorities where appropriate. We keep them only while needed for the investigation, any follow-up or legal obligations. You can contact us about your information or [complain to the UK privacy regulator](https://ico.org.uk/make-a-complaint/).
+
 ## 11. Changes to this policy
 
 If this policy changes, we will publish the new version on this page, at [https://gettoffee.app/privacy/](https://gettoffee.app/privacy/), and update the effective date at the top and the "last updated" date below.
@@ -107,4 +115,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 13 December 2026.*
+*This policy was last updated on 15 December 2026.*

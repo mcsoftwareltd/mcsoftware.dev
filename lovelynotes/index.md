@@ -109,9 +109,10 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
     <div class="product-section__body prose">
       <p><strong>Sign in to iCloud.</strong> Toffee keeps your canvas in iCloud. If prompted, sign in to iCloud in Settings, then open the app again.</p>
       <p><strong>Add the widget.</strong> Touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee and choose the medium size to start.</p>
-      <p><strong>Invite someone.</strong> Tap the canvas name, then Share this canvas. Send a direct invitation or choose Share a family link for a group. Approve each request in Sharing.</p>
+      <p><strong>Invite someone.</strong> Tap the canvas name, choose Share this canvas, then Share invite link. Each guest opens the link to request access. Check each request in Sharing. Once you approve someone, they open the same link again to join.</p>
+      <p><strong>Join a canvas.</strong> Everyone who joins can see and edit the whole shared canvas. Joining does not add your existing notes or photos to it.</p>
       <p><strong>Refresh the widget.</strong> The system decides when widgets refresh, so changes can take a little while to appear. Open the app to check for updates.</p>
-      <p><strong>Stop sharing.</strong> Tap the canvas name, then Sharing. The owner can stop sharing there, and guests can leave the canvas. Each person keeps a copy.</p>
+      <p><strong>Stop sharing.</strong> Tap the canvas name, then Sharing. The owner can remove a guest or stop sharing with everyone. Guests can leave. Once the updated app detects that access has ended, it clears the shared canvas and its Memories from the guest's device. Saved pictures and screenshots are separate.</p>
       <p>For anything else, write to <a href="mailto:matteo@mcsoftware.dev">matteo@mcsoftware.dev</a>.</p>
     </div>
   </div>

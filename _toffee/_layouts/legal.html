@@ -2,10 +2,10 @@
 layout: default
 ---
 <article class="policy wrap">
-  <h1>Toffee privacy policy</h1>
+  <h1>{% if page.kind == "Privacy" %}Toffee privacy policy{% else %}{{ page.title | escape }}{% endif %}</h1>
   <p>Effective {{ page.effective_date }}</p>
   {{ content }}
-  {% if site.google_analytics %}
+  {% if site.google_analytics and page.kind == "Privacy" %}
   <h2 id="website">Website analytics</h2>
   <p>If you allow analytics cookies, we use <a href="https://policies.google.com/technologies/partner-sites">Google Analytics</a> to count visitors, page views and clicks on the beta invite buttons. We cannot tell from a click whether you sent an email.</p>
   <p>We do not use this data for advertising. We do not send Google your email address, email contents or sample note.</p>
