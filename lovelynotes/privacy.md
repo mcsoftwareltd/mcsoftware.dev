@@ -68,15 +68,17 @@ Toffee needs you to be signed in to iCloud. Storage and sharing are provided by 
 
 Canvas Plus (a monthly or yearly subscription) and sticker packs are sold through the App Store. Apple processes the payment, and we never see your payment details.
 
-The app uses RevenueCat to check what you have bought and unlock it. RevenueCat receives your purchase history, linked to an anonymous ID that the app generates. It is used only to unlock and restore your purchases. It is not linked to your identity or to your canvas, and it is not used for tracking or advertising. See [RevenueCat's privacy policy](https://www.revenuecat.com/privacy) for how it handles that data.
+Toffee uses RevenueCat to unlock and restore your purchases and to measure sales. RevenueCat associates your purchase history with a randomly generated customer ID. See [how RevenueCat handles your data](https://www.revenuecat.com/privacy).
 
 To share purchases with the people on your canvas, the shared canvas records whether Canvas Plus is active and which sticker packs are unlocked. That travels with the canvas in iCloud, like the rest of it.
 
 ### Usage statistics
 
-Toffee sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-privacy/) a hashed device identifier and information about how the app is used. Examples include which tools you use, which widget sizes you have, whether you share a canvas and whether Plus is active. We use these statistics to understand which features people use. They do not include your name, your Apple Account or the identity of anyone you share it with.
+Toffee uses [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-privacy/) to measure visits, completion of the introduction, sharing invitations, joins and interest in Canvas Plus. Your device converts a device identifier into a code called a hash before sending it to TelemetryDeck and RevenueCat. RevenueCat can use this code to send purchase and subscription events, including the product and price, to TelemetryDeck. This lets us compare pack selections with purchases. We do not send either service your canvas, your name, your Apple Account or the identity of anyone who shares your canvas.
 
-To learn which sticker packs are popular, Toffee sends a total count of placements for each catalog pack. These counts do not identify which stickers you chose or where you placed them. They exclude personal stickers and search terms.
+To understand which features people use, Toffee counts button presses and actions such as drawing with each tool, undoing and redoing changes. It adds up those counts on your device and sends a summary to TelemetryDeck when you leave the app or it loses focus. The summary contains totals for each action without the sequence of taps, drawing coordinates, text, photos or search terms.
+
+When you choose a sticker pack in the library or store, the updated app reports the pack ID at most once a day per installation. Sticker buttons share counts by control, so we cannot tell which sticker you tapped or where you placed it. Earlier versions may still report placement totals by pack.
 
 ### What we do not do
 
