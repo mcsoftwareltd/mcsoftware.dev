@@ -74,7 +74,9 @@ To share purchases with the people on your canvas, the shared canvas records whe
 
 ### Usage statistics
 
-Toffee sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-privacy/) a hashed device identifier and information about how the app is used. Examples include which tools you use, which widget sizes you have, whether you share a canvas and whether Plus is active. We use these statistics to understand which features people use. They do not include your name, your Apple Account, the contents of your canvas or the identity of anyone you share it with.
+Toffee sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-privacy/) a hashed device identifier and information about how the app is used. Examples include which tools you use, which widget sizes you have, whether you share a canvas and whether Plus is active. We use these statistics to understand which features people use. They do not include your name, your Apple Account or the identity of anyone you share it with.
+
+To learn which sticker packs are popular, Toffee sends a total count of placements for each catalog pack. These counts do not identify which stickers you chose or where you placed them. They exclude personal stickers and search terms.
 
 ### What we do not do
 
@@ -83,7 +85,7 @@ Toffee sends [TelemetryDeck](https://docs.telemetrydeck.com/articles/apple-app-p
 - We do not show ads or use advertising SDKs.
 - We do not track you across apps or websites.
 - We do not sell your data. The app uses Apple, RevenueCat and TelemetryDeck as described above.
-- The app does not send your canvas, drawings, photos, stickers or messages to MC Software. We receive information you choose to send us in a support or safety report, as described in section 10.
+- The app does not send your canvas, drawings, photos, sticker images or messages to MC Software. We receive information you choose to send us in a support or safety report, as described in section 10.
 
 ## 8. Deleting your data
 
