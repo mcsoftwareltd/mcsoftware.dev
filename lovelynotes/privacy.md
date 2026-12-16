@@ -84,7 +84,9 @@ When you choose a sticker pack in the library or store, the updated app reports 
 
 The Toffee app automatically sends crash reports to Google through [Firebase Crashlytics](https://firebase.google.com/support/privacy). The widget does not use Crashlytics. Reports show which parts of the app were running when it crashed. They include error details, the app version, device model and operating system. Firebase uses installation and session identifiers to help us see how often a crash happens and how many people it affects.
 
-We do not attach your canvas, Apple Account, purchase history or the hash used for usage statistics to crash reports. Google starts deleting crash traces and associated identifiers after 90 days.
+Even when Toffee does not crash, Google receives software version information and counts of diagnostic events that could not be sent. This helps Google understand which versions people use and how reliably the reporting service works.
+
+We do not attach your canvas, Apple Account, purchase history or the hash used for usage statistics to crash reports. After 90 days, Google starts deleting crash traces and the identifiers stored with them in Crashlytics.
 
 ### What we do not do
 
