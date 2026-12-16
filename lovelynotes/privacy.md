@@ -6,13 +6,13 @@ title: Privacy Policy
 project: Toffee
 project_url: https://gettoffee.app/
 kind: Privacy
-effective_date: 15 December 2026
-description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, and TelemetryDeck for usage statistics.
+effective_date: 16 December 2026
+description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, TelemetryDeck for usage statistics and Firebase Crashlytics for crash reports.
 ---
 
 ## Summary
 
-This policy covers the Toffee app and its Home Screen widget. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features. Artist Studio is a separate, invitation-only website for sticker creators.
+This policy covers the Toffee app and its Home Screen widget. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes. Artist Studio is a separate, invitation-only website for sticker creators.
 
 Apple's CloudKit stores each canvas in its owner's iCloud account. In the updated app, the owner approves each new guest before they can join. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 
@@ -64,7 +64,7 @@ If you allow notifications, iCloud can let you know when someone else changes th
 
 Toffee needs you to be signed in to iCloud. Storage and sharing are provided by Apple's CloudKit service, and Apple's privacy practices apply to it. Canvas data counts toward your iCloud storage. MC Software does not receive your canvas data from Apple.
 
-## 7. Purchases and usage statistics
+## 7. Purchases, usage statistics and crash reports
 
 Canvas Plus (a monthly or yearly subscription) and sticker packs are sold through the App Store. Apple processes the payment, and we never see your payment details.
 
@@ -80,13 +80,19 @@ To understand which features people use, Toffee counts button presses and action
 
 When you choose a sticker pack in the library or store, the updated app reports the pack ID at most once a day per installation. Sticker buttons share counts by control, so we cannot tell which sticker you tapped or where you placed it. Earlier versions may still report placement totals by pack.
 
+### Crash reports
+
+The Toffee app automatically sends crash reports to Google through [Firebase Crashlytics](https://firebase.google.com/support/privacy). The widget does not use Crashlytics. Reports show which parts of the app were running when it crashed. They include error details, the app version, device model and operating system. Firebase uses installation and session identifiers to help us see how often a crash happens and how many people it affects.
+
+We do not attach your canvas, Apple Account, purchase history or the hash used for usage statistics to crash reports. Google starts deleting crash traces and associated identifiers after 90 days.
+
 ### What we do not do
 
 - We do not operate a server that stores your canvas.
 - The app does not require a separate Toffee account.
 - We do not show ads or use advertising SDKs.
 - We do not track you across apps or websites.
-- We do not sell your data. The app uses Apple, RevenueCat and TelemetryDeck as described above.
+- We do not sell your data. The app uses Apple, RevenueCat, TelemetryDeck and Firebase Crashlytics as described above.
 - The app does not send your canvas, drawings, photos, sticker images or messages to MC Software. We receive information you choose to send us in a support or safety report, as described in section 10.
 
 ## 8. Deleting your data
@@ -119,4 +125,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 15 December 2026.*
+*This policy was last updated on 16 December 2026.*
