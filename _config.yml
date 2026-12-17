@@ -45,7 +45,7 @@ defaults:
       path: "lovelynotes"
     values:
       locale: en_GB
-      apple_touch_icon: https://gettoffee.app/art/icon.png
+      apple_touch_icon: /assets/images/lovelynotes/icon.png
       image:
         path: https://gettoffee.app/art/share.png
         encodingFormat: image/png

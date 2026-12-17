@@ -29,7 +29,7 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
     <video id="demo" class="product-hero__demo" controls playsinline preload="none"
            width="1080" height="1920" poster="{{ demo.poster | relative_url }}"
            src="{{ demo.src | relative_url }}"
-           aria-label="Toffee demo. Browse stickers, place a heart beside a note and underline the message.">
+           aria-label="Toffee demo. A friend sees your good luck note on their widget and draws a heart back.">
       <a href="{{ demo.src | relative_url }}">Watch the Toffee demo</a>
     </video>
   </div>
@@ -84,7 +84,7 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
     <h2 class="product-section__title">What you need.</h2>
     <div class="product-section__body prose">
       <ul>
-        <li>iPhone or iPad running iOS or iPadOS 27.2 or later.</li>
+        <li>iPhone or iPad running iOS or iPadOS 26.4 or later.</li>
         <li>Each person signs in to iCloud with their own Apple Account.</li>
       </ul>
     </div>
@@ -102,7 +102,7 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
       <p><strong>Join a canvas.</strong> Everyone who joins can see and edit the whole shared canvas. Joining does not add your existing notes or photos to it.</p>
       <p><strong>Refresh the widget.</strong> The system decides when widgets refresh, so changes can take a little while to appear. Open the app to check for updates.</p>
       <p><strong>Stop sharing.</strong> Tap the canvas name, then Sharing. The owner can remove a guest or stop sharing with everyone. Guests can leave. Once the updated app detects that access has ended, it clears the shared canvas and its Memories from the guest's device. Saved pictures and screenshots are separate.</p>
-      <p>For anything else, write to <a href="mailto:matteo@mcsoftware.dev">matteo@mcsoftware.dev</a>.</p>
+      <p>For anything else, <a href="mailto:{{ site.email }}">email support</a>.</p>
     </div>
   </div>
 </section>

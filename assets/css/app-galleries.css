@@ -51,6 +51,7 @@ a.project-card__identity:hover .project-card__name { color: var(--accent-ink); }
 .store-gallery__rail { display: flex; gap: var(--space-4); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--control-border) transparent; padding: var(--space-1) var(--space-1) var(--space-4); scroll-padding-left: var(--space-1); }
 .store-shot { display: block; flex: 0 0 auto; padding: 0; border-radius: var(--preview-radius); overflow: hidden; scroll-snap-align: start; background: var(--preview-surface); line-height: 0; cursor: zoom-in; }
 .store-shot img { height: var(--shot-height); max-width: none; width: auto; object-fit: contain; }
+.store-gallery[data-app="lovelynotes"] .store-shot { background: transparent; }
 .store-gallery__source { color: var(--ink-muted); font-size: .75rem; margin-top: var(--space-2); }
 .store-gallery__source a { color: inherit; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .product-hero { padding-block: var(--space-8) var(--space-8); }

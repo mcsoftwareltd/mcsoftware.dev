@@ -190,34 +190,42 @@
   "lovelynotes": {
     "platform": "iPhone",
     "demo": {
-      "src": "/assets/store/lovelynotes/demo.mp4",
-      "poster": "/assets/store/lovelynotes/demo.webp"
+      "src": "https://gettoffee.app/art/exchange.mp4",
+      "poster": "https://gettoffee.app/art/exchange.webp"
     },
-    "screenshots_method": "Toffee, English iPhone captures from LovelyNotesTests/AppStoreShots.swift. Original compositions scaled to 1100px tall at WebP quality 90.",
+    "screenshots_method": "Toffee, English iPhone simulator captures from ScreenRenders and AppStoreShots, framed with the Toffee onboarding bezel and exported at WebP quality 92.",
     "screenshots": [
       {
-        "src": "/assets/store/lovelynotes/02.webp",
-        "width": 506,
-        "height": 1100,
-        "alt": "Right on your Home Screen. Medium and large widgets show different parts of the same page.",
-        "source_width": 1320,
-        "source_height": 2868
+        "src": "/assets/store/lovelynotes/canvas.webp",
+        "width": 786,
+        "height": 1599,
+        "alt": "A pink board with a handwritten You got this! note, a hug sticker and the sticker tray open.",
+        "source_width": 1206,
+        "source_height": 2622
       },
       {
-        "src": "/assets/store/lovelynotes/03.webp",
-        "width": 506,
-        "height": 1100,
-        "alt": "Turn photos into stickers. A cat cut out from a photo with the Holo effect selected.",
-        "source_width": 1320,
-        "source_height": 2868
+        "src": "/assets/store/lovelynotes/boards.webp",
+        "width": 786,
+        "height": 1599,
+        "alt": "My boards shows recent notes from Family, Us, Pizza club, Little wins and Weekend.",
+        "source_width": 1206,
+        "source_height": 2622
       },
       {
-        "src": "/assets/store/lovelynotes/04.webp",
-        "width": 506,
-        "height": 1100,
-        "alt": "Keep it, let it fade, or start fresh. Notes are set to fade away after 24 hours.",
-        "source_width": 1320,
-        "source_height": 2868
+        "src": "/assets/store/lovelynotes/pizza.webp",
+        "width": 786,
+        "height": 1599,
+        "alt": "Friends make Friday plans on a yellow board with a pizza sticker, a hand-drawn heart and the pen palette open.",
+        "source_width": 1206,
+        "source_height": 2622
+      },
+      {
+        "src": "/assets/store/lovelynotes/stickers.webp",
+        "width": 786,
+        "height": 1599,
+        "alt": "The Basics sticker library with hearts, stars, faces and weather stickers to add to a note.",
+        "source_width": 1206,
+        "source_height": 2622
       }
     ]
   },

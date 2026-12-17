@@ -7,6 +7,7 @@ an explicitly supplied axe-core bundle; does not change the website or stores.
 import argparse
 import json
 import pathlib
+from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 
 
@@ -95,10 +96,10 @@ def main():
         toffee = page.locator('#lovelynotes')
         assert not toffee.locator('.store-gallery__source, a[href^="/lovelynotes/"]').count()
         assert toffee.locator('a.project-card__identity').get_attribute('href') == 'https://gettoffee.app'
-        assert toffee.locator('.project-card__icon img').get_attribute('src') == 'https://gettoffee.app/art/icon.png'
+        assert toffee.locator('.project-card__icon img').get_attribute('src') == '/assets/images/lovelynotes/icon.png'
         assert toffee.get_by_role('link', name='Visit gettoffee.app').get_attribute('href') == 'https://gettoffee.app'
         assert toffee.get_by_role('link', name='Request a beta invite').get_attribute('href').startswith('mailto:matteo@mcsoftware.dev?subject=Toffee')
-        assert toffee.get_by_role('link', name='Watch the Toffee demo').get_attribute('href') == 'https://gettoffee.app/art/demo.mp4'
+        assert toffee.get_by_role('link', name='Watch the Toffee demo').get_attribute('href') == galleries['lovelynotes']['demo']['src']
         images = page.locator('.store-shot img').evaluate_all('(els)=>els.map(el=>el.getAttribute("src"))')
         assert sorted(images) == sorted(expected_images)
         for path in set(images + ['/assets/store/badges/app-store.svg', '/assets/store/badges/google-play.png']):
@@ -118,7 +119,7 @@ def main():
                 assert demo.get_attribute('src') == galleries[slug]['demo']['src']
                 assert not demo.evaluate('video => video.autoplay')
                 for attr in ['poster', 'src']:
-                    assert context.request.head(base + demo.get_attribute(attr)).ok
+                    assert context.request.head(urljoin(base, demo.get_attribute(attr))).ok
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(base + '/echoai/privacy/', wait_until='networkidle')
         assert not page.locator('script[src*="app-galleries"], link[href*="app-galleries"]').count()
