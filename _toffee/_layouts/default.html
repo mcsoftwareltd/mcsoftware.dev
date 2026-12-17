@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#fff9ef">
+    <meta name="theme-color" content="{% if page.url == '/' %}#fff0df{% else %}#fefaf4{% endif %}">
     {% assign title = page.title | escape %}
     {% assign description = page.description | escape %}
     {% assign canonical = page.url | absolute_url %}
     {% assign image = '/art/share.png' | absolute_url %}
-    {% assign image_alt = 'The Toffee sticky note icon surrounded by cat, heart, star and flower stickers.' %}
+    {% assign image_alt = 'Toffee. Friends that stick. A wrapped toffee with a hand-drawn heart on peach graph paper.' %}
     <title>{{ title }}</title>
     <meta name="description" content="{{ description }}">
     <meta name="robots" content="max-image-preview:large">
@@ -38,7 +38,7 @@
     {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
     <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
     <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
-    <link rel="stylesheet" href="{{ root }}toffee.css">
+    <link rel="stylesheet" href="{{ root }}toffee.css?v=2">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,6 @@
       <a class="logo" href="{{ home }}#main" aria-label="Toffee home"><img src="{{ root }}art/icon.png" alt="" width="44" height="44">Toffee</a>
       <nav aria-label="Main">
         <a class="how" href="{{ home }}#how">How it works</a>
-        <a class="icons-link" href="{{ home }}#icons">App icons</a>
         <a class="help" href="{{ home }}#support">Support</a>
         <a class="outline" href="{{ product.artist_dashboard }}" rel="noreferrer">Artist Studio</a>
       </nav>

@@ -36,7 +36,7 @@ In `_data/projects.yml`, the dashboard URL points to the authenticated Artist St
 
 The widget preview follows the [Locket welcome screen on Mobbin](https://mobbin.com/explore/screens/4780f66d-0f0d-4f78-bd00-8b16382aa380). The illustrated artist section draws on [Mobbin's landing-page examples](https://mobbin.com/explore/sites/sections/landing-page). Artwork comes from Toffee, Artist Studio's sticker sheet and the Basics pack, with the Fluent Emoji licence in `_toffee/art/`.
 
-The shared `assets/images/lovelynotes/icon.png` is the default iOS rendition of `ToffeeStickyCurl.icon`. The site previews four icons from the app. The picker only changes the two Home Screen illustrations on the page.
+The shared `assets/images/lovelynotes/icon.png` is the default iOS rendition of `ToffeeSweetSpot.icon`. The candy and grid come from the app icon layers. How it works uses iPhone simulator captures of My boards and the editor with sample notes. To replace them, export the screens without a bezel at 706 by 1535 pixels as `boards.webp` and `canvas.webp`. The stylesheet adds `iphone.webp` from the Toffee onboarding prototype. Only the headline uses the local DynaPuff subset. Its licence is in `_toffee/fonts/`.
 
 The standalone demo and poster are `_toffee/art/exchange.mp4` and `_toffee/art/exchange.webp`. The original `art/demo.mp4` remains available to the portfolio. To check the local preview with Playwright, run `python3 scripts/check-toffee-browser.py --webkit` and repeat with `--browser` followed by the path to Chrome for H.264 playback.
 

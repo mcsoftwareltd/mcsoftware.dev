@@ -31,7 +31,7 @@
     <use href="#petal" transform="rotate(180 25 25)" fill="#488efa"/><use href="#petal" transform="rotate(225 25 25)" fill="#9762d6"/>
     <use href="#petal" transform="rotate(270 25 25)" fill="#ff5375"/><use href="#petal" transform="rotate(315 25 25)" fill="#ff732c"/>
   </g>
-  <image data-home-icon="" href="art/icon.png" x="247" y="235" width="50" height="50"/>
+  <image href="art/icon.png" x="247" y="235" width="50" height="50"/>
   <g transform="translate(13 578)">
     <rect width="294" height="72" rx="28" fill-opacity=".32" stroke="#ffffff80"/>
     <g transform="translate(10 11)">

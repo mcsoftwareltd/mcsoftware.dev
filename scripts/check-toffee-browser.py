@@ -14,8 +14,6 @@ def check_layout(page):
         links = ["Support"]
         if width > 640:
             links = ["How it works", "Support", "Artist Studio"]
-        if width > 820:
-            links.insert(1, "App icons")
         expect(page.locator("header nav a:visible")).to_have_text(links)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px"
         sizes = page.locator(".preview button").evaluate_all(
@@ -28,27 +26,31 @@ def check_access(page):
     first, last = page.locator(".access a.button").all()
     expect(first).to_be_visible()
     expect(last).to_have_attribute("href", first.get_attribute("href"))
-    link = page.locator('a[href="#free"]')
-    link.press("Enter")
+    page.goto(page.url + "#free")
     answer = page.locator("#free p")
     expect(answer).to_be_in_viewport()
     expect(last).to_be_in_viewport()
     page.locator("#free summary").press("Space")
     expect(answer).to_be_hidden()
-    link.press("Enter")
+    page.reload()
     expect(answer).to_be_visible()
 
 
 def check_preview(page):
     note = page.get_by_role("textbox", name="Edit the sample note")
     mirror = page.locator("[data-mirror]")
+    status = page.locator("#note-status")
     original = note.input_value()
     page.get_by_role("button", name="Edit note").press("Enter")
     expect(note).to_be_focused()
+    expect(status).to_be_empty()
+    note.fill("See you!")
+    expect(status).to_be_empty()
+    expect(page.locator(".tray .hint")).to_be_visible()
     message = "See you at the park at five!"
     note.fill(message)
     expect(mirror).to_have_text(message)
-    expect(page.locator("#note-status")).to_contain_text("limit")
+    expect(status).to_be_empty()
     assert mirror.evaluate("""el => {
         // A trailing space can create a separate client rect on the same line.
         const sample = el.cloneNode(true)
@@ -63,7 +65,8 @@ def check_preview(page):
     )"""), "The sample is clipped"
     note.press("x")
     expect(note).to_have_value(message)
-    expect(page.locator("#note-status")).to_be_visible()
+    expect(status).to_contain_text("Limit reached.")
+    expect(status).to_be_visible()
     stickers = page.locator(".note .sticker")
     expect(stickers).to_have_count(2)
     default_sticker = stickers.first.evaluate("img => img.src")
@@ -79,11 +82,6 @@ def check_preview(page):
     expect(mirror).to_have_text(original)
     for sticker in stickers.all():
         expect(sticker).to_have_js_property("src", default_sticker)
-    for icon in page.locator(".icon-options button").all():
-        icon.click()
-        src = icon.locator("img").get_attribute("src")
-        expect(page.locator(".icon-sample .app-icon")).to_have_attribute("src", src)
-        expect(page.locator("[data-home-icon]")).to_have_attribute("href", src)
 
 
 def check_demo(page, simulate_failure=False):
@@ -214,7 +212,6 @@ def main():
         fallback.goto(base)
         expect(fallback.locator("#message")).not_to_be_editable()
         expect(fallback.locator(".tray")).to_be_hidden()
-        expect(fallback.locator(".try-icon")).to_be_hidden()
         expect(fallback.locator(".watch")).to_have_attribute("href", fallback.locator("video").get_attribute("src"))
         fallback.locator("#free summary").click()
         expect(fallback.locator("#free p")).to_be_visible()

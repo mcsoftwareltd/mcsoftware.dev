@@ -2,49 +2,31 @@
 layout: default
 title: "Toffee: sticky note widget for iPhone and iPad"
 description: Toffee is a sticky note widget for iPhone and iPad. Share handwritten notes, doodles and photo stickers with up to five friends right on your Home Screens.
-icons:
-  - { name: Sticky Curl, file: icon, detail: "A handwritten note with a drop of caramel." }
-  - { name: Snip, file: snip, detail: "A cat cutout with a hand-drawn crown." }
-  - { name: Sticky Pudding, file: sticky-pudding, detail: "A sponge cake dripping with toffee sauce." }
-  - { name: Foil Star, file: foil-star, detail: "A winking star with a holographic shine." }
 ---
 {% assign app = site.data.projects | where: "slug", "lovelynotes" | first %}
 {% assign demo = "art/exchange.mp4" %}
-<section class="hero wrap" aria-labelledby="headline">
-  <div class="pitch">
-    <h1 id="headline">Notes that<br><span>stick.<svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span></h1>
-    <p class="lead">Toffee is a sticky note widget for up to six people. Leave a little “good luck” on a friend’s Home Screen and get a doodle back.</p>
-    {%- include access.html demo=demo %}
-    <p class="platforms"><span>For iPhone and iPad, iOS 27.2 or later</span> <a href="#free">The medium widget is free</a></p>
+<section class="hero" aria-labelledby="headline">
+  <div class="wrap">
+    <div class="pitch">
+      <h1 id="headline">Friends that<br><span><em>stick.</em><svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span><img src="art/toffee.webp" alt="" width="144" height="144"></h1>
+      <p class="lead">Leave a note on a friend's Home Screen and get a doodle back. With Toffee's sticky note widget, up to 6 people can draw together.</p>
+      {%- include access.html demo=demo %}
+      <p class="platforms">For iPhone and iPad</p>
+    </div>
+    {% include preview.html %}
   </div>
-  {% include preview.html %}
 </section>
 <section class="steps wrap" id="how" aria-labelledby="how-heading">
   <h2 id="how-heading">How it works</h2>
+  <div class="canvas">
+    <div class="device"><img src="art/boards.webp" alt="My boards in Toffee, showing shared notes with family and friends." width="706" height="1535" loading="lazy"></div>
+    <div class="device"><img src="art/canvas.webp" alt="A pink canvas with a hug sticker and You got this! inside the widget frame. The sticker tray is open below." width="706" height="1535" loading="lazy"></div>
+  </div>
   <ol>
-    <li><img src="art/flowers.png" width="82" height="82" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
-    <li><img src="art/hug.png" width="82" height="82" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. Everyone can draw on the same canvas, or you can keep one just for you.</p></li>
-    <li><img src="art/icon.png" class="app-icon" width="74" height="74" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear there as the widget refreshes.</p></li>
+    <li><img src="art/flowers.png" width="56" height="56" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
+    <li><img src="art/hug.png" width="56" height="56" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. You can also keep a canvas just for you.</p></li>
+    <li><img src="art/icon.png" class="app-icon" width="50" height="50" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear when the widget refreshes.</p></li>
   </ol>
-</section>
-<section class="icons wrap" id="icons" aria-labelledby="icons-title">
-  <div class="icon-sample" aria-hidden="true">
-    <img class="wallpaper" src="art/sunset.svg" width="320" height="664" alt="" loading="lazy">
-    <img class="app-icon" src="art/{{ page.icons.first.file }}.png" width="160" height="160" alt="" loading="lazy">
-    <span>Toffee</span>
-  </div>
-  <div>
-    <h2 id="icons-title">Pick your icon.</h2>
-    <p><span class="try-icon" hidden>Try one here. </span>To change it on your device, tap the canvas name in Toffee, then choose <strong>App icon</strong>.</p>
-    <div class="icon-options" role="group" aria-label="Preview a Toffee app icon">
-      {% for icon in page.icons %}
-        <button type="button" aria-label="{{ icon.name }}" aria-pressed="{{ forloop.first }}" data-detail="{{ icon.detail | escape }}" disabled>
-          <img src="art/{{ icon.file }}.png" width="76" height="76" alt="" loading="lazy">
-        </button>
-      {% endfor %}
-    </div>
-    <p class="icon-caption" aria-live="polite" aria-atomic="true"><strong>{{ page.icons.first.name }}</strong> <span>{{ page.icons.first.detail }}</span></p>
-  </div>
 </section>
 <section id="artists" class="artists wrap" aria-labelledby="artist-title">
   <img src="art/artists.svg" width="560" height="510" alt="A sticker sheet with a smiling cat, star, heart and flower" loading="lazy">
@@ -60,7 +42,7 @@ icons:
 <section class="support wrap" id="support" aria-labelledby="questions">
   <div><h2 id="questions">Need a hand?</h2><p><a href="mailto:matteo@mcsoftware.dev?subject=Toffee%20support">Email support</a></p></div>
   <div>
-    <details><summary>How do I add the widget?</summary><p>Touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee, choose a size and tap Add Widget. The medium widget is free.</p></details>
+    <details><summary>How do I add the widget?</summary><p>On iOS or iPadOS 26.4 or later, touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee, choose a size and tap Add Widget. The medium widget is free.</p><p>To choose which board it shows, touch and hold the widget and tap <strong>Edit Widget</strong>.</p></details>
     <details><summary>How do I share my canvas?</summary><p>Sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>, then <strong>Share invite link</strong>. Each guest opens the link to request access. Check who asked and approve each person in <strong>Sharing</strong>. They open the same link again to join. Up to six people can draw together, including you.</p></details>
     <details><summary>Why hasn’t the widget updated?</summary><p>iOS decides when widgets refresh. Open Toffee to check for new notes and refresh the picture on your Home Screen.</p></details>
     <details><summary>Can I keep my notes private?</summary><p>Yes. Your own canvas stays private unless you share it. Joining another canvas does not share your existing notes or photos. Everyone who joins can see and edit the whole shared canvas. To stop sharing or leave, tap the canvas name and choose <strong>Sharing</strong>. Read the <a href="privacy/index.html">app privacy policy</a>.</p></details>
@@ -82,4 +64,4 @@ icons:
     </div>
   </div>
 </dialog>
-<script defer src="toffee.js"></script>
+<script defer src="toffee.js?v=2"></script>

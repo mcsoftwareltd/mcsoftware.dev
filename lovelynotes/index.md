@@ -18,7 +18,7 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
   <div class="container product-hero__layout">
     <div>
       <div class="product-hero__icon">
-        <img src="{{ project.icon | relative_url }}" alt="Toffee’s Sticky Curl icon, a handwritten note with a drop of caramel">
+        <img src="{{ project.icon | relative_url }}" alt="Toffee app icon, a wrapped sweet with a white heart on blue graph paper">
       </div>
       <h1 class="product-hero__title">{{ project.name }}</h1>
       <p class="product-hero__tagline">{{ project.tagline }}</p>
@@ -62,17 +62,6 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
         <li><strong>Choose how long notes stay.</strong> Keep everything, let each note fade away or start with a fresh page every morning.</li>
         <li><strong>Save a picture</strong> of the canvas or just the widget to Photos, or share it as a Story or a post.</li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="product-section">
-  <div class="container container--narrow">
-    <img src="{{ '/assets/images/lovelynotes/pip.webp' | relative_url }}" width="144" height="144" loading="lazy" alt="Pip, a smiling toffee pudding with a blue pencil">
-    <h2 class="product-section__title">Meet Pip.</h2>
-    <div class="product-section__body">
-      <p>Toffee starts with Sticky Curl, a handwritten note with a drop of caramel. Prefer a little pudding with a big blue pencil? Tap the canvas name, choose <strong>App icon</strong> and pick Pip.</p>
-      <p><a href="{{ project.external_url }}/#icons">Try all five Toffee icons</a></p>
     </div>
   </div>
 </section>
