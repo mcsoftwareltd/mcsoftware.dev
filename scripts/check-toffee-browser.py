@@ -86,7 +86,7 @@ def check_preview(page):
 
 def check_demo(page, simulate_failure=False):
     watch = page.locator(".watch")
-    video = page.locator("dialog video")
+    video = page.locator("#demo video")
     url = watch.evaluate("link => link.href")
     if simulate_failure:
         page.route(url, lambda route: route.fulfill(status=404))
@@ -100,9 +100,75 @@ def check_demo(page, simulate_failure=False):
     expect(video).to_be_visible()
     page.wait_for_function("document.querySelector('video').currentTime > 0", timeout=10000)
     page.keyboard.press("Escape")
-    expect(page.locator("dialog")).to_be_hidden()
+    expect(page.locator("dialog#demo")).to_be_hidden()
     expect(watch).to_be_focused()
     expect(video).to_have_js_property("paused", True)
+
+
+def check_android(page, repeat=False):
+    trigger = page.locator(".hero button#android")
+    signup = page.locator("dialog#android-sheet")
+    expect(trigger).to_have_accessible_name("Looking for Android?")
+    expect(signup).to_be_hidden()
+    trigger.press("Enter")
+    expect(signup).to_be_visible()
+    expect(signup).to_have_accessible_name("Toffee for Android")
+    expect(signup.locator("#android-title")).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(signup).to_be_hidden()
+    expect(trigger).to_be_focused()
+    trigger.press("Space")
+    expect(signup.locator("a")).to_have_attribute("href", "privacy/index.html#android")
+    field = signup.get_by_role("textbox", name="Email address")
+    button = signup.get_by_role("button", name="Notify me")
+    status = signup.locator("[role=status]")
+    email = "android+preview@example.invalid"
+
+    # All network traffic is already intercepted in check_analytics. Capture fetch options too.
+    page.evaluate("""() => {
+        window.attempts = []
+        window.fetch = async (...args) => {
+            const request = new Request(...args)
+            attempts.push([request.url, request.method, request.credentials, request.redirect, request.referrerPolicy,
+                           request.headers.get('content-type').split(';')[0], await request.json()])
+            return new Response(null, {status: window.reply})
+        }
+    }""")
+    field.fill("invalid")
+    field.press("Enter")
+    assert field.evaluate("input => !input.validity.valid")
+    assert page.evaluate("attempts.length") == 0
+
+    field.fill(email)
+    replies = [204] if repeat else [400, 429, 503, 200, 307, 204]
+    errors = {400: "Check your email", 429: "Too many attempts"}
+    for code in replies:
+        page.evaluate("code => { window.reply = code }", code)
+        if repeat:
+            button.click()
+        else:
+            field.press("Enter")
+        if code != 204:
+            expect(button).to_be_enabled()
+            expect(field).to_have_value(email)
+            expect(status).to_contain_text(errors.get(code, "could not save"))
+    expect(status).to_contain_text("one email")
+    expect(status).to_be_focused()
+    confirmation = status.inner_text()
+    signup.get_by_role("button", name="Close Android signup").click()
+    expect(signup).to_be_hidden()
+    expect(trigger).to_be_focused()
+    trigger.press("Enter")
+    expect(status).to_be_visible()
+    expect(status).to_have_text(confirmation)
+    expect(signup.locator("form:has(input[type=email])")).to_be_hidden()
+    page.keyboard.press("Escape")
+    expect(trigger).to_be_focused()
+    expected = ["https://studio.gettoffee.app/api/v1/android-launch", "POST",
+                "omit", "error", "no-referrer", "application/json", {"email": email}]
+    assert page.evaluate("attempts") == [expected] * len(replies)
+    assert email not in page.url and email not in page.evaluate("JSON.stringify(window.dataLayer)")
+    return confirmation
 
 
 def check_analytics(page, tag_id):
@@ -162,11 +228,14 @@ def check_analytics(page, tag_id):
         prompt.locator('button[value="allow"]').click()
     check_view(1)
     check_invites(True)
+    confirmation = check_android(page)
     page.goto(origin + "privacy/")
     assert requests == [tag], requests
-    page.goto(origin)
+    page.goto(origin + "#android")
     expect(prompt).to_be_hidden()
     check_view(2)
+    duplicate = check_android(page, repeat=True)
+    assert duplicate == confirmation
     settings.click()
     decline.click()
     assert page.evaluate("id => window['ga-disable-' + id] === true", tag_id)
@@ -208,11 +277,26 @@ def main():
         check_analytics(page, tag_id)
         assert not errors, errors
 
+        phone = browser.new_page(**playwright.devices["Pixel 7"])
+        phone.route("https://studio.gettoffee.app/**", lambda route: route.abort())
+        phone.goto(base)
+        expect(phone.locator("#android-sheet")).to_be_hidden()
+        expect(phone.locator("#android")).to_be_in_viewport(ratio=1)
+        expect(phone.locator(".pitch .access a.button")).to_be_visible()
+        phone.locator("#android").tap()
+        expect(phone.locator("#android-sheet input")).to_be_in_viewport(ratio=1)
+        phone.close()
+
         fallback = browser.new_page(java_script_enabled=False)
         fallback.goto(base)
         expect(fallback.locator("#message")).not_to_be_editable()
         expect(fallback.locator(".tray")).to_be_hidden()
         expect(fallback.locator(".watch")).to_have_attribute("href", fallback.locator("video").get_attribute("src"))
+        guidance = fallback.locator("details.android-fallback")
+        expect(guidance.locator("summary")).to_have_text("Looking for Android?")
+        guidance.locator("summary").click()
+        expect(guidance.get_by_text("JavaScript")).to_be_visible()
+        expect(fallback.locator("#android-sheet")).to_be_hidden()
         fallback.locator("#free summary").click()
         expect(fallback.locator("#free p")).to_be_visible()
         browser.close()

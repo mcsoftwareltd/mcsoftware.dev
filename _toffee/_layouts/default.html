@@ -38,7 +38,7 @@
     {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
     <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
     <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
-    <link rel="stylesheet" href="{{ root }}toffee.css?v=2">
+    <link rel="stylesheet" href="{{ root }}toffee.css?v=6">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +65,9 @@
         <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
       </nav>
     </footer>
+    {% if page.url == '/' %}
+    <p class="android-credit wrap">Android is a trademark of Google LLC. The <a href="https://developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot">Android robot</a> is reproduced from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
+    {% endif %}
     {% if page.url == '/' and site.google_analytics %}
     <aside id="analytics" aria-label="Analytics cookies" data-id="{{ site.google_analytics | escape }}" hidden>
       <p>We use optional Google Analytics cookies to count visits and beta invite clicks. <a href="privacy/index.html#website">Privacy</a></p>

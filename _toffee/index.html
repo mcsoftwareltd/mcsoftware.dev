@@ -11,7 +11,15 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
       <h1 id="headline">Friends that<br><span><em>stick.</em><svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span><img src="art/toffee.webp" alt="" width="144" height="144"></h1>
       <p class="lead">Leave a note on a friend's Home Screen and get a doodle back. With Toffee's sticky note widget, up to 6 people can draw together.</p>
       {%- include access.html demo=demo %}
-      <p class="platforms">For iPhone and iPad</p>
+      {% capture android_prompt %}<img src="art/android.svg" alt="" width="24" height="14">Looking for Android?{% endcapture %}
+      <div class="platforms">
+        For iPhone and iPad
+        <button id="android" type="button" aria-haspopup="dialog" aria-controls="android-sheet" hidden>{{ android_prompt }}</button>
+        <details class="android-fallback">
+          <summary>{{ android_prompt }}</summary>
+          <p>Turn on JavaScript to request one Android launch email. <a href="privacy/index.html#android">Privacy</a></p>
+        </details>
+      </div>
     </div>
     {% include preview.html %}
   </div>
@@ -50,7 +58,20 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
     {%- include access.html %}
   </div>
 </section>
-<dialog aria-label="Toffee app demo">
+<dialog id="android-sheet" aria-labelledby="android-title" aria-describedby="android-info">
+  <div>
+    <h2 id="android-title" tabindex="-1" autofocus><img src="art/heart.png" width="30" height="30" alt="">Toffee for Android</h2>
+    <button type="button" class="close" aria-label="Close Android signup">×</button>
+    <p id="android-info">Get one email when Toffee launches on Android. No launch date yet. No marketing emails. <a href="privacy/index.html#android">Privacy</a></p>
+    <form method="post" action="{{ app.artist_dashboard | escape }}api/v1/android-launch">
+      <input type="email" aria-label="Email address" placeholder="Email address" aria-describedby="android-info"
+             autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" pattern=".+@.+\..+">
+      <button class="button" type="submit">Notify me</button>
+    </form>
+    <p role="status" tabindex="-1"></p>
+  </div>
+</dialog>
+<dialog id="demo" aria-label="Toffee app demo">
   <form method="dialog"><button aria-label="Close demo">×</button></form>
   {%- assign description = "A friend sees your note when their widget refreshes. They draw a heart on the shared canvas. You see it the next time your widget refreshes." %}
   <video controls playsinline preload="none" poster="art/exchange.webp" src="{{ demo }}" aria-label="{{ description }}"></video>
@@ -64,4 +85,4 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
     </div>
   </div>
 </dialog>
-<script defer src="toffee.js?v=2"></script>
+<script defer src="toffee.js?v=5"></script>
