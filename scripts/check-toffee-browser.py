@@ -6,6 +6,62 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+STUDIO = "https://studio.gettoffee.app"
+LANDING_PACKS = STUDIO + "/api/v1/landing-packs"
+
+
+def check_landing_packs(page, base):
+    first = {"title": "Tea <b>break</b>", "artist": "Dot & Ink", "website": "https://dot.example/",
+             "image": "/api/v1/landing-packs/" + "a" * 32 + ".png", "price": "$3.99"}
+    second = {"title": "Slow Sundays", "artist": "Bluebell Illustration", "website": "https://bluebell.example/",
+              "image": "/api/v1/landing-packs/" + "b" * 32 + ".png"}
+    unsafe = dict(first, title="Unsafe pack", website="javascript:alert(1)")
+    missing = dict(first, image="/api/v1/landing-packs/" + "c" * 32 + ".png")
+    empty = {"version": 1, "packs": []}
+    cors = {"Access-Control-Allow-Origin": "*"}
+
+    def serve(route):
+        if route.request.url == LANDING_PACKS and feed is not None:
+            return route.fulfill(json=feed, headers=cors)
+        if route.request.url in (STUDIO + first["image"], STUDIO + second["image"]):
+            return route.fulfill(path=Path(__file__).resolve().parents[1] / "_site-toffee/art/heart.png", headers=cors)
+        route.abort()
+
+    page.route(STUDIO + "/**", serve)
+    page.route("https://*.example/**", lambda route: route.abort())
+    page.set_viewport_size({"width": 320, "height": 844})
+    rows = page.locator("#stickers .packs > li")
+    caption = page.locator("#stickers figcaption")
+    for feed in (empty, None, {"version": 1, "packs": [unsafe]}, {"version": 2, "packs": [first]}):
+        with page.expect_request(LANDING_PACKS):
+            page.goto(base, wait_until="networkidle")
+        expect(rows).to_have_text(["Basics", "Memes", "Christmas 3D"])
+        expect(caption).to_be_visible()
+
+    feed = {"version": 1, "packs": [first, unsafe, second]}
+    page.reload()
+    expect(rows).to_have_count(2)
+    expect(caption).to_be_hidden()
+    for pack in (first, second):
+        row = rows.filter(has_text=pack["title"])
+        link = row.get_by_role("link", name=pack["artist"], exact=True)
+        expect(link).to_have_attribute("href", pack["website"])
+        image = row.locator("img")
+        image.scroll_into_view_if_needed()
+        expect(image).to_have_js_property("src", STUDIO + pack["image"])
+        expect(image).not_to_have_js_property("naturalWidth", 0)
+    expect(page.locator("#stickers b")).to_have_count(0)
+    expect(page.locator("#stickers")).not_to_contain_text(first["price"])
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Artist packs overflow at 320px"
+    feed = {"version": 1, "packs": [missing]}
+    with page.expect_request(STUDIO + missing["image"]):
+        page.goto(base + "?image=missing#stickers", wait_until="networkidle")
+        page.locator("#stickers").scroll_into_view_if_needed()
+    expect(rows).to_have_text(["Basics", "Memes", "Christmas 3D"])
+    expect(caption).to_be_visible()
+    feed = empty
+    page.goto(base)
+
 
 def check_layout(page):
     for width in (320, 390, 440, 441, 640, 641, 820, 834, 1440):
@@ -180,6 +236,8 @@ def check_analytics(page, tag_id):
 
     def serve(route):
         url = route.request.url
+        if url.startswith(STUDIO + "/"):
+            return route.fallback()
         if url.startswith(origin):
             path = urlsplit(url).path
             if path.endswith("/"):
@@ -259,7 +317,7 @@ def main():
         page = browser.new_page(reduced_motion="reduce")
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto(base)
+        check_landing_packs(page, base)
         if urlsplit(base).hostname == "127.0.0.1":
             expect(page.locator("#analytics")).to_be_hidden()
         check_layout(page)
@@ -288,6 +346,7 @@ def main():
         phone.close()
 
         fallback = browser.new_page(java_script_enabled=False)
+        fallback.route(STUDIO + "/**", lambda route: route.abort())
         fallback.goto(base)
         expect(fallback.locator("#message")).not_to_be_editable()
         expect(fallback.locator(".tray")).to_be_hidden()
@@ -300,7 +359,7 @@ def main():
         fallback.locator("#free summary").click()
         expect(fallback.locator("#free p")).to_be_visible()
         browser.close()
-    print(f"{browser_type.name} passed layout, invites, preview, demo recovery, support, analytics and no-JS checks.")
+    print(f"{browser_type.name} passed packs, layout, invites, preview, demo recovery, support, analytics and no-JS checks.")
 
 
 if __name__ == "__main__":
