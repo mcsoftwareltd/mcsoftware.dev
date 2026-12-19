@@ -12,7 +12,7 @@ description: Toffee privacy policy. How the app uses iCloud for sharing, Apple a
 
 ## Summary
 
-This policy covers the Toffee app, its Home Screen widget and the optional Android launch email. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes. Artist Studio is a separate, invitation-only website for sticker creators.
+This policy covers the Toffee app, its Home Screen widget and the optional Android launch email. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes. Toffee Studio is a separate, invitation-only website for sticker creators.
 
 Apple's CloudKit stores each canvas in its owner's iCloud account. In the updated app, the owner approves each new guest before they can join. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 

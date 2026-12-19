@@ -69,7 +69,7 @@ def check_layout(page):
         # WebKit can report the new viewport before it applies the media queries.
         links = ["Support"]
         if width > 640:
-            links = ["How it works", "Support", "Artist Studio"]
+            links = ["How it works", "Support", "Toffee Studio"]
         expect(page.locator("header nav a:visible")).to_have_text(links)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px"
         sizes = page.locator(".preview button").evaluate_all(
