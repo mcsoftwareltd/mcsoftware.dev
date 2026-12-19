@@ -36,7 +36,7 @@ pages.each do |path, page|
   end
   abort "Unexpected app icons link: #{path}" if page.at_css('header a[href$="#icons"]')
   studio = page.at_css('header a[href="https://studio.gettoffee.app/"]')
-  abort "Incorrect Artist Studio link: #{path}" unless studio&.text == "Artist Studio"
+  abort "Incorrect Toffee Studio link: #{path}" unless studio&.text == "Toffee Studio"
   support = page.at_css('header a[href$="#support"]')
   abort "Incorrect Support link: #{path}" unless support&.text == "Support" &&
     URI.join(origin + path, support["href"]).to_s.sub("/index.html#", "/#") == origin + "/#support"
@@ -73,7 +73,7 @@ abort "Missing reporting route" unless rules.at_css('#report') && rules.at_css('
 abort "Missing app licence" unless rules.at_css('a[href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"]')
 abort "Wrong Toffee icon in preview or steps" unless home.at_css('.phone image[href="art/icon.png"]') &&
   home.at_css('.steps img[src="art/icon.png"]')
-abort "Artist link missing" unless home.at_css('#artists a[href="https://studio.gettoffee.app/"]')&.text == "Artist Studio"
+abort "Artist link missing" unless home.at_css('#artists a[href="https://studio.gettoffee.app/"]')&.text == "Toffee Studio"
 abort "Missing support" unless home.at_css('#support a[href^="mailto:"]')
 abort "Unexpected free plan link" if home.at_css('.pitch a[href="#free"]')
 abort "Missing free plan FAQ" unless home.at_css('#support details#free summary')
@@ -97,4 +97,4 @@ abort "Missing sample stickers" unless home.css(".tray [aria-pressed]").length =
 video = home.at_css("dialog video[controls][playsinline]")
 abort "Demo links do not match" unless video && video["poster"] && video["src"] == home.at_css(".watch")["href"] &&
   video["src"] == home.at_css(".playback-error a")&.[]("href")
-puts "Toffee branding, icons, link previews, privacy policy, support, Artist Studio, sample note, demo and all local URLs pass."
+puts "Toffee branding, icons, link previews, privacy policy, support, Toffee Studio, sample note, demo and all local URLs pass."
