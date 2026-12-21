@@ -124,12 +124,8 @@ def check_python(python, errors):
 
 
 def scan(base, report):
-    # The first push of a branch has no previous commit.
     head = git("rev-parse", "HEAD")
-    if base == "0" * len(head):
-        base = git("hash-object", "-t", "tree", "--stdin")
-    else:
-        base = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}")
+    base = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}")
     groups = sources()
     report.update(
         head=head,
