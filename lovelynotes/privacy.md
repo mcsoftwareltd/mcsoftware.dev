@@ -6,7 +6,7 @@ title: Privacy Policy
 project: Toffee
 project_url: https://gettoffee.app/
 kind: Privacy
-effective_date: 17 December 2026
+effective_date: 22 December 2026
 description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, TelemetryDeck for usage statistics and Firebase Crashlytics for crash reports.
 ---
 
@@ -42,7 +42,9 @@ Keep your iCloud invite link private. In the updated app, anyone with the link c
 
 Older versions issued direct invitations that the first person to accept could use. Unclaimed direct invitations can still work until the owner updates Toffee and the app successfully cancels them in iCloud. Check Sharing to review who already has access.
 
-To show who is around and keep widgets in step, the app saves participant identifiers, recent activity and widget sizes in the shared canvas. The canvas also stores the sticker packs available to the group and when its Plus access ends. Members can see these shared details.
+To show who is around and keep widgets in step, the app saves participant identifiers, recent activity and widget sizes in the shared canvas. Members can see these shared details.
+
+Everyone on the canvas can see and move a sticker you place there, even if they do not own the pack. Placing a sticker does not unlock the pack for anyone else.
 
 Your name, as shown in iCloud sharing, comes from your Apple Account. When you request access, the owner can also see the email address or phone number that iCloud provides to help identify you.
 
@@ -70,7 +72,9 @@ Canvas Plus (a monthly or yearly subscription) and sticker packs are sold throug
 
 Toffee uses RevenueCat to unlock and restore your purchases and to measure sales. RevenueCat associates your purchase history with a randomly generated customer ID. See [how RevenueCat handles your data](https://www.revenuecat.com/privacy).
 
-To share purchases with the people on your canvas, the shared canvas records whether Canvas Plus is active and which sticker packs are unlocked. That travels with the canvas in iCloud, like the rest of it.
+Canvas Plus is a personal subscription. Sharing a canvas does not give others access to your subscription or sticker packs. Toffee checks each person's access through RevenueCat. If you subscribe, Toffee saves the expiry date on your device so the widget can check which sizes are available to you.
+
+The current app does not save your subscription status, expiry date or list of unlocked sticker packs to the shared canvas in iCloud. Earlier versions may have saved this information there. The current app ignores those older records.
 
 ### Usage statistics
 
@@ -134,4 +138,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 17 December 2026.*
+*This policy was last updated on 22 December 2026.*

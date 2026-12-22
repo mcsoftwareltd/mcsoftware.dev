@@ -69,9 +69,9 @@ description: Toffee is a sticky note widget for up to six people. Leave each oth
 <section class="product-section">
   <div class="container container--narrow">
     <p class="product-section__label">Canvas Plus</p>
-    <h2 class="product-section__title">One subscription for the whole canvas.</h2>
+    <h2 class="product-section__title">Canvas Plus is per person.</h2>
     <div class="product-section__body">
-      <p>The medium widget, basic drawing tools and Basics stickers are free. One monthly or yearly Canvas Plus subscription covers everyone on a shared canvas.</p>
+      <p>Everyone can draw together for free. The free version includes the medium widget, basic drawing tools and Basics stickers. A monthly or yearly Canvas Plus subscription unlocks extra features for the subscriber only.</p>
       <p>Plus unlocks every widget size, all the brushes, standard sticker packs and pictures without a watermark. It also includes Memories, which saves a snapshot on your device each day the canvas changes. Some sticker packs are sold separately.</p>
       <p>Manage or cancel Canvas Plus in your Apple Account settings. Purchases can be restored from the Plus screen in the app.</p>
     </div>
