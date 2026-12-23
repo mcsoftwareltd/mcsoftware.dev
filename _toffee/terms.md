@@ -3,7 +3,7 @@ layout: legal
 permalink: /terms/
 title: Toffee sharing rules and sticker licence
 description: What you can put on a Toffee widget, who can save a daily status, how sticker packs work and how to report a problem.
-effective_date: 15 December 2026
+effective_date: 23 December 2026
 ---
 
 These rules are for everyone who creates or joins a Toffee canvas, including guests. MC SOFTWARE LTD provides Toffee. The [Apple standard app licence](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies to the iOS app. See our [privacy policy](../privacy/index.html) for how the app handles data.
@@ -28,7 +28,9 @@ Before sharing outside the group, check the whole picture, including names, phot
 
 ## Using artist stickers
 
-Artists retain their rights. A paid pack is a one-time purchase for personal use in Toffee. The purchaser can restore eligible purchases through the original store. Up to six people on the same shared canvas can use its unlocked packs there. Being a guest gives you no separate pack purchase or right to reuse that pack elsewhere. A refund may end access.
+Artists retain their rights. A paid pack is a one-time purchase for personal use in Toffee. The purchaser can restore eligible purchases through the original store. A refund may end access.
+
+Sharing a canvas does not unlock your paid sticker packs for anyone else. Everyone on the canvas can see, move, resize and duplicate stickers already placed there. To choose new stickers from a paid pack, you need separate access to it, for example through your own purchase or Apple Family Sharing for eligible packs.
 
 You can arrange and resize stickers, display them in a widget and keep or share a finished daily status, including on your personal social account. These permissions also apply to free artist packs. Do not extract a sticker, share the artwork files, sell the designs, make merchandise, use them in advertising or train AI with them. A screenshot or export does not give you those rights. Removing the Toffee mark does not change the licence.
 
