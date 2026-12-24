@@ -10,6 +10,23 @@ STUDIO = "https://studio.gettoffee.app"
 LANDING_PACKS = STUDIO + "/api/v1/landing-packs"
 
 
+def check_canvas_invitation(page, base):
+    address = base + "join/"
+    link = page.get_by_role("link", name="Open in Toffee")
+    page.goto(address)
+    expect(page.locator("#hint")).to_be_visible()
+    expect(page.locator("a[href]")).to_have_count(0)
+    for fragment in ("ABCD2345", "b7man2pt"):
+        page.goto(address + "#" + fragment)
+        expect(link).to_have_attribute("href", "toffee-beta://invite#" + fragment.upper())
+        expect(page.locator("code")).to_have_text(fragment.upper())
+    for suffix in ("#ABCD2345#extra", "#ABCD234", "#ABCD%2345", "?next=other#ABCD2345"):
+        page.goto(address + suffix)
+        expect(page.locator("#hint")).to_be_visible()
+        expect(page.locator("a[href]")).to_have_count(0)
+        expect(page.locator("code")).to_be_empty()
+
+
 def check_landing_packs(page, base):
     first = {"title": "Tea <b>break</b>", "artist": "Dot & Ink", "website": "https://dot.example/",
              "image": "/api/v1/landing-packs/" + "a" * 32 + ".png", "price": "$3.99"}
@@ -288,6 +305,7 @@ def check_analytics(page, tag_id):
     check_invites(True)
     confirmation = check_android(page)
     page.goto(origin + "privacy/")
+    check_canvas_invitation(page, origin)
     assert requests == [tag], requests
     page.goto(origin + "#android")
     expect(prompt).to_be_hidden()
