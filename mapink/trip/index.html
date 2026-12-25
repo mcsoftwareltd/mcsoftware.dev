@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>MapInk trip</title>
+<script>
+  // MapKit JS calls this once it has loaded, or failed to.
+  window.mapKitReady = new Promise(resolve => { window.initMapKit = resolve; });
+</script>
+<!-- A domain-restricted MapKit JS token from Certificates, Identifiers & Profiles > Services > Maps > Tokens. -->
+<script src="https://cdn.apple-mapkit.com/mk/6/mapkit.core.js" crossorigin async
+        data-callback="initMapKit" data-libraries="map,annotations,overlays"
+        data-token="MAPKIT_JS_TOKEN" onerror="initMapKit(new Error('MapKit JS did not load'))"></script>
+<style>
+  :root {
+    --bg: #f6f4ef; --panel: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e2da;
+    --accent: #c2410c; --stop: #1d1d1f; --stop-text: #ffffff; --leg: #8e8e93;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111113; --panel: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e;
+            --accent: #fb923c; --stop: #f5f5f7; --stop-text: #111113; --leg: #8e8e93; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  body { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; height: 100dvh; }
+  #panel { display: flex; flex-direction: column; background: var(--panel); border-right: 1px solid var(--line); min-height: 0; }
+  header { padding: 20px 20px 14px; border-bottom: 1px solid var(--line); }
+  .brand { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--accent); text-decoration: none; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 6px 0 4px; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  button, .button { font: inherit; font-size: 14px; font-weight: 600; border-radius: 10px; padding: 9px 14px; cursor: pointer;
+           border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button:focus-visible, .button:focus-visible, li[tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #list { overflow-y: auto; padding: 8px 0 24px; margin: 0; flex: 1; min-height: 0; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 20px 6px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 10px 20px; cursor: pointer; align-items: start; }
+  li:hover { background: color-mix(in srgb, var(--text) 5%, transparent); }
+  .badge { width: 26px; height: 26px; border-radius: 50%; background: var(--stop); color: var(--stop-text);
+           font-size: 13px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+  .swatch { width: 26px; height: 6px; border-radius: 3px; margin-top: 10px; }
+  .title { font-weight: 600; overflow-wrap: anywhere; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; }
+  #map { width: 100%; height: 100%; position: relative; }
+  .map-unavailable { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+  #message { grid-column: 1 / -1; display: none; place-items: center; text-align: center; padding: 32px; }
+  #message h1 { font-size: 22px; }
+  body.failed #panel, body.failed #map, body.loading #panel, body.loading #map { display: none; }
+  body.failed #message, body.loading #message { display: grid; }
+  body.loading #message .button { display: none; }
+  footer { padding: 12px 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  footer a { color: inherit; }
+  @media (max-width: 720px) {
+    body { grid-template-columns: 1fr; grid-template-rows: 45dvh 1fr; }
+    #map { grid-row: 1; }
+    #panel { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); }
+    header { padding: 16px 16px 12px; }
+    h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body class="loading">
+<aside id="panel" aria-label="Trip">
+  <header>
+    <a class="brand" href="https://mcsoftware.dev/mapink/">MapInk</a>
+    <h1 id="name"></h1>
+    <p class="meta" id="summary"></p>
+    <div class="actions">
+      <button class="primary" id="download-mapink" type="button" hidden>Download for MapInk</button>
+      <button id="download" type="button">Download GPX</button>
+      <a class="button" href="https://apps.apple.com/app/id6768144274">Get MapInk</a>
+    </div>
+  </header>
+  <div id="list"></div>
+  <footer>A read-only copy of a trip planned in MapInk. Open it in MapInk to edit your own copy.</footer>
+</aside>
+<div id="map" role="region" aria-label="Map of the trip"></div>
+<div id="message" role="alert">
+  <div>
+    <h1 id="message-title">Loading trip…</h1>
+    <p class="meta" id="message-text"></p>
+    <p><a class="button" href="https://mcsoftware.dev/mapink/">About MapInk</a></p>
+  </div>
+</div>
+<script>
+"use strict";
+
+const SUPPORTED_VERSION = 1;
+
+// Shared trips are records in MapInk's CloudKit public database, read with a read-only API token
+// made in the CloudKit console (Tokens & Keys). The token can only read public records.
+const CLOUDKIT = {
+  container: "iCloud.com.mcomisso.mapink",
+  environment: new URLSearchParams(location.search).get("env") === "development" ? "development" : "production",
+  apiToken: "CLOUDKIT_API_TOKEN",
+};
+
+// Google's encoded polyline format, precision 5, as SharedTrip writes it. Returns [lng, lat] pairs.
+function decodePolyline(text) {
+  const values = [];
+  let current = 0, shift = 0;
+  for (let i = 0; i < text.length; i++) {
+    const chunk = text.charCodeAt(i) - 63;
+    current |= (chunk & 0x1f) << shift;
+    shift += 5;
+    if (chunk >= 0x20) continue;
+    values.push(current & 1 ? ~(current >> 1) : current >> 1);
+    current = 0; shift = 0;
+  }
+  const points = [];
+  let lat = 0, lng = 0;
+  for (let i = 0; i + 1 < values.length; i += 2) {
+    lat += values[i]; lng += values[i + 1];
+    points.push([lng / 1e5, lat / 1e5]);
+  }
+  return points;
+}
+
+class TripError extends Error {}
+
+// The record name follows `#`, which the browser never sends to this site's server.
+async function fetchRecord(recordName) {
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(recordName)) throw new TripError("incomplete");
+  const url = `https://api.apple-cloudkit.com/database/1/${CLOUDKIT.container}/${CLOUDKIT.environment}/public/records/lookup?ckAPIToken=${encodeURIComponent(CLOUDKIT.apiToken)}`;
+  let response;
+  try {
+    response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ records: [{ recordName }], desiredKeys: ["name", "trip", "formatVersion", "file"] }) });
+  } catch {
+    throw new TripError("offline");
+  }
+  if (!response.ok) throw new TripError("unavailable");
+  const record = (await response.json()).records?.[0];
+  if (!record || record.serverErrorCode === "NOT_FOUND") throw new TripError("missing");
+  if (record.serverErrorCode || !record.fields) throw new TripError("unavailable");
+  return record.fields;
+}
+
+function readTrip(fields) {
+  const version = Number(fields.formatVersion?.value ?? 1);
+  if (version > SUPPORTED_VERSION) throw new TripError("newer");
+  let trip;
+  try { trip = JSON.parse(fields.trip?.value ?? ""); } catch { throw new TripError("unavailable"); }
+  if (!trip || !Array.isArray(trip.items)) throw new TripError("unavailable");
+  if (trip.v > SUPPORTED_VERSION) throw new TripError("newer");
+  for (const item of trip.items) {
+    // One path for a stop; one per connected run of a line, so a route's gaps stay gaps.
+    item.runs = (Array.isArray(item.paths) ? item.paths : []).map(path => decodePolyline(String(path)))
+      .filter(run => run.length >= (item.type === "stop" ? 1 : 2));
+    if (item.runs.length === 0) throw new TripError("unavailable");
+    item.points = item.runs.flat();
+  }
+  trip.ink = (Array.isArray(trip.ink) ? trip.ink : []).map(ink => ({ color: safeColor(ink.color), points: decodePolyline(String(ink.path || "")) }))
+    .filter(ink => ink.points.length >= 2);
+  const asset = fields.file?.value?.downloadURL;
+  trip.fileURL = typeof asset === "string" && asset.startsWith("https://") ? asset : null;
+  return trip;
+}
+
+function safeColor(value) {
+  return /^#[0-9a-f]{6}$/i.test(value || "") ? value : "#c2410c";
+}
+
+const locale = navigator.language || "en";
+const usesMiles = /-(US|GB|LR|MM)\b/i.test(locale);
+
+function formatDistance(metres) {
+  const value = usesMiles ? metres / 1609.344 : metres / 1000;
+  return new Intl.NumberFormat(locale, { style: "unit", unit: usesMiles ? "mile" : "kilometer",
+    maximumFractionDigits: value < 10 ? 1 : 0 }).format(value);
+}
+
+// Calendar dates are read as dates, never as moments, so they don't shift with the viewer's time zone.
+function parseDay(text) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text || "");
+  return match ? new Date(Date.UTC(+match[1], +match[2] - 1, +match[3])) : null;
+}
+
+function formatDay(text, options) {
+  const date = parseDay(text);
+  return date ? new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...options }).format(date) : "";
+}
+
+function formatPeriod(period) {
+  if (!period) return "";
+  if (period.kind === "flexible") return "Flexible dates";
+  const start = parseDay(period.start), end = parseDay(period.end);
+  if (!start) return "";
+  const format = new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+  return end && end > start ? format.formatRange(start, end) : format.format(start);
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function coordinate([lng, lat]) {
+  return new mapkit.Coordinate(lat, lng);
+}
+
+function lineStyle(color, width, options = {}) {
+  return new mapkit.Style({ strokeColor: color, lineWidth: width, lineCap: "round", lineJoin: "round", ...options });
+}
+
+function render(trip) {
+  const name = (trip.n || "").trim() || "Untitled trip";
+  document.title = `${name} · MapInk`;
+  document.getElementById("name").textContent = name;
+
+  const stops = trip.items.filter(i => i.type === "stop");
+  const lines = trip.items.filter(i => i.type !== "stop");
+  const distance = lines.reduce((sum, l) => sum + (Number(l.length) || 0), 0);
+  const summary = [formatPeriod(trip.period),
+    stops.length === 1 ? "1 stop" : `${stops.length} stops`,
+    lines.length ? `${lines.length === 1 ? "1 drawn route" : `${lines.length} drawn routes`}${distance ? `, ${formatDistance(distance)}` : ""}` : ""]
+    .filter(Boolean).join(" · ");
+  document.getElementById("summary").textContent = summary;
+
+  // The map is drawn only when MapKit JS loaded; the list and downloads work without it.
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const map = trip.mapKit ? new mapkit.Map("map", {
+    colorScheme: dark ? mapkit.Map.ColorSchemes.Dark : mapkit.Map.ColorSchemes.Light,
+    showsPointsOfInterest: true,
+    isRotationEnabled: false,
+  }) : null;
+  const padding = map && new mapkit.Padding(60, 60, 60, 60);
+  const overlays = [], annotations = [];
+  const shown = new Map();
+
+  if (map) {
+    for (const ink of trip.ink) {
+      overlays.push(new mapkit.PolylineOverlay(ink.points.map(coordinate), { style: lineStyle(ink.color, 3, { strokeOpacity: 0.6 }) }));
+    }
+    // Legs join each item's exit to the next item's entry, drawn straight until routed in the app.
+    for (let i = 1; i < trip.items.length; i++) {
+      const from = trip.items[i - 1].runs.at(-1).at(-1), to = trip.items[i].runs[0][0];
+      if (from[0] === to[0] && from[1] === to[1]) continue;
+      overlays.push(new mapkit.PolylineOverlay([coordinate(from), coordinate(to)],
+        { style: lineStyle("#8e8e93", 2, { lineDash: [6, 6] }) }));
+    }
+  }
+
+  function show(item) {
+    if (!map) return;
+    const shape = shown.get(item);
+    if (item.type === "stop") {
+      shape.selected = true;
+      map.setCenterAnimated(shape.coordinate);
+    } else {
+      map.showItems(shape, { animate: true, padding });
+    }
+  }
+
+  // The list follows the Journey: grouped by day when the trip has dates, numbered by stop.
+  const list = document.getElementById("list");
+  let currentDay, group, stopNumber = 0;
+  trip.items.forEach(item => {
+    const day = item.day || "";
+    if (!group || day !== currentDay) {
+      currentDay = day;
+      if (day) list.append(el("h2", null, formatDay(day, { weekday: "long", day: "numeric", month: "long" })));
+      group = el("ol");
+      list.append(group);
+    }
+    const row = el("li");
+    row.tabIndex = 0;
+    let number = null;
+    if (item.type === "stop") {
+      number = ++stopNumber;
+      row.append(el("span", "badge", String(number)));
+      if (map) {
+        const details = [item.day ? formatDay(item.day, { weekday: "short", day: "numeric", month: "short" }) : "", (item.note || "").replace(/\s+/g, " ")]
+          .filter(Boolean).join(" · ");
+        const annotation = new mapkit.MarkerAnnotation(coordinate(item.points[0]), {
+          title: `${number}. ${item.title || "Stop"}`, subtitle: details, glyphText: String(number),
+          color: dark ? "#f5f5f7" : "#1d1d1f", glyphColor: dark ? "#111113" : "#ffffff", displayPriority: 1000 });
+        annotations.push(annotation);
+        shown.set(item, annotation);
+      }
+    } else {
+      const swatch = el("span", "swatch");
+      swatch.style.background = safeColor(item.color);
+      row.append(swatch);
+      if (map) {
+        const runs = item.runs.map(run => run.map(coordinate));
+        const casings = runs.map(run => new mapkit.PolylineOverlay(run, { style: lineStyle(dark ? "#000000" : "#ffffff", 7, { strokeOpacity: 0.8 }) }));
+        const strokes = runs.map(run => new mapkit.PolylineOverlay(run, { style: lineStyle(safeColor(item.color), 4) }));
+        overlays.push(...casings, ...strokes);
+        shown.set(item, strokes);
+      }
+    }
+    const body = el("div");
+    body.append(el("div", "title", item.title || (item.type === "stop" ? "Stop" : "Route")));
+    if (item.type !== "stop" && item.length) body.append(el("div", "note", formatDistance(item.length)));
+    if (item.note) body.append(el("div", "note", item.note));
+    row.append(body);
+    row.addEventListener("click", () => show(item));
+    row.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); show(item); } });
+    group.append(row);
+  });
+  if (map) {
+    map.addOverlays(overlays);
+    map.addAnnotations(annotations);
+    if (overlays.length || annotations.length) map.showItems([...overlays, ...annotations], { padding });
+  } else {
+    document.getElementById("map").append(el("p", "meta map-unavailable", "The map couldn't load. The trip is listed here and in the downloads."));
+  }
+
+  if (!trip.items.length) {
+    const empty = el("p", "meta", "This trip has no stops yet.");
+    empty.style.padding = "0 20px";
+    list.append(empty);
+  }
+
+  const mapink = document.getElementById("download-mapink");
+  // The whole Project is downloadable only when the sharer chose to include it.
+  if (!trip.fileURL) document.getElementById("download").classList.add("primary");
+  if (trip.fileURL) {
+    mapink.hidden = false;
+    mapink.addEventListener("click", () => {
+      // CloudKit asset URLs carry a ${f} placeholder for the file name the browser saves.
+      const fileName = `${name.replace(/[\/\\:*?"<>|]+/g, "-").trim() || "Trip"}.mapink`;
+      location.href = trip.fileURL.replace("${f}", encodeURIComponent(fileName));
+    });
+  }
+
+  document.getElementById("download").addEventListener("click", () => {
+    const blob = new Blob([gpx(trip, name)], { type: "application/gpx+xml" });
+    const link = el("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${name.replace(/[\/\\:*?"<>|]+/g, "-").trim() || "Trip"}.gpx`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+}
+
+function xml(text) {
+  return String(text ?? "").replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c])
+    // Characters XML 1.0 can't hold.
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+}
+
+// GPX opens in Google Maps (My Maps), Apple Maps via third-party apps, Garmin, Komoot and most GPS apps:
+// stops are waypoints in Journey order, drawn routes are tracks with a segment per connected run.
+function gpx(trip, name) {
+  const point = ([lng, lat]) => `lat="${lat.toFixed(5)}" lon="${lng.toFixed(5)}"`;
+  const parts = [`<?xml version="1.0" encoding="UTF-8"?>`,
+    `<gpx version="1.1" creator="MapInk" xmlns="http://www.topografix.com/GPX/1/1">`,
+    `<metadata><name>${xml(name)}</name></metadata>`];
+  let number = 0;
+  for (const item of trip.items.filter(i => i.type === "stop")) {
+    number++;
+    const desc = [item.day, item.note].filter(Boolean).join("\n");
+    parts.push(`<wpt ${point(item.points[0])}><name>${xml(`${number}. ${item.title || "Stop"}`)}</name>${desc ? `<desc>${xml(desc)}</desc>` : ""}</wpt>`);
+  }
+  for (const item of trip.items.filter(i => i.type !== "stop")) {
+    const segments = item.runs.map(run => `<trkseg>${run.map(p => `<trkpt ${point(p)}/>`).join("")}</trkseg>`).join("");
+    parts.push(`<trk><name>${xml(item.title || "Route")}</name>${segments}</trk>`);
+  }
+  parts.push(`</gpx>`, "");
+  return parts.join("\n");
+}
+
+const FAILURES = {
+  incomplete: ["This trip link is incomplete", "Ask the sender to share the link from MapInk again, and make sure the whole link was copied."],
+  missing: ["This trip is no longer shared", "The person who shared it stopped sharing or deleted it."],
+  offline: ["Couldn't load this trip", "Check your connection and reload the page."],
+  unavailable: ["Couldn't load this trip", "Try again in a little while."],
+  newer: ["This trip needs a newer viewer", "It was shared from a newer version of MapInk. Reload this page in a little while, or open the trip in MapInk."],
+};
+
+function fail(reason) {
+  const [title, text] = FAILURES[reason] || FAILURES.unavailable;
+  document.getElementById("message-title").textContent = title;
+  document.getElementById("message-text").textContent = text;
+  document.body.classList.remove("loading");
+  document.body.classList.add("failed");
+}
+
+(async () => {
+  let trip;
+  try {
+    trip = readTrip(await fetchRecord(decodeURIComponent(location.hash.slice(1))));
+  } catch (error) {
+    return fail(error instanceof TripError ? error.message : "unavailable");
+  }
+  // MapKit JS gets a few seconds; without it the trip still shows, without the map.
+  const loaded = await Promise.race([window.mapKitReady.then(error => !error), new Promise(r => setTimeout(() => r(false), 8000))]);
+  trip.mapKit = loaded && typeof mapkit !== "undefined" && typeof mapkit.Map === "function";
+  document.body.classList.remove("loading");
+  render(trip);
+})();
+window.addEventListener("hashchange", () => location.reload());
+</script>
+</body>
+</html>
