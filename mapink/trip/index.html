@@ -94,12 +94,12 @@
 
 const SUPPORTED_VERSION = 1;
 
-// Shared trips are records in MapInk's CloudKit public database, read with a read-only API token
-// made in the CloudKit console (Tokens & Keys). The token can only read public records.
+// The viewer reads MapInk's public CloudKit records using a web API token
+// made in the CloudKit console (Tokens & Keys).
 const CLOUDKIT = {
   container: "iCloud.com.mcomisso.mapink",
   environment: new URLSearchParams(location.search).get("env") === "development" ? "development" : "production",
-  apiToken: "CLOUDKIT_API_TOKEN",
+  apiToken: "a99faa4b1eca772c65915575d0e8a078b80a7eef8288195532d2b33a355700be",
 };
 
 // Google's encoded polyline format, precision 5, as SharedTrip writes it. Returns [lng, lat] pairs.
