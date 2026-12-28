@@ -5,15 +5,18 @@ require "uri"
 Dir.chdir(File.expand_path("../_site-toffee", __dir__))
 origin = "https://gettoffee.app"
 abort "Wrong deployment domain" unless File.read("CNAME").strip == URI(origin).host
-header = File.binread("art/share.png", 24) if File.file?("art/share.png")
-abort "Expected a 1200x630 PNG at art/share.png" unless
-  header&.unpack("a8Na4NN") == ["\x89PNG\r\n\x1a\n".b, 13, "IHDR", 1200, 630]
+{"art/share.png" => [1200, 630], "art/toffee-favicon.png" => [96, 96], "apple-touch-icon.png" => [180, 180]}.each do |file, size|
+  header = File.binread(file, 24) if File.file?(file)
+  abort "Expected a #{size.join('x')} PNG at #{file}" unless
+    header&.unpack("a8Na4NN") == ["\x89PNG\r\n\x1a\n".b, 13, "IHDR", *size]
+end
+abort "Missing favicon.ico fallback" unless File.file?("favicon.ico") && File.binread("favicon.ico", 6).unpack("v3") == [0, 1, 3]
 
-pages = ["/", "/privacy/", "/terms/", "/android/delete-account/"].to_h do |path|
+pages = ["/", "/privacy/", "/terms/", "/android/delete-account/", "/join/"].to_h do |path|
   html = File.read(".#{path}index.html", encoding: "UTF-8")
   page = Nokogiri::HTML5.parse(html, max_errors: 12)
   abort page.errors.join("\n") unless page.errors.empty?
-  abort "Wrong canonical URL: #{path}" unless page.at_css("link[rel=canonical]")["href"] == origin + path
+  abort "Wrong canonical URL: #{path}" unless path == "/join/" || page.at_css("link[rel=canonical]")&.[]("href") == origin + path
   ids = page.css("[id]").map { |node| node["id"] }
   abort "Duplicate ids: #{path}" unless ids.uniq == ids
   [path, page]
@@ -34,16 +37,22 @@ pages.each do |path, page|
       end
     end
   end
+  {
+    'link[rel=icon][type="image/png"][sizes="96x96"]' => "/art/toffee-favicon.png",
+    'link[rel=apple-touch-icon][sizes="180x180"]' => "/apple-touch-icon.png",
+    ".logo>img" => "/art/icon.png"
+  }.each do |selector, expected|
+    node = page.at_css(selector)
+    abort "Wrong Toffee icon: #{path} #{selector}" unless node && URI.join(origin + path, node["href"] || node["src"]).to_s == origin + expected
+  end
+  next if path == "/join/" # The invitation page has its own layout without navigation or social previews.
+
   abort "Unexpected app icons link: #{path}" if page.at_css('header a[href$="#icons"]')
   studio = page.at_css('header a[href="https://studio.gettoffee.app/"]')
   abort "Incorrect Toffee Studio link: #{path}" unless studio&.text == "Toffee Studio"
   support = page.at_css('header a[href$="#support"]')
   abort "Incorrect Support link: #{path}" unless support&.text == "Support" &&
     URI.join(origin + path, support["href"]).to_s.sub("/index.html#", "/#") == origin + "/#support"
-  %w[link[rel=icon] link[rel=apple-touch-icon] .logo>img].each do |selector|
-    node = page.at_css(selector)
-    abort "Wrong Toffee icon: #{path} #{selector}" unless node && URI.join(origin + path, node["href"] || node["src"]).to_s == origin + "/art/icon.png"
-  end
 
   meta = lambda do |key|
     attribute = key.start_with?("og:") ? "property" : "name"

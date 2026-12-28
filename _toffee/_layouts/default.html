@@ -36,8 +36,8 @@
     {% assign product = site.data.projects | where: "slug", "lovelynotes" | first %}
     {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = page.root | default: '../' %}{% endif %}
     {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = root | append: 'index.html' %}{% endif %}
-    <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
-    <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ root }}art/toffee-favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ root }}apple-touch-icon.png">
     <link rel="stylesheet" href="{{ root }}toffee.css?v={% if page.url == '/' %}8{% else %}7{% endif %}">
   </head>
   <body>
