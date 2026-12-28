@@ -93,6 +93,7 @@
   icon_placeholder: "T"
   url: /lovelynotes/
   app_store: ""
+  google_play_preregistration: ""
   beta_request: "mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite"
   artist_dashboard: https://studio.gettoffee.app/
   external_url: https://gettoffee.app

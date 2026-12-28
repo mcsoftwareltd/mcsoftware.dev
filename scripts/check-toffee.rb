@@ -85,11 +85,23 @@ abort "Missing free plan FAQ" unless home.at_css('#support details#free summary'
 hero = home.at_css(".pitch .access a.button")
 closing = home.at_css("#free + .access a.button")
 abort "Missing or mismatched access links" unless hero && closing && hero["href"] == closing["href"] && hero.text == closing.text
-play = home.css(".access .button + .button")
-abort "Missing Play pre-registration" unless play.size == 2 && play.all? { |link|
-  link.text == "Pre-register on Google Play" && link["href"] == "https://play.google.com/store/apps/details?id=app.gettoffee.android" &&
-    !link.key?("data-beta-invite")
-}
+badge = "art/google-play-preregister.png"
+abort "Missing Google Play badge" unless File.file?(badge) && File.binread(badge, 24).unpack("@16NN") == [270, 80]
+play = home.css(".access a.play")
+triggers = home.css('.access button[aria-controls="android-sheet"]')
+if play.empty?
+  abort "Missing Android launch email" unless triggers.size == 2 &&
+    triggers.all? { |button| button.text == "Get an Android launch email" } &&
+    home.css('.access .android-fallback summary').size == 2 &&
+    home.css('#android-sheet form[action="https://studio.gettoffee.app/api/v1/android-launch"]').size == 1
+  abort "Premature Google Play link" if home.at_css('a[href^="https://play.google.com/"]')
+else
+  abort "Unexpected Android signup" unless triggers.empty? && !home.at_css("#android-sheet, .android-fallback")
+  abort "Incorrect Play pre-registration" unless play.size == 2 && play.all? { |link|
+    link["href"] == "https://play.google.com/store/apps/details?id=app.gettoffee.android" &&
+      link.at_css('img[alt="Pre-register on Google Play"]')&.[]("src") == badge && !link.key?("data-beta-invite")
+  }
+end
 abort "Email address displayed on the landing page" if home.at_css("body").text.match?(/\S+@\S+\.\S+/)
 if hero["href"].start_with?("mailto:")
   address, query = hero["href"].delete_prefix("mailto:").split("?", 2)

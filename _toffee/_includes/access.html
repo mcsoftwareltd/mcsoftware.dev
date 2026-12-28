@@ -1,4 +1,4 @@
-<div class="access">
+<div class="access"{% if include.hero %} id="android"{% endif %}>
   <div class="actions">
     {%- if app.app_store.size > 0 %}
       <a class="button" href="{{ app.app_store | escape }}">Get Toffee for iOS</a>
@@ -7,6 +7,15 @@
     {%- else %}
       <a class="button" data-beta-invite aria-label="Request an iOS beta invite by email" href="{{ app.beta_request | escape }}&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request an iOS beta invite</a>
     {%- endif %}
-    <a class="button outline" href="https://play.google.com/store/apps/details?id=app.gettoffee.android">Pre-register on Google Play</a>
+    {%- if play_url != "" %}
+      <a class="play" href="{{ play_url | escape }}"><img src="art/google-play-preregister.png" alt="Pre-register on Google Play" width="270" height="80"></a>
+    {%- else %}
+      {%- assign prompt = "Get an Android launch email" %}
+      <button class="button outline" type="button" aria-haspopup="dialog" aria-controls="android-sheet" hidden>{{ prompt }}</button>
+      <details class="android-fallback">
+        <summary class="button outline">{{ prompt }}</summary>
+        <p>Turn on JavaScript to request one Android launch email. <a href="privacy/index.html#android">Privacy</a></p>
+      </details>
+    {%- endif %}
   </div>
 </div>

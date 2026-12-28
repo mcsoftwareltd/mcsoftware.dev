@@ -90,10 +90,14 @@ def check_layout(page):
         expect(page.locator("header nav a:visible")).to_have_text(links)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow at {width}px"
         for row in page.locator(".access .actions").all():
-            ios, play = row.locator("a").all()
-            left, right = ios.bounding_box(), play.bounding_box()
+            ios, android = row.locator(":scope > :visible").all()
+            left, right = ios.bounding_box(), android.bounding_box()
             assert left["x"] + left["width"] < right["x"] and left["y"] == right["y"], width
             assert left["height"] == right["height"] and right["height"] >= 44, width
+            if android.locator("img").count():
+                badge = android.locator("img").bounding_box()
+                assert badge["height"] >= 28 and abs(badge["width"] / badge["height"] - 270 / 80) < 0.01
+                assert badge["x"] - (left["x"] + left["width"]) >= badge["height"] / 4
         sizes = page.locator(".preview button").evaluate_all(
             "buttons => buttons.map(b => [b.getAttribute('aria-label'), b.offsetWidth, b.offsetHeight])"
         )
@@ -102,15 +106,23 @@ def check_layout(page):
 
 def check_access(page):
     first, last = page.locator(".access a.button:first-child").all()
-    play = page.get_by_role("link", name="Pre-register on Google Play", exact=True)
-    expect(play).to_have_count(2)
-    for link in play.all():
-        expect(link).to_have_attribute("href", "https://play.google.com/store/apps/details?id=app.gettoffee.android")
+    android = page.locator('.access button[aria-controls="android-sheet"]')
+    if page.locator(".play").count():
+        expect(android).to_have_count(0)
+        expect(page.locator("#android-sheet, .android-fallback")).to_have_count(0)
+        android = page.get_by_role("link", name="Pre-register on Google Play", exact=True)
+        for link in android.all():
+            expect(link).to_have_attribute("href", "https://play.google.com/store/apps/details?id=app.gettoffee.android")
+            expect(link.locator("img")).not_to_have_js_property("naturalWidth", 0)
+    else:
+        expect(page.locator("#android-sheet form")).to_have_count(1)
+        expect(page.locator('a[href^="https://play.google.com/"]')).to_have_count(0)
+    expect(android).to_have_count(2)
     first.focus()
     # macOS WebKit includes links in keyboard navigation with Option-Tab.
     key = "Alt+Tab" if page.context.browser.browser_type.name == "webkit" else "Tab"
     page.keyboard.press(key)
-    expect(play.first).to_be_focused()
+    expect(android.first).to_be_focused()
     expect(first).to_be_visible()
     expect(last).to_have_attribute("href", first.get_attribute("href"))
     page.goto(page.url + "#free")
@@ -193,9 +205,12 @@ def check_demo(page, simulate_failure=False):
 
 
 def check_android(page, repeat=False):
-    trigger = page.locator(".hero button#android")
+    if page.locator(".play").count():
+        return
+    triggers = page.locator('.access button[aria-controls="android-sheet"]')
+    trigger = triggers.last if repeat else triggers.first
     signup = page.locator("dialog#android-sheet")
-    expect(trigger).to_have_accessible_name("Android launch email")
+    expect(trigger).to_have_accessible_name("Get an Android launch email")
     expect(signup).to_be_hidden()
     trigger.press("Enter")
     expect(signup).to_be_visible()
@@ -245,6 +260,7 @@ def check_android(page, repeat=False):
     signup.get_by_role("button", name="Close Android signup").click()
     expect(signup).to_be_hidden()
     expect(trigger).to_be_focused()
+    trigger = triggers.first if repeat else triggers.last
     trigger.press("Enter")
     expect(status).to_be_visible()
     expect(status).to_have_text(confirmation)
@@ -286,8 +302,7 @@ def check_analytics(page, tag_id):
 
     def check_invites(allowed):
         expected = []
-        links = page.locator(".access a.button")
-        expect(links).to_have_count(4)
+        links = page.locator(".access a:visible")
         for link in [*links.all(), page.get_by_role("link", name="Email support")]:
             link.click()
             if allowed and link.evaluate("a => a.matches('.access a.button') && a.protocol === 'mailto:'"):
@@ -370,12 +385,12 @@ def main():
         phone = browser.new_page(**playwright.devices["Pixel 7"])
         phone.route("https://studio.gettoffee.app/**", lambda route: route.abort())
         phone.goto(base)
-        expect(phone.locator("#android-sheet")).to_be_hidden()
-        expect(phone.locator("#android")).to_be_in_viewport(ratio=1)
-        for button in phone.locator(".pitch .access a.button").all():
+        for button in phone.locator(".pitch .access .actions > :visible").all():
             expect(button).to_be_in_viewport(ratio=1)
-        phone.locator("#android").tap()
-        expect(phone.locator("#android-sheet input")).to_be_in_viewport(ratio=1)
+        if phone.locator("#android-sheet").count():
+            expect(phone.locator("#android-sheet")).to_be_hidden()
+            phone.locator('.pitch button[aria-controls="android-sheet"]').tap()
+            expect(phone.locator("#android-sheet input")).to_be_in_viewport(ratio=1)
         phone.close()
 
         fallback = browser.new_page(java_script_enabled=False)
@@ -384,12 +399,16 @@ def main():
         expect(fallback.locator("#message")).not_to_be_editable()
         expect(fallback.locator(".tray")).to_be_hidden()
         expect(fallback.locator(".watch")).to_have_attribute("href", fallback.locator("video").get_attribute("src"))
-        expect(fallback.get_by_role("link", name="Pre-register on Google Play").first).to_be_visible()
-        guidance = fallback.locator("details.android-fallback")
-        expect(guidance.locator("summary")).to_have_text("Android launch email")
-        guidance.locator("summary").click()
-        expect(guidance.get_by_text("JavaScript")).to_be_visible()
-        expect(fallback.locator("#android-sheet")).to_be_hidden()
+        if fallback.locator(".play").count():
+            expect(fallback.get_by_role("link", name="Pre-register on Google Play")).to_have_count(2)
+        else:
+            guidance = fallback.locator("details.android-fallback")
+            expect(guidance).to_have_count(2)
+            for details in guidance.all():
+                expect(details.locator("summary")).to_have_text("Get an Android launch email")
+                details.locator("summary").click()
+                expect(details.get_by_text("JavaScript")).to_be_visible()
+            expect(fallback.locator("#android-sheet")).to_be_hidden()
         fallback.locator("#free summary").click()
         expect(fallback.locator("#free p")).to_be_visible()
         browser.close()
