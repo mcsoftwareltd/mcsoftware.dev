@@ -10,10 +10,10 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
     <div class="pitch">
       <h1 id="headline">Friends that<br><span><em>stick.</em><svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span><img src="art/toffee.webp" alt="" width="144" height="144"></h1>
       <p class="lead">Leave a note on a friend's Home Screen and get a doodle back. With Toffee's sticky note widget, up to 6 people can draw together.</p>
-      {%- include access.html demo=demo %}
-      {% capture android_prompt %}<img src="art/android.svg" alt="" width="24" height="14">Looking for Android?{% endcapture %}
+      {%- include access.html %}
+      {% capture android_prompt %}<img src="art/android.svg" alt="" width="24" height="14">Android launch email{% endcapture %}
       <div class="platforms">
-        For iPhone and iPad
+        <a class="watch" href="{{ demo }}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>Watch demo</a>
         <button id="android" type="button" aria-haspopup="dialog" aria-controls="android-sheet" hidden>{{ android_prompt }}</button>
         <details class="android-fallback">
           <summary>{{ android_prompt }}</summary>
@@ -96,7 +96,7 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
   <div>
     <h2 id="android-title" tabindex="-1" autofocus><img src="art/heart.png" width="30" height="30" alt="">Toffee for Android</h2>
     <button type="button" class="close" aria-label="Close Android signup">×</button>
-    <p id="android-info">Get one email when Toffee launches on Android. No launch date yet. No marketing emails. <a href="privacy/index.html#android">Privacy</a></p>
+    <p id="android-info">Get one email when Toffee launches on Android. This is separate from Google Play pre-registration. No launch date yet. No marketing emails. <a href="privacy/index.html#android">Privacy</a></p>
     <form method="post" action="{{ app.artist_dashboard | escape }}api/v1/android-launch">
       <input type="email" aria-label="Email address" placeholder="Email address" aria-describedby="android-info"
              autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" pattern=".+@.+\..+">

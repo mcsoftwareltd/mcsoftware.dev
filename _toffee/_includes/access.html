@@ -1,14 +1,12 @@
 <div class="access">
   <div class="actions">
     {%- if app.app_store.size > 0 %}
-      <a class="button" href="{{ app.app_store | escape }}">Get Toffee</a>
+      <a class="button" href="{{ app.app_store | escape }}">Get Toffee for iOS</a>
     {%- elsif app.testflight.size > 0 %}
-      <a class="button" href="{{ app.testflight | escape }}">Join the beta</a>
+      <a class="button" href="{{ app.testflight | escape }}">Join the iOS beta</a>
     {%- else %}
-      <a class="button" data-beta-invite aria-label="Request a beta invite by email" href="{{ app.beta_request | escape }}&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite</a>
+      <a class="button" data-beta-invite aria-label="Request an iOS beta invite by email" href="{{ app.beta_request | escape }}&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request an iOS beta invite</a>
     {%- endif %}
-    {%- if include.demo %}
-      <a class="watch" href="{{ include.demo }}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>Watch demo</a>
-    {%- endif %}
+    <a class="button outline" href="https://play.google.com/store/apps/details?id=app.gettoffee.android">Pre-register on Google Play</a>
   </div>
 </div>

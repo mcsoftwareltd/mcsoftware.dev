@@ -85,12 +85,17 @@ abort "Missing free plan FAQ" unless home.at_css('#support details#free summary'
 hero = home.at_css(".pitch .access a.button")
 closing = home.at_css("#free + .access a.button")
 abort "Missing or mismatched access links" unless hero && closing && hero["href"] == closing["href"] && hero.text == closing.text
+play = home.css(".access .button + .button")
+abort "Missing Play pre-registration" unless play.size == 2 && play.all? { |link|
+  link.text == "Pre-register on Google Play" && link["href"] == "https://play.google.com/store/apps/details?id=app.gettoffee.android" &&
+    !link.key?("data-beta-invite")
+}
 abort "Email address displayed on the landing page" if home.at_css("body").text.match?(/\S+@\S+\.\S+/)
 if hero["href"].start_with?("mailto:")
   address, query = hero["href"].delete_prefix("mailto:").split("?", 2)
   fields = URI.decode_www_form(query.to_s).to_h
-  abort "Missing beta email details" unless [hero, closing].all? { |link| link["aria-label"] == "Request a beta invite by email" } &&
-    hero.text == "Request a beta invite" && address.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/) &&
+  abort "Missing beta email details" unless [hero, closing].all? { |link| link["aria-label"] == "Request an iOS beta invite by email" } &&
+    hero.text == "Request an iOS beta invite" && address.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/) &&
     !fields["subject"].to_s.empty? && fields["body"] == "I would like to try the Toffee beta."
 else
   abort "Unexpected access destination" unless hero["href"].start_with?("https://testflight.apple.com/join/", "https://apps.apple.com/")
