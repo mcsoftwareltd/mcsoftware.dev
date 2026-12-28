@@ -34,8 +34,8 @@
     <meta name="twitter:image" content="{{ image }}">
     <meta name="twitter:image:alt" content="{{ image_alt }}">
     {% assign product = site.data.projects | where: "slug", "lovelynotes" | first %}
-    {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = '../' %}{% endif %}
-    {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
+    {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = page.root | default: '../' %}{% endif %}
+    {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = root | append: 'index.html' %}{% endif %}
     <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
     <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
     <link rel="stylesheet" href="{{ root }}toffee.css?v=7">
@@ -61,7 +61,7 @@
         {% endif %}
         <a href="{{ root }}terms/index.html">Sharing rules</a>
         <a href="{{ root }}terms/index.html#report">Report a problem</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">App licence</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">{% if page.android %}iOS app licence{% else %}App licence{% endif %}</a>
         <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
       </nav>
     </footer>

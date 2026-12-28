@@ -9,7 +9,7 @@ header = File.binread("art/share.png", 24) if File.file?("art/share.png")
 abort "Expected a 1200x630 PNG at art/share.png" unless
   header&.unpack("a8Na4NN") == ["\x89PNG\r\n\x1a\n".b, 13, "IHDR", 1200, 630]
 
-pages = ["/", "/privacy/", "/terms/"].to_h do |path|
+pages = ["/", "/privacy/", "/terms/", "/android/delete-account/"].to_h do |path|
   html = File.read(".#{path}index.html", encoding: "UTF-8")
   page = Nokogiri::HTML5.parse(html, max_errors: 12)
   abort page.errors.join("\n") unless page.errors.empty?
@@ -64,6 +64,11 @@ pages.each do |path, page|
     abort "Mismatched twitter:#{key}: #{path}" unless meta.call("twitter:#{key}") == meta.call("og:#{key}")
   end
 end
+privacy = pages.fetch("/privacy/")
+deletion = pages.fetch("/android/delete-account/")
+abort "Missing account deletion link" unless privacy.at_css('a[href="https://gettoffee.app/android/delete-account/"]')
+request = deletion.at_css('article a[href^="mailto:"]')
+abort "Missing deletion request" unless request && request["href"].include?("subject=Delete%20my%20Toffee%20account")
 home = pages.fetch("/")
 abort "Unexpected icon picker" if home.at_css("#icons")
 abort "Missing framed app screenshots" unless home.css('#how .device > img[alt]:not([alt=""])').size == 2 && File.file?("art/iphone.webp")
