@@ -6,19 +6,66 @@ title: Privacy Policy
 project: Toffee
 project_url: https://gettoffee.app/
 kind: Privacy
-effective_date: 22 December 2026
-description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, TelemetryDeck for usage statistics and Firebase Crashlytics for crash reports.
+effective_date: 28 December 2026
+android: true
+description: How Toffee handles boards, photos, accounts and purchases on Android, iPhone and iPad. Learn how to delete your account or contact us.
 ---
 
 ## Summary
 
-This policy covers the Toffee app, its Home Screen widget and the optional Android launch email. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes. Toffee Studio is a separate, invitation-only website for sticker creators.
+This policy covers Toffee and its Home Screen widgets. Read about [Toffee on Android](#android-app), [Toffee on iPhone and iPad](#iphone-ipad) or the [Android launch email](#android). Toffee Studio is a separate, invitation-only website for sticker creators.
 
-Apple's CloudKit stores each canvas in its owner's iCloud account. In the updated app, the owner approves each new guest before they can join. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
+[Delete your Toffee account and data](https://gettoffee.app/android/delete-account/) in the Android app or by email.
 
 ## 1. Who we are
 
 "We," "us," and "MC Software" refer to **MC Software ltd** ([mcsoftware.dev](https://mcsoftware.dev)), a company registered in England and Wales under company number **16230837**. Contact: [matteo@mcsoftware.dev](mailto:matteo@mcsoftware.dev).
+
+## Toffee on Android
+{: #android-app}
+
+This section describes the upcoming public Android app. Accounts, sharing, notifications and purchases apply where those features are enabled. If you use the private beta, see the [Android beta privacy notice](https://beta-toffee-v2.fly.dev/android/privacy.html).
+
+**You can use Toffee without an account.** Your boards, edit history, saved stickers, preferences and widget images stay on your device unless you choose to share or sync them. Signing in does not upload your local boards. [Delete your Toffee account and data](https://gettoffee.app/android/delete-account/) in the app or by email.
+
+### Photos and widgets
+
+You can pick photos or allow camera access to take a picture or scan an invitation. You can change permissions in Android settings. Anyone who can see your Home Screen may see your widgets. When you export an image, the app you choose receives a copy.
+
+### Accounts and sign-in
+
+We use your email address, optional display name, account ID and signed-in sessions to identify you and give you access to your boards. Our email provider delivers sign-in codes. A code expires after 10 minutes. A session expires after 30 days. To review or end sessions, open **Settings**, **Toffee account**, then **Signed-in devices**.
+
+If you sign in with Google or Apple, the provider learns that you used Toffee. We receive a provider ID, an email address (which may be an Apple relay address) and a first name if you share it. We keep the ID with your account and store an encrypted Apple token so we can end the connection when you delete your account. We do not receive your password.
+
+### Online boards
+
+When you choose **Copy to Toffee**, we store a separate copy of the board with its title, settings, text, drawings, sticker references and photos. Changes you make offline can upload when you reconnect. Connections are encrypted in transit. Our service can read synced content to check access, process images and combine edits.
+
+If you ask to join a board, its owner sees your display name. Approved members can view and edit the whole board, save pictures and see names, activity, read status and widget sizes. We use an ID for each member on each board. You can leave a board or remove people from one you own. Leaving does not erase earlier contributions.
+
+### Notifications
+
+If you turn on shared board notifications, we link a delivery address (a Firebase installation ID) to your session. Google Firebase Cloud Messaging uses it to deliver updates. A message tells Toffee to check for changes. It contains no board text, photos or drawings. You can turn off notifications in the app or Android settings.
+
+### Purchases
+
+You can buy or restore purchases without a Toffee account. Google Play handles payment. We do not receive your card details. [RevenueCat](https://www.revenuecat.com/privacy) helps us check access and measure sales. When you open Toffee, even if you are signed out, RevenueCat uses a generated customer ID and receives purchase history and app and device information. It can estimate your country from your IP address. We do not use precise location for this.
+
+To download a paid sticker pack, Toffee sends the product and a Google Play purchase token to our service for verification. If you choose **Connect purchases**, we use a separate billing ID to link eligible purchases to your Toffee account. We keep product and access records, expiry dates and coded purchase references to prevent duplicate claims. For linked packs, we keep an encrypted purchase token to check for refunds. Board members do not receive these records.
+
+### Providers, security and retention
+
+We use hosting, database, private image storage and email providers to run these features. Data may be processed outside the UK. To protect accounts and limit abuse, the service uses coded versions of network and email addresses, sign-in codes and session tokens. The Android app does not show ads or use TelemetryDeck or Firebase Crashlytics.
+
+Your account and online boards remain until deleted. Signing out or uninstalling the app leaves them in place. See [what we delete and what can remain](https://gettoffee.app/android/delete-account/#retention). For a copy of your data, a correction or another privacy request, [contact MC Software](#12-contact).
+
+## Toffee on iPhone and iPad
+{: #iphone-ipad}
+
+Sections 2 to 8 describe the iPhone and iPad app that uses iCloud. It has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes.
+
+Apple stores each canvas in the iCloud account of its owner using CloudKit. In the updated app, the owner approves each new guest before they can join. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 
 ## 2. What Toffee stores
 
@@ -92,9 +139,9 @@ Even when Toffee does not crash, Google receives software version information an
 
 We do not attach your canvas, Apple Account, purchase history or the hash used for usage statistics to crash reports. After 90 days, Google starts deleting crash traces and the identifiers stored with them in Crashlytics.
 
-### What we do not do
+### What we do not do on iPhone and iPad
 
-- We do not operate a server that stores your canvas.
+- We do not keep your iCloud canvas on a server we operate.
 - The app does not require a separate Toffee account.
 - We do not show ads or use advertising SDKs.
 - We do not track you across apps or websites.
@@ -115,7 +162,7 @@ Toffee is not directed at children under the age of 13. We do not knowingly coll
 
 ## 10. Your rights
 
-Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete, and port personal data. Your canvas lives in your iCloud account, under your control, and MC Software has no access to it. For purchase data held by RevenueCat, or any other question about these rights, contact us at the address below.
+Under data protection laws including the UK GDPR and EU GDPR, you may have rights to access, correct, delete, and port personal data. On iPhone and iPad, you control your iCloud canvas and MC Software has no access to it. On Android, you can [delete your Toffee account and data](https://gettoffee.app/android/delete-account/). For purchase data held by RevenueCat, or any other question about these rights, contact us at the address below.
 
 ### Safety and support reports
 
@@ -138,4 +185,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 22 December 2026.*
+*This policy was last updated on 28 December 2026.*

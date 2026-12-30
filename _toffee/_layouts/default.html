@@ -34,11 +34,11 @@
     <meta name="twitter:image" content="{{ image }}">
     <meta name="twitter:image:alt" content="{{ image_alt }}">
     {% assign product = site.data.projects | where: "slug", "lovelynotes" | first %}
-    {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = '../' %}{% endif %}
-    {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = '../index.html' %}{% endif %}
-    <link rel="icon" type="image/png" sizes="360x360" href="{{ root }}art/icon.png">
-    <link rel="apple-touch-icon" sizes="360x360" href="{{ root }}art/icon.png">
-    <link rel="stylesheet" href="{{ root }}toffee.css?v=7">
+    {% if page.url == '/' %}{% assign root = '' %}{% else %}{% assign root = page.root | default: '../' %}{% endif %}
+    {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = root | append: 'index.html' %}{% endif %}
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ root }}art/toffee-favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ root }}apple-touch-icon.png">
+    <link rel="stylesheet" href="{{ root }}toffee.css?v={% if page.url == '/' %}8{% else %}7{% endif %}">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -61,12 +61,16 @@
         {% endif %}
         <a href="{{ root }}terms/index.html">Sharing rules</a>
         <a href="{{ root }}terms/index.html#report">Report a problem</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">App licence</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">{% if page.android %}iOS app licence{% else %}App licence{% endif %}</a>
         <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
       </nav>
     </footer>
     {% if page.url == '/' %}
+    {% if product.google_play_preregistration.size > 0 %}
+    <p class="android-credit wrap">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    {% else %}
     <p class="android-credit wrap">Android is a trademark of Google LLC. The <a href="https://developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot">Android robot</a> is reproduced from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>.</p>
+    {% endif %}
     {% endif %}
     {% if page.url == '/' and site.google_analytics %}
     <aside id="analytics" aria-label="Analytics cookies" data-id="{{ site.google_analytics | escape }}" hidden>
