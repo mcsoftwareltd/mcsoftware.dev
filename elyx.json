@@ -1,0 +1,14 @@
+{
+  "name": "Toffee website",
+  "assets": {
+    "include": [
+      "docs/design/images",
+      "_toffee/art",
+      "assets/images/lovelynotes",
+      "assets/store/lovelynotes"
+    ]
+  },
+  "fonts": {
+    "include": ["_toffee/fonts"]
+  }
+}

@@ -30,6 +30,7 @@ exclude:
   - AGENTS.md
   - README.md
   - .bundle
+  - elyx.json
 
 defaults:
   - scope:
