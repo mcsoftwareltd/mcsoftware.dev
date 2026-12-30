@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Toffee: sticky note widget for iPhone and iPad"
-description: Toffee is a sticky note widget for iPhone and iPad. Share handwritten notes, doodles and photo stickers with up to five friends right on your Home Screens.
+title: "Toffee: sticky note widget for iPhone, iPad and Android"
+description: Share notes, doodles and photo stickers on your Home Screen. Request a Toffee beta invite for iPhone, iPad or Android.
 ---
 {% assign app = site.data.projects | where: "slug", "lovelynotes" | first %}
 {% assign demo = "art/exchange.mp4" %}
@@ -11,15 +11,6 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
       <h1 id="headline">Friends that<br><span><em>stick.</em><svg viewBox="0 0 310 44" aria-hidden="true"><path d="M7 31Q72 15 143 19C188 22 204 2 184 5S147 45 202 28Q253 10 303 17"/></svg></span><img src="art/toffee.webp" alt="" width="144" height="144"></h1>
       <p class="lead">Leave a note on a friend's Home Screen and get a doodle back. With Toffee's sticky note widget, up to 6 people can draw together.</p>
       {%- include access.html demo=demo %}
-      {% capture android_prompt %}<img src="art/android.svg" alt="" width="24" height="14">Looking for Android?{% endcapture %}
-      <div class="platforms">
-        For iPhone and iPad
-        <button id="android" type="button" aria-haspopup="dialog" aria-controls="android-sheet" hidden>{{ android_prompt }}</button>
-        <details class="android-fallback">
-          <summary>{{ android_prompt }}</summary>
-          <p>Turn on JavaScript to request one Android launch email. <a href="privacy/index.html#android">Privacy</a></p>
-        </details>
-      </div>
     </div>
     {% include preview.html %}
   </div>
@@ -32,7 +23,7 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
   </div>
   <ol>
     <li><img src="art/flowers.png" width="56" height="56" alt="" loading="lazy"><h3>Make a note.</h3><p>Write with your finger or Apple Pencil. Turn a photo of your cat into a sticker and give it a little holographic shine.</p></li>
-    <li><img src="art/hug.png" width="56" height="56" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members through iCloud. You can also keep a canvas just for you.</p></li>
+    <li><img src="art/hug.png" width="56" height="56" alt="" loading="lazy"><h3>Draw together.</h3><p>Invite up to five friends or family members. You can also keep a canvas just for you.</p></li>
     <li><img src="art/icon.png" class="app-icon" width="50" height="50" alt="" loading="lazy"><h3>Pin it to your screen.</h3><p>Add the Toffee widget and frame your favourite part of the canvas. New notes appear when the widget refreshes.</p></li>
   </ol>
 </section>
@@ -84,27 +75,15 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
 <section class="support wrap" id="support" aria-labelledby="questions">
   <div><h2 id="questions">Need a hand?</h2><p><a href="mailto:matteo@mcsoftware.dev?subject=Toffee%20support">Email support</a></p></div>
   <div>
+    <details><summary>How do I try Toffee on Android?</summary><p>Choose Android and send the email from the address you use for Google Play. We use it to handle your beta invite. Google Play pre-registration for the full release is separate.</p><p>Read the <a href="privacy/index.html#android">invite details</a> and the <a href="https://beta-toffee-v2.fly.dev/android/privacy.html">Android beta privacy notice</a>.</p></details>
     <details><summary>How do I add the widget?</summary><p>On iOS or iPadOS 26.4 or later, touch and hold an empty spot on your Home Screen. Tap Edit, then Add Widget. Search for Toffee, choose a size and tap Add Widget. The medium widget is free.</p><p>To choose which board it shows, touch and hold the widget and tap <strong>Edit Widget</strong>.</p></details>
-    <details><summary>How do I share my canvas?</summary><p>Sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>, then <strong>Share invite link</strong>. Each guest opens the link to request access. Check who asked and approve each person in <strong>Sharing</strong>. They open the same link again to join. Up to six people can draw together, including you.</p></details>
+    <details><summary>How do I share a canvas through iCloud?</summary><p>On iPhone or iPad, sign in to iCloud, tap the canvas name and choose <strong>Share this canvas</strong>, then <strong>Share invite link</strong>. Each guest opens the link to request access. Check who asked and approve each person in <strong>Sharing</strong>. They open the same link again to join. Up to six people can draw together, including you.</p></details>
     <details><summary>Why hasn’t the widget updated?</summary><p>iOS decides when widgets refresh. Open Toffee to check for new notes and refresh the picture on your Home Screen.</p></details>
     <details><summary>Can I keep my notes private?</summary><p>Yes. Your own canvas stays private unless you share it. Joining another canvas does not share your existing notes or photos. Everyone who joins can see and edit the whole shared canvas. To stop sharing or leave, tap the canvas name and choose <strong>Sharing</strong>. Read the <a href="privacy/index.html">app privacy policy</a>.</p></details>
     <details id="free"><summary>What’s included for free?</summary><p>Everyone on a shared canvas can draw together for free. You get the medium widget, basic drawing tools and Basics stickers. Canvas Plus is a personal subscription. Only the subscriber gets the extra widget sizes, brushes and daily Memories. Some sticker packs are sold separately.</p></details>
     {%- include access.html %}
   </div>
 </section>
-<dialog id="android-sheet" aria-labelledby="android-title" aria-describedby="android-info">
-  <div>
-    <h2 id="android-title" tabindex="-1" autofocus><img src="art/heart.png" width="30" height="30" alt="">Toffee for Android</h2>
-    <button type="button" class="close" aria-label="Close Android signup">×</button>
-    <p id="android-info">Get one email when Toffee launches on Android. No launch date yet. No marketing emails. <a href="privacy/index.html#android">Privacy</a></p>
-    <form method="post" action="{{ app.artist_dashboard | escape }}api/v1/android-launch">
-      <input type="email" aria-label="Email address" placeholder="Email address" aria-describedby="android-info"
-             autocomplete="email" autocapitalize="none" spellcheck="false" required maxlength="254" pattern=".+@.+\..+">
-      <button class="button" type="submit">Notify me</button>
-    </form>
-    <p role="status" tabindex="-1"></p>
-  </div>
-</dialog>
 <dialog id="demo" aria-label="Toffee app demo">
   <form method="dialog"><button aria-label="Close demo">×</button></form>
   {%- assign description = "A friend sees your note when their widget refreshes. They draw a heart on the shared canvas. You see it the next time your widget refreshes." %}
@@ -119,4 +98,4 @@ description: Toffee is a sticky note widget for iPhone and iPad. Share handwritt
     </div>
   </div>
 </dialog>
-<script defer src="toffee.js?v=6"></script>
+<script defer src="toffee.js?v=7"></script>

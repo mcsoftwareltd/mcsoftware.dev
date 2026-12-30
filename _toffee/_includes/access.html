@@ -1,11 +1,17 @@
 <div class="access">
+  {%- if app.android_beta_request %}
+    <p>Choose your device and send the email to request a beta invite.</p>
+  {%- endif %}
   <div class="actions">
     {%- if app.app_store.size > 0 %}
       <a class="button" href="{{ app.app_store | escape }}">Get Toffee</a>
     {%- elsif app.testflight.size > 0 %}
       <a class="button" href="{{ app.testflight | escape }}">Join the beta</a>
     {%- else %}
-      <a class="button" data-beta-invite aria-label="Request a beta invite by email" href="{{ app.beta_request | escape }}&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">Request a beta invite</a>
+      <a class="button" data-beta-invite aria-label="Request an iPhone and iPad beta invite by email" href="{{ app.beta_request | escape }}&amp;body=I%20would%20like%20to%20try%20the%20Toffee%20beta.">iPhone and iPad</a>
+    {%- endif %}
+    {%- if app.android_beta_request %}
+      <a class="button" {% if include.demo %}id="android" {% endif %}data-beta-invite aria-label="Request an Android beta invite by email" href="{{ app.android_beta_request | escape }}"><img src="art/android.svg" alt="" width="24" height="14">Android</a>
     {%- endif %}
     {%- if include.demo %}
       <a class="watch" href="{{ include.demo }}"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 10.5 22 16l-9 5.5z" fill="currentColor"/></svg>Watch demo</a>

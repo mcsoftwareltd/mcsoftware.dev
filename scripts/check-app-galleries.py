@@ -98,7 +98,10 @@ def main():
         assert toffee.locator('a.project-card__identity').get_attribute('href') == 'https://gettoffee.app'
         assert toffee.locator('.project-card__icon img').get_attribute('src') == '/assets/images/lovelynotes/icon.png'
         assert toffee.get_by_role('link', name='Visit gettoffee.app').get_attribute('href') == 'https://gettoffee.app'
-        assert toffee.get_by_role('link', name='Request a beta invite').get_attribute('href').startswith('mailto:matteo@mcsoftware.dev?subject=Toffee')
+        ios = toffee.get_by_role('link', name='iPhone and iPad beta invite').get_attribute('href')
+        android = toffee.get_by_role('link', name='Android beta invite').get_attribute('href')
+        assert ios.startswith('mailto:') and android.split('?')[0] == ios.split('?')[0]
+        assert '?subject=Toffee%20Android%20beta%20invite&' in android
         assert toffee.get_by_role('link', name='Watch the Toffee demo').get_attribute('href') == galleries['lovelynotes']['demo']['src']
         images = page.locator('.store-shot img').evaluate_all('(els)=>els.map(el=>el.getAttribute("src"))')
         assert sorted(images) == sorted(expected_images)
@@ -115,6 +118,7 @@ def main():
                 assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://gettoffee.app/'
                 assert page.locator('[data-rail="apple"] img').count() == len(galleries[slug]['screenshots'])
                 assert not page.locator('.store-gallery__source').count()
+                assert page.get_by_role('link', name='Android beta invite').get_attribute('href') == android
                 demo = page.locator('video#demo[controls][playsinline]')
                 assert demo.get_attribute('src') == galleries[slug]['demo']['src']
                 assert not demo.evaluate('video => video.autoplay')

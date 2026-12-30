@@ -14,7 +14,10 @@
   {%- if download.testflight and download.testflight != "" -%}
   <a class="beta-download" href="{{ download.testflight }}" rel="noopener">Join the iOS beta <span aria-hidden="true">↗</span></a>
   {%- elsif download.beta_request -%}
-  <a class="beta-download" href="{{ download.beta_request }}">Request a beta invite <span aria-hidden="true">↗</span></a>
+  <a class="beta-download" href="{{ download.beta_request | escape }}">iPhone and iPad beta invite <span aria-hidden="true">↗</span></a>
+  {%- endif -%}
+  {%- if download.android_beta_request -%}
+  <a class="beta-download" href="{{ download.android_beta_request | escape }}">Android beta invite <span aria-hidden="true">↗</span></a>
   {%- endif -%}
 </div>
 {%- endif -%}

@@ -87,13 +87,14 @@
     A sticky note widget for up to six people. Leave a handwritten
     message, a doodle or a photo sticker on a friend’s Home Screen
     and see their reply on yours.
-  platforms: iPhone, iPad
+  platforms: iPhone, iPad, Android beta
   icon: /assets/images/lovelynotes/icon.png
   show_icon: true
   icon_placeholder: "T"
   url: /lovelynotes/
   app_store: ""
   beta_request: "mailto:matteo@mcsoftware.dev?subject=Toffee%20beta%20invite"
+  android_beta_request: "mailto:matteo@mcsoftware.dev?subject=Toffee%20Android%20beta%20invite&body=I%20would%20like%20to%20try%20the%20Toffee%20beta%20on%20Android."
   artist_dashboard: https://studio.gettoffee.app/
   external_url: https://gettoffee.app
   feature_website: true

@@ -29,7 +29,10 @@
     {% endif %}
     <div class="project-card__meta">
       {%- if p.feature_website -%}
-      <a class="project-card__link" href="{{ p.beta_request }}">Request a beta invite</a>
+      <a class="project-card__link" href="{{ p.beta_request }}">iPhone and iPad beta invite</a>
+      {%- if p.android_beta_request %}
+      <a class="project-card__link" href="{{ p.android_beta_request | escape }}">Android beta invite</a>
+      {%- endif %}
       {%- elsif p.external_url.size > 0 -%}
       <a href="{{ p.external_url }}" class="project-card__link" rel="noopener">{{ p.external_url | remove: 'https://' }} <span aria-hidden="true">↗</span></a>
       {%- elsif p.url.size > 0 -%}

@@ -84,13 +84,31 @@ abort "Email address displayed on the landing page" if home.at_css("body").text.
 if hero["href"].start_with?("mailto:")
   address, query = hero["href"].delete_prefix("mailto:").split("?", 2)
   fields = URI.decode_www_form(query.to_s).to_h
-  abort "Missing beta email details" unless [hero, closing].all? { |link| link["aria-label"] == "Request a beta invite by email" } &&
-    hero.text == "Request a beta invite" && address.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/) &&
+  abort "Missing beta email details" unless [hero, closing].all? { |link| link["aria-label"] == "Request an iPhone and iPad beta invite by email" } &&
+    hero.text == "iPhone and iPad" && address.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/) &&
     !fields["subject"].to_s.empty? && fields["body"] == "I would like to try the Toffee beta."
 else
   abort "Unexpected access destination" unless hero["href"].start_with?("https://testflight.apple.com/join/", "https://apps.apple.com/")
-  abort "Stale beta email instructions" if home.at_css("[data-beta-invite]")
+  abort "Stale beta email instructions" if hero["data-beta-invite"]
 end
+android = home.at_css(".pitch .access #android")
+closing_android = home.at_css("#support .access a[aria-label*=Android]")
+abort "Missing or mismatched Android invites" unless android && closing_android &&
+  android["href"] == closing_android["href"] && android["href"].start_with?("mailto:") &&
+  android.text == "Android" && android["aria-label"] == "Request an Android beta invite by email"
+recipient, query = android["href"].delete_prefix("mailto:").split("?", 2)
+abort "Wrong Android invite recipient" if address && recipient != address
+abort "Incorrect Android invite draft" unless URI.decode_www_form(query.to_s).to_h == {
+  "subject" => "Toffee Android beta invite", "body" => "I would like to try the Toffee beta on Android."
+}
+abort "Legacy Android signup still present" if home.at_css('input[type=email], form[action], #android-sheet') ||
+  File.read("toffee.js").include?("/api/v1/android-launch")
+privacy = pages.fetch("/privacy/")
+abort "Missing Android beta notice" unless [home, privacy].all? { |page|
+  page.at_css('a[href="https://beta-toffee-v2.fly.dev/android/privacy.html"]')
+}
+abort "Missing previous launch commitments" unless privacy.at_css("#android") &&
+  privacy.text.include?("one email when Toffee launches on Android") && privacy.text.include?("12 months")
 abort "Demo link should appear only in the hero" unless home.css(".watch").length == 1 && home.at_css(".pitch .watch")
 abort "Incorrect initial widget" unless home.at_css("textarea").text == home.at_css("[data-mirror]").text
 abort "Missing sample stickers" unless home.css(".tray [aria-pressed]").length == 5

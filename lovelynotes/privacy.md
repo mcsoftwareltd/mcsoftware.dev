@@ -6,13 +6,15 @@ title: Privacy Policy
 project: Toffee
 project_url: https://gettoffee.app/
 kind: Privacy
-effective_date: 22 December 2026
-description: Toffee privacy policy. How the app uses iCloud for sharing, Apple and RevenueCat for purchases, TelemetryDeck for usage statistics and Firebase Crashlytics for crash reports.
+effective_date: 28 December 2026
+description: How Toffee handles beta invite requests, earlier Android launch requests and data in the iPhone and iPad app.
 ---
 
 ## Summary
 
-This policy covers the Toffee app, its Home Screen widget and the optional Android launch email. The app has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes. Toffee Studio is a separate, invitation-only website for sticker creators.
+For Android, read the [Android beta privacy notice](https://beta-toffee-v2.fly.dev/android/privacy.html) or [request account deletion](https://beta-toffee-v2.fly.dev/android/delete-account.html). This page also covers [beta invite emails and earlier Android launch requests](#android).
+
+The app and widget details below describe Toffee on iPhone and iPad with iCloud. This version has no MC Software account, ads or cross-app tracking. We use TelemetryDeck to count how often people use features and Firebase Crashlytics to find and fix crashes. Toffee Studio is a separate, invitation-only website for sticker creators.
 
 Apple's CloudKit stores each canvas in its owner's iCloud account. In the updated app, the owner approves each new guest before they can join. MC Software cannot see your canvas, your drawings, your photos or who you share them with.
 
@@ -62,7 +64,7 @@ Toffee asks for notification permission only when you choose to turn on notifica
 
 If you allow notifications, iCloud can let you know when someone else changes the shared canvas. Your device can also remind you when the canvas has been empty for a while. You can turn notifications off at any time in Settings.
 
-## 6. Apple iCloud
+## 6. iCloud on iPhone and iPad
 
 Toffee needs you to be signed in to iCloud. Storage and sharing are provided by Apple's CloudKit service, and Apple's privacy practices apply to it. Canvas data counts toward your iCloud storage. MC Software does not receive your canvas data from Apple.
 
@@ -121,10 +123,14 @@ Under data protection laws including the UK GDPR and EU GDPR, you may have right
 
 If you email us, we receive your email address, message and anything you choose to send. Describe a concern without attaching private pictures or sending an invitation. We use reports to investigate, respond, protect people and meet legal duties. Our legitimate interests include keeping Toffee safe and resolving complaints. We may share necessary details with service providers, advisers, stores or authorities where appropriate. We keep them only while needed for the investigation, any follow-up or legal obligations. You can contact us about your information or [complain to the UK privacy regulator](https://ico.org.uk/make-a-complaint/).
 
-## Android launch email
+## Beta invite requests
 {: #android}
 
-When you choose **Notify me** on gettoffee.app, you agree to one email when Toffee launches on Android. We count requests to measure interest. We keep your email address, the signup time and the source website in a private list hosted by Neon in London. We do not add you to other marketing lists.
+Choosing a device opens a draft in your email app. We only receive your address and message if you send it. We use them to handle your request and reply. For Android, use the address you use for Google Play so we can invite you to the test. Your request does not sign you up for a mailing list, a launch email or Google Play pre-registration.
+
+### Earlier Android launch requests
+
+If you used **Notify me** on gettoffee.app, your request covers one email when Toffee launches on Android. We keep those requests separate from beta invites. We count requests to measure interest. We keep your email address, the signup time and the source website in a private list hosted by Neon in London. We do not add you to other marketing lists.
 
 You can [withdraw your request by email](mailto:matteo@mcsoftware.dev?subject=Remove%20me%20from%20the%20Android%20list) at any time. We remove your address when you withdraw. We review the list every 90 days and delete it after sending the launch email or if we cancel the Android version. We keep each request for at most 12 months from the original signup.
 
@@ -138,4 +144,4 @@ Questions, concerns, or complaints about this policy: [matteo@mcsoftware.dev](ma
 
 ---
 
-*This policy was last updated on 22 December 2026.*
+*This policy was last updated on 28 December 2026.*
