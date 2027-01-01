@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="{% if page.url == '/' %}#fff0df{% else %}#fefaf4{% endif %}">
     {% assign title = page.title | escape %}
     {% assign description = page.description | escape %}
     {% assign canonical = page.url | absolute_url %}
@@ -38,7 +37,7 @@
     {% if page.url == '/' %}{% assign home = '' %}{% else %}{% assign home = root | append: 'index.html' %}{% endif %}
     <link rel="icon" type="image/png" sizes="96x96" href="{{ root }}art/toffee-favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ root }}apple-touch-icon.png">
-    <link rel="stylesheet" href="{{ root }}toffee.css?v={% if page.url == '/' %}8{% else %}7{% endif %}">
+    {% include theme-head.html root=root %}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -63,6 +62,7 @@
         <a href="{{ root }}terms/index.html#report">Report a problem</a>
         <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">{% if page.android %}iOS app licence{% else %}App licence{% endif %}</a>
         <a href="{{ root }}art/FluentEmoji-LICENSE.txt">Sticker credits</a>
+        {% include appearance.html %}
       </nav>
     </footer>
     {% if page.url == '/' %}
