@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy for JuiceBox - Battery Reminders">
+    <link rel="canonical" href="https://mcsoftware.dev/juicebox/privacy.html">
+    <title>Privacy Policy - JuiceBox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --bg-light: #ffffff;
+            --text-light: #333333;
+            --gray-100: #f7f7f7;
+            --gray-200: #e5e5e5;
+            --gray-800: #2a2a2a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 22%;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 0 80px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .last-updated {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        ul {
+            margin-bottom: 20px;
+            margin-left: 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        strong {
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            background: var(--gray-800);
+            color: #f5f5f5;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            main {
+                padding: 40px 0 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="./" class="logo">
+                <div class="logo-icon">
+                    <img src="imagebox.png" alt="JuiceBox">
+                </div>
+                <span>JuiceBox</span>
+            </a>
+            <a href="./" class="back-link">Back to Home</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">JuiceBox 2.0</p>
+
+            <h2>What JuiceBox saves</h2>
+            <p>
+                JuiceBox stores device details, groups, battery information, charge history, notes, photos and
+                reminder settings on your device. It uses these records to estimate when a battery may need a
+                charge or replacement, show past activity and schedule reminders.
+            </p>
+
+            <h2>iCloud and sharing</h2>
+            <p>
+                When iCloud is available for JuiceBox, the app automatically syncs these records across your
+                devices through your private iCloud database. This sync is separate from iCloud Backup.
+            </p>
+            <p>
+                If you choose Share with Family, JuiceBox copies your device list and charge history to a
+                separate iCloud share. The list includes hidden devices. People you invite can import details
+                such as device names, groups, battery settings, charge dates and notes. Review your list and
+                notes before sharing.
+            </p>
+
+            <h2>Apple Home and reminders</h2>
+            <p>
+                With your permission, JuiceBox reads battery information from compatible Apple Home accessories.
+                Imported records can include the accessory name and identifier, home and room names, manufacturer,
+                model and battery readings. These records can sync through iCloud as described above.
+            </p>
+            <ul>
+                <li>Turn off HomeKit in JuiceBox settings to stop syncing with Apple Home.
+                    If you have imported accessories, you can keep or delete their records.</li>
+                <li>Manage Home access and notification permissions in your device settings.</li>
+            </ul>
+
+            <h2>Usage analytics</h2>
+            <p>
+                JuiceBox uses TelemetryDeck, a third party analytics service, to understand how people use the
+                app. JuiceBox sends events when you use features such as search, device management, charge
+                logging and purchases. Details can include the following.
+            </p>
+            <ul>
+                <li>The group name you assign when adding a device, including custom text, the power type and
+                    whether you added a photo or enabled reminders.</li>
+                <li>Charge counts, whether a charge has notes, Apple Home sync counts and error types.</li>
+                <li>Premium status, purchase steps, product, price, currency and purchase outcome.</li>
+            </ul>
+            <p>
+                TelemetryDeck receives a session identifier, a hashed identifier derived from the device vendor
+                identifier when available, and technical details such as device model, system and app versions,
+                language and region. Avoid putting private information in group names.
+            </p>
+
+            <h2>Managing and deleting data</h2>
+            <p>
+                You can edit or delete a device and remove individual charge entries in JuiceBox. Deleting a
+                device also removes its charge history from your list. When iCloud sync is active, changes can
+                reach your other devices. Hiding a device does not delete it or exclude it from family sharing.
+            </p>
+            <p>
+                Removing the app from one device does not by itself delete records in iCloud, copies that
+                other people imported or analytics already sent. For questions about your data or to request
+                deletion, use the contact details below.
+            </p>
+
+            <h2>Changes to this policy</h2>
+            <p>
+                We will post updates to this policy on this page.
+            </p>
+
+            <h2>Contact Us</h2>
+            <p>
+                If you have any questions about this Privacy Policy or JuiceBox's privacy practices, please contact us:
+            </p>
+            <ul>
+                <li><strong>Email:</strong> <a href="mailto:matteo@mcsoftware.dev"
+                        style="color: var(--primary);">matteo@mcsoftware.dev</a></li>
+                <li><strong>Website:</strong> <a href="https://mcsoftware.dev/juicebox/"
+                        style="color: var(--primary);">mcsoftware.dev/juicebox/</a></li>
+            </ul>
+
+            <h2>Developer Information</h2>
+            <p>
+                JuiceBox is developed and maintained by:<br>
+                <strong>MC Software Ltd</strong>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MC Software Ltd. All rights reserved.</p>
+            <p>
+                <a href="./">Home</a> |
+                <a href="./#support">Support</a> |
+                <a href="privacy.html">Privacy Policy</a> |
+                <a href="terms.html">Terms and Conditions</a>
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

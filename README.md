@@ -22,6 +22,8 @@ Site runs at http://localhost:4000.
 
 EchoAI privacy/terms live at `echoai/privacy.md` and `echoai/terms.md`. Edit the Markdown directly.
 
+JuiceBox is served from `juicebox/` as standalone static HTML. Its privacy policy and terms retain their `.html` paths. The support link is `https://mcsoftware.dev/juicebox/#support`. Keep these URLs in sync with the app and App Store listing; preserve any redirects for links embedded in previous app versions. Run `python3 scripts/check-juicebox.py _site` after building with Jekyll to check the pages and local assets.
+
 ## Deploying
 
 Push to `main`. GitHub Pages builds automatically.
