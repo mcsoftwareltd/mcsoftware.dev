@@ -115,3 +115,18 @@
   app_store: ""
   testflight: ""
   external_url: ""
+
+- slug: juicebox
+  name: JuiceBox
+  tagline: See what needs charging next.
+  description: >-
+    Log charges and battery changes, track device history, and get
+    reminders when it is time to charge again. Check battery status
+    for compatible Apple Home accessories.
+  platforms: iPhone, iPad
+  icon: /juicebox/imagebox.png
+  show_icon: true
+  icon_placeholder: "J"
+  url: /juicebox/
+  app_store: https://apps.apple.com/app/apple-store/id6754861521
+  external_url: ""
